@@ -102,13 +102,16 @@ a{color:inherit}
 .pkseta:disabled{opacity:.3;cursor:default}
 .pkseta svg{width:22px;height:22px}
 
-.pcard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
-.pcard img{width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;display:block;background:#000}
+.pcard{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.pcard img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--surface);transition:transform .4s ease}
+.pcard .foto{display:block;overflow:hidden}
+.pcard .txt{padding:14px 16px 16px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.pcard[data-slug]:hover img{transform:scale(1.04)}}
 .pcard b{display:block;font:700 15px/1.25 var(--display)}
 .pcard span{font-size:13px;color:var(--muted)}
 .pcard[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .pcard.soon{cursor:default;border-style:dashed;background:transparent}
-.soon .ph{width:72px;aspect-ratio:9/16;border-radius:6px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted)}
+.soon .ph{width:100%;aspect-ratio:4/5;border-bottom:1px dashed var(--line);display:grid;place-items:center;color:var(--muted)}
 .soon .ph svg{width:22px;height:22px}
 .pcard .tag{display:block;width:fit-content;margin-top:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:860px){
@@ -417,16 +420,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   var pk=$('picker');
   P.forEach(function(p){
     var b=el('button','pcard');b.type='button';b.dataset.slug=p.slug;
-    var im=document.createElement('img');im.src='videos/'+p.pasta+'/'+p.versoes[0].arquivo+'.jpg';im.alt='';im.loading='lazy';
-    var t=el('div');t.appendChild(el('b',null,p.nome));t.appendChild(el('span',null,p.local));
-    b.appendChild(im);b.appendChild(t);
+    var im=document.createElement('img');im.alt='';im.width=800;im.height=1000;im.style.height='auto';
+    im.onerror=function(){im.onerror=null;im.src='videos/'+p.pasta+'/'+p.versoes[0].arquivo+'.jpg'};   // imóvel sem capa.jpg usa a miniatura do vídeo
+    im.src='videos/'+p.pasta+'/capa.jpg';
+    var fo=el('span','foto');fo.appendChild(im);
+    var t=el('div','txt');t.appendChild(el('b',null,p.nome));t.appendChild(el('span',null,p.local));
+    b.appendChild(fo);b.appendChild(t);
     b.addEventListener('click',function(){mostrar(p);try{history.replaceState(null,'','#'+p.slug)}catch(e){}});
     pk.appendChild(b);
   });
   for(var i=0;i<1;i++){   // um só "próximo imóvel", no fim da fileira
     var s=el('div','pcard soon');s.setAttribute('aria-hidden','true');
     var ph=el('div','ph');ph.innerHTML=PLUS;
-    var t=el('div');t.appendChild(el('b',null,'Próximo imóvel'));t.appendChild(el('span',null,'Novo projeto em edição'));t.appendChild(el('span','tag','Em breve'));
+    var t=el('div','txt');t.appendChild(el('b',null,'Próximo imóvel'));t.appendChild(el('span',null,'Novo projeto em edição'));
     s.appendChild(ph);s.appendChild(t);pk.appendChild(s);
   }
 
