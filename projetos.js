@@ -3,6 +3,26 @@
    videos/<pasta>/ com os nomes: final.mp4 (+ .jpg), drone1..N.mp4, cel1..N.mp4 (+ .jpg). */
 window.PROJETOS = [
   {
+    slug: "exclusive-2-quartos",
+    pasta: "exclusive-2q",
+    nome: "Residencial Exclusive · 2 quartos",
+    local: "Centro · Canelinha/SC",
+    resumo: "Casa pronta no Centro de Canelinha/SC, com 80 m² de área construída em um terreno de 180 m².",
+    ficha: [["Área construída", "80 m²"], ["Terreno", "180 m²"], ["Quartos", "2 · 1 suíte"]],
+    destaques: [
+      "2 quartos, sendo 1 suíte",
+      "2 vagas: 1 coberta e 1 descoberta",
+      "Fechadura eletrônica, porcelanato e box até o teto",
+      "Churrasqueira e terreno amplo nos fundos",
+      "Esquadrias de alumínio, iluminação em LED e jardim decorado"
+    ],
+    versoes: [
+      { nome: "Versão final", arquivo: "final" }
+    ],
+    drone: 10,
+    internas: 13
+  },
+  {
     slug: "loteamento-nova-esperanca",
     pasta: "loteamento-ne",
     nome: "Loteamento Nova Esperança",
