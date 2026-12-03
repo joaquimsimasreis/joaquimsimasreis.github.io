@@ -172,7 +172,9 @@ section{padding-block:80px;scroll-margin-top:64px}
 .raw{background:var(--surface);border-block:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .tabs button{font:600 14px/1 var(--body);padding:11px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pcard[hidden]{display:none}
+.tipos{margin:0 0 18px}
+.tabs button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs .count{font:500 12px var(--mono);opacity:.6;margin-left:6px}
 .grid{display:grid;gap:14px}
 .grid.h{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
@@ -228,7 +230,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <span>Joaquim Simas Reis<small>Captação aérea de imóveis</small></span>
     </a>
     <ul>
-      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#prontos">Imóveis prontos</a></li>
+      <li><a href="#obras">Obras</a></li>
       <li><a href="#bruto">Material bruto</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -278,8 +281,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Portfólio</div>
-        <h2>Imóveis gravados</h2>
-        <p class="lead">Escolha um imóvel para ver o vídeo final e o material bruto daquela gravação.</p>
+        <h2 id="tipo-tit">Imóveis gravados</h2>
+        <p class="lead" id="tipo-lead">Escolha um imóvel para ver o vídeo final e o material bruto daquela gravação.</p>
+      </div>
+      <div class="tabs tipos" id="tipos" role="group" aria-label="Tipo de projeto">
+        <button type="button" data-tipo="pronto" aria-pressed="true">Imóveis prontos<span class="count" id="n-pronto"></span></button>
+        <button type="button" data-tipo="obra" aria-pressed="false">Acompanhamento de obra<span class="count" id="n-obra"></span></button>
       </div>
       <div class="picker" id="picker"></div>
       <div class="project">
@@ -359,6 +366,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 (function(){
   var P=window.PROJETOS||[];
   var $=function(id){return document.getElementById(id)};
+  // obra: cada data de gravação é uma pasta videos/<pasta>/<AAAA-MM-DD>/ com final.mp4 e os brutos daquele dia
+  function dataBR(s){var a=s.split('-');return a[2]+'/'+a[1]+'/'+a[0]}
+  P.forEach(function(p){
+    p.tipo=p.tipo||'pronto';
+    if(p.tipo!=='obra'||!p.datas||!p.datas.length)return;
+    var ds=p.datas.slice().sort(function(a,b){return a.data<b.data?1:-1});   // mais recente primeiro
+    p.versoes=ds.map(function(d){return {nome:dataBR(d.data),arquivo:d.data+'/final',sub:d.data+'/',drone:d.drone||0,internas:d.internas||0}});
+    p.drone=ds[0].drone||0;p.internas=ds[0].internas||0;p.sub=ds[0].data+'/';
+  });
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
@@ -389,10 +405,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
   }
 
+  function brutos(p,dir,nd,nc,quando){
+    $('bruto-nome').textContent=p.nome+(quando?' · '+quando:'');
+    $('n-drone').textContent=nd;$('n-cel').textContent=nc;
+    $('tab-drone').hidden=!nd;$('tab-cel').hidden=!nc;
+    clips('painel-drone',dir,'drone',nd,'AÉREA');
+    clips('painel-cel',dir,'cel',nc,'INTERNA');
+    abrirAba(nd?'tab-drone':'tab-cel');
+  }
+
   function setVersao(p,k){
-    var dir='videos/'+p.pasta+'/',a=p.versoes[k].arquivo,fv=$('final');
-    fv.poster=dir+a+'.jpg';fv.src=dir+a+'.mp4';fv.load();
+    var dir='videos/'+p.pasta+'/',v=p.versoes[k],fv=$('final');
+    fv.poster=dir+v.arquivo+'.jpg';fv.src=dir+v.arquivo+'.mp4';fv.load();
     $('versoes').querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===k)});
+    if(v.sub!=null)brutos(p,dir+v.sub,v.drone,v.internas,v.nome);   // obra: os brutos são os daquela data
   }
 
   function mostrar(p){
@@ -405,26 +431,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     p.destaques.forEach(function(t){var li=el('li');li.innerHTML=CHECK;li.appendChild(el('span',null,t));de.appendChild(li)});
     var vs=$('versoes');vs.innerHTML='';
     p.versoes.forEach(function(v,k){var b=el('button',null,v.nome);b.type='button';b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')!=='true')setVersao(p,k)});vs.appendChild(b)});
-    vs.hidden=p.versoes.length<2;
-    $('versoes-nota').textContent=p.versoes.length>1?'Aberturas diferentes para o mesmo imóvel':'';
+    var obra=p.tipo==='obra';
+    vs.hidden=!obra&&p.versoes.length<2;
+    $('versoes-nota').textContent=obra?'Vídeos da obra por data de gravação':(p.versoes.length>1?'Aberturas diferentes para o mesmo imóvel':'');
+    if(!obra)brutos(p,dir,p.drone,p.internas);
     setVersao(p,0);
-    $('bruto-nome').textContent=p.nome;
-    $('n-drone').textContent=p.drone;$('n-cel').textContent=p.internas;
-    $('tab-drone').hidden=!p.drone;$('tab-cel').hidden=!p.internas;
-    clips('painel-drone',dir,'drone',p.drone,'AÉREA');
-    clips('painel-cel',dir,'cel',p.internas,'INTERNA');
-    abrirAba(p.drone?'tab-drone':'tab-cel');
   }
 
   // cartões dos imóveis + vagas para os próximos
   var pk=$('picker');
   P.forEach(function(p){
-    var b=el('button','pcard');b.type='button';b.dataset.slug=p.slug;
+    var b=el('button','pcard');b.type='button';b.dataset.slug=p.slug;b.dataset.tipo=p.tipo;
     var im=document.createElement('img');im.alt='';im.width=800;im.height=1000;im.style.height='auto';
     im.onerror=function(){im.onerror=null;im.src='videos/'+p.pasta+'/'+p.versoes[0].arquivo+'.jpg'};   // imóvel sem capa.jpg usa a miniatura do vídeo
     im.src='videos/'+p.pasta+'/capa.jpg';
     var fo=el('span','foto');fo.appendChild(im);
-    var t=el('div','txt');t.appendChild(el('b',null,p.nome));t.appendChild(el('span',null,p.local));
+    var t=el('div','txt');t.appendChild(el('b',null,p.nome));t.appendChild(el('span',null,p.tipo==='obra'?'Última gravação: '+p.versoes[0].nome:p.local));
     b.appendChild(fo);b.appendChild(t);
     b.addEventListener('click',function(){mostrar(p);try{history.replaceState(null,'','#'+p.slug)}catch(e){}});
     pk.appendChild(b);
@@ -435,6 +457,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     var t=el('div','txt');t.appendChild(el('b',null,'Próximo imóvel'));t.appendChild(el('span',null,'Novo projeto em edição'));
     s.appendChild(ph);s.appendChild(t);pk.appendChild(s);
   }
+
+  // abas Imóveis prontos / Acompanhamento de obra
+  var TIPOS={pronto:['Imóveis gravados','Escolha um imóvel para ver o vídeo final e o material bruto daquela gravação.','Próximo imóvel'],
+             obra:['Obras em andamento','Escolha uma obra e a data da gravação para ver como ela está.','Próxima obra']};
+  var tipoAtual=null;
+  function doTipo(t){return P.filter(function(p){return p.tipo===t})}
+  $('n-pronto').textContent=doTipo('pronto').length;$('n-obra').textContent=doTipo('obra').length;
+  function escolherTipo(t,p){
+    tipoAtual=t;
+    document.querySelectorAll('#tipos button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tipo===t)});
+    pk.querySelectorAll('.pcard[data-slug]').forEach(function(c){c.hidden=c.dataset.tipo!==t});
+    $('tipo-tit').textContent=TIPOS[t][0];$('tipo-lead').textContent=TIPOS[t][1];
+    pk.querySelector('.pcard.soon b').textContent=TIPOS[t][2];
+    pk.scrollLeft=0;
+    var alvo=p||doTipo(t)[0];if(alvo)mostrar(alvo);
+    setTimeout(setas,0);
+  }
+  document.querySelectorAll('#tipos button').forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.tipo!==tipoAtual){escolherTipo(b.dataset.tipo);try{history.replaceState(null,'',b.dataset.tipo==='obra'?'#obras':'#prontos')}catch(e){}}
+  })});
 
   // setas: a fileira anda para o lado
   var pw=el('div','pkwrap');pk.parentNode.insertBefore(pw,pk);pw.appendChild(pk);var bar=el('div','pkbar');pw.appendChild(bar);
@@ -469,10 +511,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){abrirAba(t.id)})});
 
-  // imóvel inicial: o do link (#slug) ou o mais recente
-  var h=decodeURIComponent(location.hash.slice(1));
-  var ini=P.filter(function(p){return p.slug===h})[0]||P[0];
-  if(ini){mostrar(ini);if(ini.slug===h)$('projeto').scrollIntoView()}
+  // imóvel inicial: o do link (#slug), a aba do link (#prontos / #obras) ou o imóvel pronto mais recente
+  function peloLink(rolar){
+    var h=decodeURIComponent(location.hash.slice(1));
+    var ini=P.filter(function(p){return p.slug===h})[0];
+    if(ini)escolherTipo(ini.tipo,ini);
+    else if(h==='obras'||h==='prontos')escolherTipo(h==='obras'?'obra':'pronto');
+    else if(!tipoAtual)escolherTipo(doTipo('pronto').length?'pronto':'obra');
+    if(rolar&&(ini||h==='obras'||h==='prontos'))$('projeto').scrollIntoView();
+  }
+  peloLink(true);
+  addEventListener('hashchange',function(){peloLink(true)});
 
   // copiar número
   var bt=document.getElementById('copiar');
@@ -488,7 +537,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 (function(){
   var tela=document.querySelector('.hero .screen'); if(!tela)return;
   var vs=tela.querySelectorAll('video'); if(vs.length<2)return;
-  var P=window.PROJETOS||[], listas=P.map(function(p){var a=[];for(var i=1;i<=(p.drone||0);i++)a.push({src:'videos/'+p.pasta+'/drone'+i+'.mp4',poster:'videos/'+p.pasta+'/drone'+i+'.jpg',nome:p.nome});return a});
+  var P=window.PROJETOS||[], listas=P.map(function(p){var a=[];var d='videos/'+p.pasta+'/'+(p.sub||'');for(var i=1;i<=(p.drone||0);i++)a.push({src:d+'drone'+i+'.mp4',poster:d+'drone'+i+'.jpg',nome:p.nome});return a});
   var fila=[],mx=0; listas.forEach(function(l){mx=Math.max(mx,l.length)});
   for(var i=0;i<mx;i++)listas.forEach(function(l){if(l[i])fila.push(l[i])});
   if(fila.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;

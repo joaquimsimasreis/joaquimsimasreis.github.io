@@ -1,7 +1,26 @@
 /* Lista de imóveis do portfólio. Para incluir um imóvel novo, acrescente um bloco
    no INÍCIO da lista (o mais recente aparece primeiro) e coloque os vídeos em
-   videos/<pasta>/ com os nomes: final.mp4 (+ .jpg), drone1..N.mp4, cel1..N.mp4 (+ .jpg). */
+   videos/<pasta>/ com os nomes: final.mp4 (+ .jpg), drone1..N.mp4, cel1..N.mp4 (+ .jpg).
+   Acompanhamento de obra (tipo: "obra"): cada gravação é uma pasta com a data,
+   videos/<pasta>/<AAAA-MM-DD>/ (final.mp4 + brutos daquele dia), e entra em "datas". */
 window.PROJETOS = [
+  {
+    slug: "residencial-multifamiliar-obra",
+    pasta: "residencial-multifamiliar",
+    tipo: "obra",
+    nome: "Residencial Multifamiliar",
+    local: "Canelinha/SC",
+    resumo: "Três casas em construção, acompanhadas do alto a cada etapa da obra.",
+    ficha: [["Casas", "3"], ["Etapa atual", "Laje"], ["Captação", "Drone"]],
+    destaques: [
+      "Fundação concluída",
+      "Alvenaria concluída",
+      "Laje em fase final"
+    ],
+    datas: [
+      { data: "2026-12-02", drone: 6, internas: 0 }
+    ]
+  },
   {
     slug: "exclusive-2-quartos",
     pasta: "exclusive-2q",
