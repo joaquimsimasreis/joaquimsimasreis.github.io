@@ -255,7 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
     </div>
     <div class="screen">
-      <video class="ativo" src="videos/exclusive-3q/drone9.mp4" poster="videos/exclusive-3q/drone9.jpg" autoplay muted loop playsinline aria-label="Voo de drone sobre o Residencial Exclusive"></video>
+      <video class="ativo" autoplay muted loop playsinline aria-label="Voo de drone"></video>
       <video autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="hud" aria-hidden="true">
         <span class="tl rec">REC</span>
@@ -540,9 +540,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   var P=window.PROJETOS||[], listas=P.map(function(p){var a=[];var d='videos/'+p.pasta+'/'+(p.sub||'');for(var i=1;i<=(p.drone||0);i++)a.push({src:d+'drone'+i+'.mp4',poster:d+'drone'+i+'.jpg',nome:p.nome});return a});
   var fila=[],mx=0; listas.forEach(function(l){mx=Math.max(mx,l.length)});
   for(var i=0;i<mx;i++)listas.forEach(function(l){if(l[i])fila.push(l[i])});
+  if(!fila.length)return;
+  // ordem sorteada a cada visita, sem dois clipes do mesmo imóvel em seguida quando der
+  for(var i=fila.length-1;i>0;i--){var r=Math.floor(Math.random()*(i+1)),x=fila[i];fila[i]=fila[r];fila[r]=x}
+  for(var i=1;i<fila.length;i++)if(fila[i].nome===fila[i-1].nome)for(var j=i+1;j<fila.length;j++)if(fila[j].nome!==fila[i-1].nome){var x=fila[i];fila[i]=fila[j];fila[j]=x;break}
+  var a=vs[0],b=vs[1],k=1,TEMPO=6000;
+  a.poster=fila[0].poster;a.src=fila[0].src;a.setAttribute('aria-label','Voo de drone: '+fila[0].nome);
+  var pr0=a.play();if(pr0&&pr0.catch)pr0.catch(function(){});
   if(fila.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
-  var a=vs[0],b=vs[1],k=0,TEMPO=6000;
-  for(var j=0;j<fila.length;j++)if(a.getAttribute('src')===fila[j].src){k=j+1;break}   // começa pelo clipe que já está na tela
   function assistindo(){return [].some.call(document.querySelectorAll('video'),function(v){return !v.autoplay&&!v.paused&&!v.ended})}
   function troca(){
     if(assistindo()){setTimeout(troca,TEMPO);return}   // não baixa outro clipe enquanto a pessoa assiste
