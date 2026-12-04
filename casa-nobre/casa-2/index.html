@@ -58,6 +58,8 @@ body.touring .hd,body.touring .dock,body.touring .hint{display:none}
 .ttimer{position:absolute;left:0;right:0;bottom:0;height:3px}.ttimer i{display:block;height:100%;width:0;background:linear-gradient(90deg,#689818,#b5e04a)}
 .tour.anim .ttitle,.tour.anim .tmeta{animation:tu .55s ease both}@keyframes tu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .home{position:fixed;left:14px;top:14px;z-index:6;display:none;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:999px;background:#b5e04a;border:2px solid #fff;color:#0f2a19;font:800 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.35)}.home span{font-size:24px;line-height:.6}.home:hover{background:#c8ef5e}body.touring .home{display:inline-flex}
+.mm{position:fixed;right:14px;top:14px;z-index:6;display:none;flex-direction:column;gap:6px;padding:7px;border-radius:16px;background:rgba(15,26,18,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 26px rgba(0,0,0,.3)}body.touring .mm{display:flex}.mm canvas{width:230px;height:92px;border-radius:10px;background:#e9e6df;cursor:pointer}.mm button{height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f4f1ea;font:800 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.mm button:hover{border-color:#b5e04a}
+@media (max-width:700px){.mm{top:auto;bottom:178px;right:10px;padding:5px;border-radius:13px}.mm canvas{width:170px;height:68px}.mm button{height:28px;font-size:12px}}
 body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.28) 100%)}
 @media (max-width:700px){.tour{bottom:10px;padding:10px 12px 12px;border-radius:16px}.ttitle b{font-size:19px}.tour .cb{gap:6px}.tour .cb button{height:36px;padding:0 11px}.tour .cb .ar,.tour .cb .x2{width:36px}.tour .cb .play{min-width:92px}}
 
@@ -97,6 +99,7 @@ body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;backgr
 </header>
 <p class="hint panel" id="hint">Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover</p>
 <p class="osm">Ruas do entorno © colaboradores do OpenStreetMap</p>
+<div class="mm" id="mm"><canvas id="mmc" width="460" height="184"></canvas><button id="bFurn" type="button">Ver vazia</button></div>
 <a class="home" href="../" aria-label="Voltar para a página inicial"><span>‹</span> Voltar ao início</a>
 <div class="tour" id="card" hidden>
  <div class="tprog" id="tprog"></div>
@@ -506,7 +509,7 @@ mkCar(480,1770,0,'#2f3d4d');
 /* ---------- móveis por estilo ---------- */
 function artTex(cols){return ctex((g,s)=>{g.fillStyle=cols[2];g.fillRect(0,0,s,s);g.fillStyle=cols[0];g.beginPath();g.arc(s*.38,s*.42,s*.26,0,7);g.fill();g.fillStyle=cols[1];g.fillRect(s*.5,s*.18,s*.3,s*.64);g.fillStyle=cols[3];g.fillRect(s*.12,s*.72,s*.5,s*.08);noise(g,s,1500,.04);},256);}
 function furnish(st){
- if(furn)scene.remove(furn);furn=new THREE.Group();scene.add(furn);const F=furn;
+ if(furn)scene.remove(furn);furn=new THREE.Group();furn.visible=!vazia;scene.add(furn);const F=furn;
  const mm=c=>typeof c==='string'?M(c):c;
  const b=(x0,y0,x1,y1,z0,z1,c)=>box(x0,y0,x1,y1,z0,z1,mm(c),F);
  const r=(x0,y0,x1,y1,z0,z1,c,rad=3)=>rbox(x0,y0,x1,y1,z0,z1,mm(c),rad,F);
@@ -631,6 +634,18 @@ function roomCheck(t){if(!manual||tween||t-rcT<300)return;rcT=t;if(pos.distanceT
  for(const s of STOPS){for(const q of [s.c,s.e]){if(!q)continue;const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=s;}}}
  if(best&&best!==curS){curS=best;const i=TOUR.indexOf(best);if(i>=0)ti=i;$('#cn').textContent=i>=0?`${i+1} de ${TOUR.length}`:'Cômodo';$('#ch').textContent=best.n;$('#ca').textContent=best.a?best.a+' m²':'';$('#ce').textContent=best.d;tdots(i);const cd=$('#card');cd.classList.remove('anim');void cd.offsetWidth;cd.classList.add('anim');}}
 ['pointerdown','wheel'].forEach(ev=>canvas.addEventListener(ev,()=>{if(mode==='eye')manual=true;}));addEventListener('keydown',()=>{if(mode==='eye')manual=true;});
+var vazia=false;const MMX0=-15,MMX1=745,MMY0=100,MMY1=2000,mmB=document.createElement('canvas');mmB.width=460;mmB.height=184;let mmOK=false;
+function mmShot(){try{const w=460,h=184,rt=new THREE.WebGLRenderTarget(w,h);rt.texture.encoding=THREE.sRGBEncoding;const cx=(MMX0+MMX1)/2*S,cz=(MMY0+MMY1)/2*S,hw=(MMY1-MMY0)/2*S,hh=(MMX1-MMX0)/2*S;
+ const oc=new THREE.OrthographicCamera(-hw,hw,hh,-hh,1,60);oc.up.set(1,0,0);oc.position.set(cx,40,cz);oc.lookAt(cx,0,cz);const cp=R.clippingPlanes,rv=roof.visible,sv=sky.visible,fg=scene.fog;
+ R.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),2.2)];roof.visible=false;sky.visible=false;scene.fog=null;R.setRenderTarget(rt);R.render(scene,oc);const px=new Uint8Array(w*h*4);R.readRenderTargetPixels(rt,0,0,w,h,px);R.setRenderTarget(null);
+ R.clippingPlanes=cp;roof.visible=rv;sky.visible=sv;scene.fog=fg;rt.dispose();const id=new ImageData(w,h);for(let y=0;y<h;y++)id.data.set(px.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);mmB.getContext('2d').putImageData(id,0,0);mmOK=true;}catch(e){}}
+[1200,4500,11000].forEach(t=>setTimeout(mmShot,t));
+function mmDraw(){if(!mmOK)return;const c=$('#mmc'),g=c.getContext('2d'),W=c.width,Hc=c.height;g.drawImage(mmB,0,0);
+ const X=v=>(v.z/S-MMY0)/(MMY1-MMY0)*W,Y=v=>(1-(v.x/S-MMX0)/(MMX1-MMX0))*Hc,x=X(pos),y=Y(pos),a=Math.atan2(-(look.x-pos.x),look.z-pos.z);
+ g.save();g.translate(x,y);g.rotate(a);const gr=g.createRadialGradient(0,0,0,0,0,46);gr.addColorStop(0,'rgba(181,224,74,.75)');gr.addColorStop(1,'rgba(181,224,74,0)');g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.arc(0,0,46,-.55,.55);g.closePath();g.fill();g.restore();
+ g.beginPath();g.arc(x,y,8,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,5.5,0,7);g.fillStyle='#3f7d12';g.fill();}
+$('#bFurn').onclick=()=>{vazia=!vazia;if(furn)furn.visible=!vazia;$('#bFurn').textContent=vazia?'Ver mobiliada':'Ver vazia';mmShot();};
+$('#mmc').onclick=e=>{const r=e.target.getBoundingClientRect(),py=MMY0+(e.clientX-r.left)/r.width*(MMY1-MMY0),px=MMX0+(1-(e.clientY-r.top)/r.height)*(MMX1-MMX0);let best=null,bd=1e9;for(const s of STOPS){if(!s.c)continue;const d=Math.hypot(s.c[0]-px,s.c[1]-py);if(d<bd){bd=d;best=s;}}if(best){pause();goTo(best);}};
 function goTo(s){manual=false;curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
  tbar(false);fly(P(s.e,s.ez||160),P(s.l,s.lz||110),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{if(ti===TOUR.length-1){overview();}else goTo(TOUR[ti+1]);},6500);});
  $('#card').hidden=false;$('#cn').textContent=i>=0?`${i+1} de ${TOUR.length}`:'Cômodo';$('#ch').textContent=s.n;$('#ca').textContent=s.a?s.a+' m²':'';$('#ce').textContent=s.d;$('#tprog').innerHTML=TOUR.map((_,k)=>'<i data-k="'+k+'" class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('');const cd=$('#card');cd.classList.remove('anim');void cd.offsetWidth;cd.classList.add('anim');
@@ -683,7 +698,7 @@ addEventListener('resize',size);size();
 const tmp=new V(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=performance.now(),first=true;
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
  if(tween){const k=Math.min(1,(t-tween.t0)/tween.ms),e=ease(k);pos.lerpVectors(tween.p0,tween.p1,e);pos.y+=Math.sin(e*Math.PI)*tween.arc;look.lerpVectors(tween.l0,tween.l1,e);if(k>=1){const d=tween.done;tween=null;d&&d();}}
- else if(mode==='eye'){roomCheck(t);const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
+ else if(mode==='eye'){roomCheck(t);mmDraw();const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
  cam.position.copy(pos);cam.lookAt(look);sky.position.copy(pos);if(PP){PP.render();ppN++;if(ppN>40&&ppN<=100){ppT+=dt;if(ppN===100&&ppT/60>.05){PP=null;}}}else R.render(scene,cam);
  const show=mode==='orbit'&&!tween,lbs=$('#labels').style;lbs.opacity=show?1:0;lbs.visibility=show?'visible':'hidden';
  if(show){const w=innerWidth,h=innerHeight,z=roof.visible?(3.9):1.1;for(const L of LBL){tmp.set(L.s.c[0]*S,z,L.s.c[1]*S).project(cam);if(tmp.z>1){L.el.style.display='none';continue;}L.el.style.display='';L.el.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*h}px) translate(-50%,-50%)`;}}
