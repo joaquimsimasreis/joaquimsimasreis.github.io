@@ -92,13 +92,13 @@ footer .lg{padding:6px 10px;border-radius:12px;box-shadow:none}footer .lg img{he
 <main class="wrap" style="padding:0 20px">
  <section class="grid">
   <button class="casa" data-c="1">
-   <div class="ph"><img src="img/capa-casa-1.jpg" alt="Casa 1 vista de cima, em 3D"><span class="tag">Casa 1</span></div>
+   <div class="ph"><img src="img/capa-casa-1.jpg?v=20261204c" alt="Casa 1 vista de cima, em 3D"><span class="tag">Casa 1</span></div>
    <div class="bd"><h2>3 quartos, sendo 1 suíte</h2><p>Sala com pé-direito duplo, cozinha integrada, serviço com churrasqueira e garagem coberta.</p>
     <div class="nums"><div><b>86,25 m²</b>úteis</div><div><b>97,50 m²</b>privativos</div><div><b>185,75 m²</b>terreno</div></div>
     <div class="go"><span class="p2">Ver planta</span><span class="p1">Tour 3D</span></div></div>
   </button>
   <button class="casa" data-c="2">
-   <div class="ph"><img src="img/capa-casa-2.jpg" alt="Quintal da Casa 2 com piscina, em 3D"><span class="tag">Casa 2</span></div>
+   <div class="ph"><img src="img/capa-casa-2.jpg?v=20261204c" alt="Quintal da Casa 2 com piscina, em 3D"><span class="tag">Casa 2</span></div>
    <div class="bd"><h2>2 quartos, cada um com banheiro</h2><p>Sala com pé-direito duplo, cozinha ampla, espaço gourmet com churrasqueira, piscina no quintal, lavabo e garagem coberta.</p>
     <div class="nums"><div><b>85,77 m²</b>úteis</div><div><b>100,70 m²</b>privativos</div></div>
     <div class="go"><span class="p2">Ver planta</span><span class="p1">Tour 3D</span></div></div>
@@ -134,11 +134,11 @@ const C={
 const $=q=>document.querySelector(q),ov=$('#ov');
 function open(n){const c=C[n];$('#pe').textContent='Planta · Residencial Casa Nobre';$('#pt').textContent=c.t;
  $('#pl').innerHTML=c.r.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('');
- $('#pimg').src=`img/planta-casa-${n}.png`;$('#pimg').alt='Planta da Casa '+n;$('#p3d').href=`casa-${n}/`;
+ $('#pimg').src=`img/planta-casa-${n}.png?v=20261204c`;$('#pimg').alt='Planta da Casa '+n;$('#p3d').href=`casa-${n}/?v=20261204c`;
  $('#pwa').href='https://wa.me/5548999674084?text='+encodeURIComponent('Olá! Quero saber mais sobre a Casa '+n+' do Residencial Casa Nobre.');
  $('#plan').classList.remove('zoom');$('#plan').scrollTop=0;ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';history.replaceState(null,'','#casa-'+n);}
 function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname);}
-document.querySelectorAll('.casa').forEach(b=>b.onclick=e=>{if(e.target.closest('.p1'))location.href='casa-'+b.dataset.c+'/';else open(b.dataset.c);});
+document.querySelectorAll('.casa').forEach(b=>b.onclick=e=>{if(e.target.closest('.p1'))location.href='casa-'+b.dataset.c+'/?v=20261204c';else open(b.dataset.c);});
 $('#x').onclick=close;ov.onclick=e=>{if(e.target===ov)close();};addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 $('#pimg').onclick=()=>$('#plan').classList.toggle('zoom');
 const h=location.hash.match(/casa-(\d)/);if(h&&C[h[1]])open(h[1]);
