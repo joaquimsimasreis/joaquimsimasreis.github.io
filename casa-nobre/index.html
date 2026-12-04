@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residencial Casa Nobre · AS</title>
+<meta name="description" content="Residencial Casa Nobre em Canelinha/SC: duas casas, com tour em 3D e planta de cada uma.">
+<link rel="icon" href="img/logo-as.png">
+<style>
+:root{--dk:#0f2a19;--g:#689818;--lm:#b5e04a;--bg:#f5f3ee;--ink:#1c241e;--mute:#5d665f}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:radial-gradient(ellipse at 80% -20%,#2d5a1c 0,transparent 60%),var(--dk);color:#f4f1ea;padding:28px 20px 90px}
+.wrap{max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lg{display:inline-flex;background:#f5f3ee;border-radius:16px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.lg img{height:58px;width:auto;display:block}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--lm);color:var(--dk);font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.wa svg{width:18px;height:18px}
+.hero{margin-top:46px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lm);margin:0 0 10px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:0;letter-spacing:-.02em}
+.lead{max-width:560px;font-size:17px;line-height:1.5;color:rgba(244,241,234,.78);margin:14px 0 0}
+.slogan{font-style:italic;color:rgba(244,241,234,.55);font-size:14px;margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:-58px}
+.casa{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 34px rgba(15,42,25,.13);cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;text-align:left;border:0;padding:0;font:inherit;color:inherit}
+.casa:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(15,42,25,.2)}
+.casa:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe3d6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.casa:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;left:14px;top:14px;background:rgba(15,42,25,.86);color:#f4f1ea;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.bd{padding:18px 20px 20px}
+.bd h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.bd p{margin:6px 0 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.nums{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.nums div{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.nums b{display:block;font-size:20px;color:var(--ink);letter-spacing:0;text-transform:none}
+.go{margin-top:16px;display:flex;gap:10px}
+.go span{flex:1;text-align:center;padding:11px 10px;border-radius:12px;font-weight:800;font-size:14px}
+.go .p1{background:var(--dk);color:#f4f1ea}.go .p2{background:#eef3e2;color:var(--dk)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:42px 0 0}
+.info div{background:#fff;border-radius:16px;padding:18px;border:1px solid #e5e3dc}
+.info b{display:block;font-size:15px;margin-bottom:4px}.info span{color:var(--mute);font-size:14px;line-height:1.45}
+footer{margin-top:46px;background:var(--dk);color:rgba(244,241,234,.75);padding:30px 20px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .lg{padding:6px 10px;border-radius:12px;box-shadow:none}footer .lg img{height:36px}
+/* planta */
+.ov{position:fixed;inset:0;background:rgba(8,16,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{background:#fff;border-radius:20px;width:min(980px,100%);height:min(880px,calc(100vh - 32px));display:grid;grid-template-columns:1fr 330px;overflow:hidden;transform:translateY(14px);transition:transform .3s}
+.ov.on .sheet{transform:none}
+.plan{background:#fbfaf7;overflow:auto;height:100%;min-height:0;position:relative}
+.plan img{display:block;width:100%;height:100%;object-fit:contain;padding:10px;cursor:zoom-in}
+.plan.zoom img{width:200%;height:auto;padding:0;cursor:zoom-out}
+.side{padding:24px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.side .eyebrow{color:var(--g);margin:0}
+.side h3{margin:0;font-size:28px;letter-spacing:-.01em}
+.side ul{list-style:none;padding:0;margin:4px 0 0;font-size:14px}
+.side li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eeece6}
+.side li span{color:var(--mute)}
+.side .btn{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px}
+.side .b3d{background:var(--dk);color:#f4f1ea;margin-top:auto}.side .bwa{background:var(--lm);color:var(--dk)}
+.side small{color:var(--mute);font-size:12px}
+.x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,42,25,.86);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+@media (max-width:760px){
+ .lg img{height:44px}.lg{padding:6px 10px}.wa span{display:none}.wa{padding:10px}
+ .top{padding-bottom:80px}.hero{margin-top:30px}
+ .grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}
+ .sheet{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ .plan{height:auto}.side{padding:16px;gap:8px}.side h3{font-size:22px}.side ul{display:none}
+ .side .bts{display:flex;gap:8px}.side .bts .btn{flex:1;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand">
+   <span class="lg"><img src="img/logo-as.png" alt="AS Empreendimentos"></span>
+   <a class="wa" aria-label="WhatsApp (48) 99967-4084" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Residencial%20Casa%20Nobre." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>(48) 99967-4084</span></a>
+  </div>
+  <div class="hero">
+   <p class="eyebrow">Canelinha · SC</p>
+   <h1>Residencial<br>Casa Nobre</h1>
+   <p class="lead">Duas casas lado a lado, na Rua Etelvino Leal Nunes. Escolha uma para ver a planta e fazer o tour em 3D por todos os cômodos.</p>
+   <p class="slogan">Construindo soluções, gerando valor.</p>
+  </div>
+ </div>
+</header>
+
+<main class="wrap" style="padding:0 20px">
+ <section class="grid">
+  <button class="casa" data-c="1">
+   <div class="ph"><img src="img/capa-casa-1.jpg" alt="Casa 1 vista de cima, em 3D"><span class="tag">Casa 1</span></div>
+   <div class="bd"><h2>3 quartos, sendo 1 suíte</h2><p>Sala com pé-direito duplo, cozinha integrada, serviço com churrasqueira e garagem coberta.</p>
+    <div class="nums"><div><b>86,25 m²</b>úteis</div><div><b>97,50 m²</b>privativos</div><div><b>185,75 m²</b>terreno</div></div>
+    <div class="go"><span class="p2">Ver planta</span><span class="p1">Tour 3D</span></div></div>
+  </button>
+  <button class="casa" data-c="2">
+   <div class="ph"><img src="img/capa-casa-2.jpg" alt="Casa 2 vista de cima, em 3D"><span class="tag">Casa 2</span></div>
+   <div class="bd"><h2>2 quartos, cada um com banheiro</h2><p>Sala com pé-direito duplo, cozinha ampla, espaço gourmet com churrasqueira, lavabo e garagem coberta.</p>
+    <div class="nums"><div><b>85,77 m²</b>úteis</div><div><b>100,70 m²</b>privativos</div></div>
+    <div class="go"><span class="p2">Ver planta</span><span class="p1">Tour 3D</span></div></div>
+  </button>
+ </section>
+ <section class="info">
+  <div><b>Tour em 3D</b><span>Ande pela casa no celular ou no computador, com a metragem de cada cômodo.</span></div>
+  <div><b>Planta oficial</b><span>A planta de cada casa, com medidas, portas e janelas.</span></div>
+  <div><b>Fale com a gente</b><span>Tire dúvidas e agende uma visita pelo WhatsApp (48) 99967-4084.</span></div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span class="lg"><img src="img/logo-as.png" alt="AS"></span><span>Residencial Casa Nobre · Rua Etelvino Leal Nunes, Canelinha/SC · WhatsApp (48) 99967-4084</span></div></footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="plan" id="plan"><button class="x" id="x" aria-label="Fechar">×</button><img id="pimg" alt=""></div>
+  <div class="side">
+   <p class="eyebrow" id="pe"></p>
+   <h3 id="pt"></h3>
+   <ul id="pl"></ul>
+   <small>Toque na planta para ampliar.</small>
+   <div class="bts"><a class="btn b3d" id="p3d" href="#">Fazer o tour em 3D</a><a class="btn bwa" id="pwa" target="_blank" rel="noopener" href="#">WhatsApp</a></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const C={
+ 1:{t:'Casa 1 · 3 quartos',r:[['Sala de estar e jantar','15,52 m²'],['Cozinha','6,89 m²'],['Serviço','4,35 m²'],['Suíte','12,04 m²'],['Banheiro da suíte','3,92 m²'],['Quarto 1','9,08 m²'],['Quarto 2','9,21 m²'],['Banheiro','3,90 m²'],['Corredor','5,90 m²'],['Garagem','15,44 m²']]},
+ 2:{t:'Casa 2 · 2 quartos',r:[['Sala de estar e jantar','13,76 m²'],['Cozinha','9,75 m²'],['Gourmet / serviço','15,10 m²'],['Lavabo','1,80 m²'],['Suíte','11,24 m²'],['Banheiro da suíte','3,84 m²'],['Quarto','9,64 m²'],['Banheiro do quarto','3,84 m²'],['Garagem','15,64 m²']]}
+};
+const $=q=>document.querySelector(q),ov=$('#ov');
+function open(n){const c=C[n];$('#pe').textContent='Planta · Residencial Casa Nobre';$('#pt').textContent=c.t;
+ $('#pl').innerHTML=c.r.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('');
+ $('#pimg').src=`img/planta-casa-${n}.png`;$('#pimg').alt='Planta da Casa '+n;$('#p3d').href=`casa-${n}/`;
+ $('#pwa').href='https://wa.me/5548999674084?text='+encodeURIComponent('Olá! Quero saber mais sobre a Casa '+n+' do Residencial Casa Nobre.');
+ $('#plan').classList.remove('zoom');$('#plan').scrollTop=0;ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';history.replaceState(null,'','#casa-'+n);}
+function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname);}
+document.querySelectorAll('.casa').forEach(b=>b.onclick=e=>{if(e.target.closest('.p1'))location.href='casa-'+b.dataset.c+'/';else open(b.dataset.c);});
+$('#x').onclick=close;ov.onclick=e=>{if(e.target===ov)close();};addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+$('#pimg').onclick=()=>$('#plan').classList.toggle('zoom');
+const h=location.hash.match(/casa-(\d)/);if(h&&C[h[1]])open(h[1]);
+</script>
+</body>
+</html>
