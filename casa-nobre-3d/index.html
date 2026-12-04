@@ -30,13 +30,15 @@ button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 #labels{position:fixed;inset:0;pointer-events:none;transition:opacity .3s}
 .lb{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .lb span{font-weight:600;color:var(--mute);margin-left:4px}
-.card{position:fixed;left:14px;bottom:86px;width:min(360px,calc(100% - 28px));padding:14px 16px}
-.card h2{margin:4px 0 2px;font-size:20px}
-.card .area{margin:0;font-size:15px;font-weight:700;color:var(--acc)}
-.card .desc{margin:6px 0 10px;font-size:14px;color:var(--mute);line-height:1.4}
-.ct{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);font-weight:700}
+.card{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 16px));padding:8px 10px}
+.r1{display:flex;align-items:baseline;gap:8px;min-width:0;padding:0 2px 6px}
+.r1 #cn{font-size:12px;color:var(--mute);font-weight:700;flex:none}
+.r1 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.r1 .area{font-size:14px;font-weight:700;color:var(--acc);flex:none;margin-left:auto}
+.card .desc{margin:0 2px 8px;font-size:13px;color:var(--mute);line-height:1.35}
 .x{border:0;font-size:22px;line-height:1;padding:2px 6px}
-.cb{display:flex;gap:6px}.cb button{flex:1;padding:8px 6px}
+.cb{display:flex;gap:5px}.cb button{flex:1;padding:6px 4px;font-size:13px}.cb .ar{flex:.6;font-size:18px;line-height:1}
+body.touring .hd,body.touring .dock,body.touring .hint{display:none}
 .list{position:fixed;right:14px;top:14px;bottom:86px;width:330px;padding:14px 16px;overflow:auto}
 .lh{display:flex;justify-content:space-between;align-items:center}.lh h2{margin:0;font-size:18px}
 .list ol{list-style:none;margin:10px 0 0;padding:0}
@@ -56,7 +58,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
  button{font-size:13px;padding:7px 9px}
  .sep{display:none}
  .sun input{width:110px}
- .card{left:8px;right:8px;width:auto;top:auto;bottom:128px}
+ .card{bottom:8px}
  .list{left:8px;right:8px;width:auto;top:auto;bottom:128px;max-height:52vh}
 }
 </style>
@@ -72,9 +74,9 @@ button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 </header>
 <p class="hint panel" id="hint">Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover</p>
 <div class="card panel" id="card" hidden>
- <div class="ct"><span id="cn"></span><button class="x" id="cx" aria-label="Fechar tour">×</button></div>
- <h2 id="ch"></h2><p class="area" id="ca"></p><p class="desc" id="ce"></p>
- <div class="cb"><button id="cp">‹ Anterior</button><button id="cplay">Pausar</button><button id="cnx">Próximo ›</button></div>
+ <div class="r1"><span id="cn"></span><b id="ch"></b><span class="area" id="ca"></span></div>
+ <p class="desc" id="ce" hidden></p>
+ <div class="cb"><button class="ar" id="cp" aria-label="Anterior">‹</button><button id="cplay">Pausar</button><button class="ar" id="cnx" aria-label="Próximo">›</button><button id="cinfo">Detalhes</button><button id="cx">Sair</button></div>
 </div>
 <aside class="list panel" id="list" hidden>
  <div class="lh"><h2>Cômodos</h2><button class="x" id="lx" aria-label="Fechar lista">×</button></div>
@@ -312,7 +314,7 @@ const P=([x,y],z)=>new V(x*S,z*S,y*S);
 let pos=new V(),look=new V(),mode='orbit',tween=null,roofOn=false,auto=false,timer=0,ti=-1;
 function fly(p1,l1,ms,done){const d=pos.distanceTo(p1);tween={p0:pos.clone(),l0:look.clone(),p1,l1,t0:performance.now(),ms,arc:Math.min(6,d*.18),done};}
 function fov(){cam.fov=mode==='eye'?(cam.aspect<1?80:62):50;cam.updateProjectionMatrix();}
-function setMode(m){mode=m;fov();roof.visible=m==='eye'||roofOn;$('#bOver').classList.toggle('on',m==='orbit');
+function setMode(m){mode=m;fov();document.body.classList.toggle('touring',m==='eye');roof.visible=m==='eye'||roofOn;$('#bOver').classList.toggle('on',m==='orbit');
  $('#hint').textContent=m==='eye'?'Arraste para olhar em volta · roda, pinça ou setas para andar':'Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover';}
 function overPose(){const a=cam.aspect,k=a<.7?1.9:a<1.1?1.4:1;return[new V(3.7+9*k,19*k,12.4+13*k),new V(3.7,0,11.6)];}
 function overview(){auto=false;clearTimeout(timer);$('#card').hidden=true;setMode('orbit');const[p,l]=overPose();fly(p,l,1600);}
@@ -323,6 +325,7 @@ function goTo(s){clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i
 function pause(){if(auto){auto=false;clearTimeout(timer);$('#cplay').textContent='▶ Tocar';}}
 $('#bTour').onclick=()=>{auto=true;goTo(TOUR[0]);};
 $('#bOver').onclick=overview;$('#cx').onclick=overview;
+$('#cinfo').onclick=()=>{const d=$('#ce');d.hidden=!d.hidden;$('#cinfo').classList.toggle('on',!d.hidden);};
 $('#cnx').onclick=()=>{goTo(TOUR[(ti+1)%TOUR.length]);};$('#cp').onclick=()=>{goTo(TOUR[(ti-1+TOUR.length)%TOUR.length]);};
 $('#cplay').onclick=()=>{if(auto)pause();else{auto=true;goTo(TOUR[Math.max(0,ti)]);}};
 $('#bRoof').onclick=()=>{roofOn=!roofOn;$('#bRoof').classList.toggle('on',roofOn);setMode(mode);};
@@ -360,7 +363,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  if(tween){const k=Math.min(1,(t-tween.t0)/tween.ms),e=ease(k);pos.lerpVectors(tween.p0,tween.p1,e);pos.y+=Math.sin(e*Math.PI)*tween.arc;look.lerpVectors(tween.l0,tween.l1,e);if(k>=1){const d=tween.done;tween=null;d&&d();}}
  else if(mode==='eye'){const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
  cam.position.copy(pos);cam.lookAt(look);R.render(scene,cam);
- const show=mode==='orbit'&&!tween;$('#labels').style.opacity=show?1:0;
+ const show=mode==='orbit'&&!tween;const lbs=$('#labels').style;lbs.opacity=show?1:0;lbs.visibility=show?'visible':'hidden';
  if(show){const w=innerWidth,h=innerHeight,z=roof.visible?(3.9):1.1;for(const L of LBL){tmp.set(L.s.c[0]*S,z,L.s.c[1]*S).project(cam);if(tmp.z>1){L.el.style.display='none';continue;}L.el.style.display='';L.el.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*h}px) translate(-50%,-50%)`;}}
  if(first){first=false;$('#load').hidden=true;}}
 applyStyle(0);setSun(10);setMode('orbit');{const[p,l]=overPose();pos.copy(p).add(new V(6,8,6));look.copy(l);fly(p,l,1800);}
