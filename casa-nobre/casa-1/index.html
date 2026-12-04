@@ -223,7 +223,8 @@ function box(x0,y0,x1,y1,z0,z1,mat,par=world,sh=true){const m=new THREE.Mesh(BG,
 const RGC={};
 function rbox(x0,y0,x1,y1,z0,z1,mat,rad=3,par=world){const w=Math.abs(x1-x0),d=Math.abs(y1-y0),h=Math.abs(z1-z0);if(!RBG)return box(x0,y0,x1,y1,z0,z1,mat,par);
  const rr=Math.max(.2,Math.min(rad,w/2-.05,d/2-.05,h/2-.05)),k=[w,h,d,rr].map(v=>v.toFixed(1)).join();const g=RGC[k]||(RGC[k]=new RBG(w*S,h*S,d*S,3,rr*S));
- const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2*S,(z0+z1)/2*S,(y0+y1)/2*S);m.castShadow=m.receiveShadow=true;par.add(m);return m;}
+ let gg=g;if(mat.userData&&mat.userData.wuv){gg=g.clone();const p=gg.attributes.position,uv=gg.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+x0*S)*.8,(p.getZ(i)+y0*S)*.8);uv.needsUpdate=true;}
+ const m=new THREE.Mesh(gg,mat);m.position.set((x0+x1)/2*S,(z0+z1)/2*S,(y0+y1)/2*S);m.castShadow=m.receiveShadow=true;par.add(m);return m;}
 function cyl(x,y,r,z0,z1,mat,par=world,seg=24,r2){const m=new THREE.Mesh(new THREE.CylinderGeometry((r2??r)*S,r*S,(z1-z0)*S,seg),mat);m.position.set(x*S,(z0+z1)/2*S,y*S);m.castShadow=m.receiveShadow=true;par.add(m);return m;}
 function ball(x,y,z,r,mat,par=world,sy=1){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r*S,2),mat);m.scale.y=sy;m.position.set(x*S,z*S,y*S);m.castShadow=m.receiveShadow=true;par.add(m);return m;}
 function floor(x0,y0,x1,y1,mat,tile,el=0){const w=(x1-x0)*S,d=(y1-y0)*S,g=new THREE.PlaneGeometry(w,d),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/tile,uv.getY(i)*d/tile);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2*S,el+.002,(y0+y1)/2*S);m.receiveShadow=true;world.add(m);}
@@ -368,7 +369,7 @@ const hedgeM=new THREE.MeshStandardMaterial({map:leafT,roughness:.95,envMapInten
 const HM={};function hedge(x0,y0,x1,y1,h,par=world){const L=Math.max(Math.abs(x1-x0),Math.abs(y1-y0)),k=Math.round(L/50)+'x'+Math.round(h/50);let m=HM[k];if(!m){const t=leafT.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,L/50),Math.max(1,h/50));m=HM[k]=new THREE.MeshStandardMaterial({map:t,roughness:.95,envMapIntensity:.3});}rbox(x0,y0,x1,y1,0,h,m,12,par);blob(x0,y0,x1,y1,par);}
 const mulchM=MT(ctex((g,s)=>{g.fillStyle='#3b2a1e';g.fillRect(0,0,s,s);for(let k=0;k<6000;k++){g.fillStyle=`hsl(${rnd(18,32)},${rnd(25,45)}%,${rnd(12,30)}%)`;g.fillRect(rnd(0,s),rnd(0,s),rnd(2,7),rnd(1,3));}},256),1,.25);
 const pebM=MT(ctex((g,s)=>{g.fillStyle='#bdb8af';g.fillRect(0,0,s,s);for(let k=0;k<4200;k++){g.fillStyle=`hsl(${rnd(25,45)},${rnd(4,14)}%,${rnd(62,93)}%)`;g.beginPath();g.ellipse(rnd(0,s),rnd(0,s),rnd(2.5,6),rnd(2,4.5),rnd(0,3.2),0,7);g.fill();g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=.8;g.stroke();}},256),.9,.4);
-const flagM=new THREE.MeshStandardMaterial({map:T.conc,color:'#a9a397',roughness:.85,envMapIntensity:.4});
+const flagM=new THREE.MeshStandardMaterial({map:PT('rock_surface_diff'),normalMap:PT('rock_surface_nor_gl',false),color:'#e9e5dd',roughness:.9,envMapIntensity:.35});flagM.userData.wuv=1;
 const bladeG=(()=>{const p=[];for(let i=0;i<30;i++){const a=i*2.4,r=rnd(.01,.08),h=rnd(.42,.8),lean=rnd(.1,.32),w=.011,c=Math.cos(a),s=Math.sin(a);p.push(c*r-s*w,0,s*r+c*w, c*r+s*w,0,s*r-c*w, c*(r+lean),h,s*(r+lean));}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();return g;})();
 const tuftM=['#8a9650','#5d7a3a','#a07f90','#b49a5c'].map(c=>new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.9,envMapIntensity:.3}));
 function tuft(x,y,s=1,k=0,z=0,par=world){const m=new THREE.Mesh(bladeG,tuftM[k%4]);m.position.set(x*S,z*S,y*S);m.scale.set(s,s*rnd(.85,1.15),s);m.rotation.y=x*.37+y*.11;m.castShadow=true;par.add(m);}
