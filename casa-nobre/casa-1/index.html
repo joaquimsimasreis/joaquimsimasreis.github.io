@@ -101,7 +101,7 @@ body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;backgr
 <p class="hint panel" id="hint">Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover</p>
 <p class="osm">Ruas do entorno © colaboradores do OpenStreetMap</p>
 <div class="mm" id="mm"><canvas id="mmc" width="460" height="184"></canvas><button id="bFurn" type="button">Ver vazia</button></div>
-<div class="pov" id="pov" hidden><div class="pvh"><b>Planta · Casa 1</b><span>Toque para ampliar</span><button id="pvx" type="button" aria-label="Fechar">×</button></div><div class="pvb" id="pvb"><img src="../img/planta-casa-1.png?v=20261204f" alt="Planta da Casa 1"></div></div>
+<div class="pov" id="pov" hidden><div class="pvh"><b>Planta · Casa 1</b><span>Toque para ampliar</span><button id="pvx" type="button" aria-label="Fechar">×</button></div><div class="pvb" id="pvb"><img src="../img/planta-casa-1.png?v=20261204e" alt="Planta da Casa 1"></div></div>
 <a class="home" href="../" aria-label="Voltar para a página inicial"><span>‹</span> Voltar ao início</a>
 <div class="tour" id="card" hidden>
  <div class="tprog" id="tprog"></div>
@@ -688,7 +688,7 @@ function mmDraw(){if(!mmOK)return;const c=$('#mmc'),g=c.getContext('2d'),W=c.wid
 $('#bFurn').onclick=()=>{vazia=!vazia;if(furn)furn.visible=!vazia;$('#bFurn').textContent=vazia?'Ver mobiliada':'Ver vazia';mmShot();};
 $('#mmc').onclick=e=>{const r=e.target.getBoundingClientRect(),py=MMY0+(e.clientX-r.left)/r.width*(MMY1-MMY0),px=MMX0+(1-(e.clientY-r.top)/r.height)*(MMX1-MMX0);let best=null,bd=1e9;for(const s of STOPS){if(!s.c)continue;const d=Math.hypot(s.c[0]-px,s.c[1]-py);if(d<bd){bd=d;best=s;}}if(best){pause();goTo(best);}};
 var cutOn=false;const cutP=new THREE.Plane(new THREE.Vector3(0,-1,0),1.45);let cutMats=new Set();
-function setCut(on){cutOn=on;R.localClippingEnabled=true;cutMats.forEach(m=>{m.clippingPlanes=null;m.needsUpdate=true;});cutMats=new Set();
+function setCut(on){cutOn=on;R.localClippingEnabled=true;cutMats.forEach(m=>{m.clippingPlanes=[];m.needsUpdate=true;});cutMats=new Set();
  if(on){const b=new THREE.Box3(),c=new V();[world,furn,roof].forEach(g=>g&&g.traverse(o=>{if(!o.isMesh||o===sky)return;b.setFromObject(o);b.getCenter(c);const x=c.x/S,y=c.z/S;if(x>-20&&x<750&&y>240&&y<1960&&b.max.y>1.45)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>cutMats.add(m));}));
   cutMats.forEach(m=>{m.clippingPlanes=[cutP];m.clipShadows=true;m.needsUpdate=true;});}
  $('#bCut').classList.toggle('on',on);}
