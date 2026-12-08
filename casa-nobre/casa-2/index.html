@@ -246,7 +246,15 @@ function wall(x1,y1,x2,y2,h,ops=[],o={}){
  ops.sort((p,q)=>p.a-q.a).forEach(p=>{
   const s=p.s||0,top=s+p.h,e=p.a+p.w;seg(cur,p.a,0,h);seg(p.a,e,0,s);seg(p.a,e,top,h);
   if(p.k==='open'){}
-  else if(p.k==='door'){seg(p.a,p.a+4,0,p.h,jambM,t+3,true,true);seg(e-4,e,0,p.h,jambM,t+3,true,true);seg(p.a,e,p.h-4,p.h,jambM,t+3,true,true);leaf(hor?x1+p.a+4:x1,hor?y1:y1+p.a+4,hor,p.w-8,p.side);}
+  else if(p.k==='door'){seg(p.a,p.a+4,0,p.h,jambM,t+3,true,true);seg(e-4,e,0,p.h,jambM,t+3,true,true);seg(p.a,e,p.h-4,p.h,jambM,t+3,true,true);leaf(hor?x1+p.a+4:x1,hor?y1:y1+p.a+4,hor,p.w-8,p.side);seg(p.a,e,0,1.8,sillM,t+2,false,true);}
+  else if(p.k==='slide'){const dh=p.mz||p.h,f=4;seg(p.a,e,0,1.8,sillM,t+2,false,true);seg(p.a,p.a+3,0,dh,frameM,t+2,true,true);seg(e-3,e,0,dh,frameM,t+2,true,true);seg(p.a,e,dh-3,dh,frameM,t+2,true,true);
+   if(p.mz){seg(p.a,e,p.mz,top,glassM,1.5,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);}
+   const W=p.w-6,dir=p.dir||-1,g=new THREE.Group(),off=(t/2+2.5)*(p.face||1),hh=dh-3;
+   const pb=(a0,a1,z0,z1,m,th)=>{const b=new THREE.Mesh(BG,m);b.scale.set((a1-a0)*S,(z1-z0)*S,th*S);b.position.set((a0+a1)/2*S,(z0+z1)/2*S,0);b.castShadow=b.receiveShadow=true;g.add(b);};
+   pb(f,W-f,f,hh-f,glassM,1.2);pb(0,W,0,f,frameM,4);pb(0,W,hh-f,hh,frameM,4);pb(0,f,0,hh,frameM,4);pb(W-f,W,0,hh,frameM,4);pb(f,W-f,hh*.62,hh*.62+3,frameM,3);
+   g.position.set((hor?x1+p.a+3:x1+off)*S,0,(hor?y1+off:y1+p.a+3)*S);g.rotation.y=hor?0:-Math.PI/2;g.userData.door=1;world.add(g);
+   const c=g.position.clone(),o=c.clone();if(hor)o.x+=dir*(W-6)*S;else o.z+=dir*(W-6)*S;
+   (window.DOORS=window.DOORS||[]).push({g,slide:1,c,o,cx:(hor?x1+(p.a+e)/2:x1)*S,cz:(hor?y1:y1+(p.a+e)/2)*S,k:0,tg:0});}
   else{const f=4;seg(p.a,e,s,top,glassM,1.5,false,true);seg(p.a,e,s,s+f,frameM,6,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);seg(p.a,p.a+f,s,top,frameM,6,false,true);seg(e-f,e,s,top,frameM,6,false,true);
    if(p.w>100)seg(p.a+p.w/2-2,p.a+p.w/2+2,s,top,frameM,6,false,true);if(p.mz)seg(p.a,e,p.mz-2,p.mz+2,frameM,6,false,true);if(s>0)seg(p.a-4,e+4,s-3,s,sillM,t+8,true,true);}
   cur=e;});
@@ -680,7 +688,7 @@ function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay),[ax,a
  pts[0]=[ax,ay];pts.push([bx,by]);const out=[pts[0]];let a=0;while(a<pts.length-1){let b=pts.length-1;while(b>a+1&&!nLos(pts[a],pts[b]))b--;out.push(pts[b]);a=b;}return out;}
 function moveTo(p1,l1,ms,done){const ax=pos.x/S,ay=pos.z/S,bx=p1.x/S,by=p1.z/S;
  if(mode==='eye'&&pos.y<2.6&&NAV){const raw=nPath(ax,ay,bx,by);if(raw){const pth=wkSmooth(raw);let L=0;const seg=[0];for(let k=1;k<pth.length;k++){L+=Math.hypot(pth[k][0]-pth[k-1][0],pth[k][1]-pth[k-1][1]);seg.push(L);}
-  if(L<4000&&L>1){const dv=look.clone().sub(pos);tween={path:pth,seg,L,t0:performance.now(),lt:performance.now(),ms:Math.max(2200,L/85*1000+1400),y0:pos.y,p1,l1,done,
+  if(L<4000&&L>1){const dv=look.clone().sub(pos);tween={path:pth,seg,L,t0:performance.now(),lt:performance.now(),ms:Math.max(1800,L/115*1000+1000),y0:pos.y,p1,l1,done,
    yaw:Math.atan2(dv.z,dv.x),pit:Math.atan2(dv.y,Math.hypot(dv.x,dv.z))};return;}}}
  if(mode==='eye'&&pos.y<2.6&&p1.y<2.6){fadeCut(p1,l1,done);return;}
  fly(p1,l1,ms,done);}
@@ -700,7 +708,7 @@ function walkTick(t){const tw=tween,dt=Math.min(.1,(t-tw.lt)/1000);tw.lt=t;const
  if(k>=1&&(Math.abs(angD(fy,tw.yaw))<.004&&Math.abs(fp-tw.pit)<.004||t>tw.t0+tw.ms+1200)){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
 [1800,6000,13000].forEach(t=>setTimeout(navBuild,t));
 let doorT=0;function doorTick(t){const D=window.DOORS;if(!D)return;const dt=Math.min(.1,doorT?(t-doorT)/1000:0);doorT=t;const f=1-Math.exp(-dt/.3),eye=pos.y<2.6;
- for(const d of D){const dist=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(eye&&dist<1.75)d.tg=1;else if(!eye||dist>2.5)d.tg=0;if(Math.abs(d.tg-d.k)<.001)continue;d.k+=(d.tg-d.k)*f;const e=d.k*d.k*(3-2*d.k);d.g.rotation.y=d.c+(d.o-d.c)*e;}}
+ for(const d of D){const dist=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(eye&&dist<1.75)d.tg=1;else if(!eye||dist>2.5)d.tg=0;if(Math.abs(d.tg-d.k)<.001)continue;d.k+=(d.tg-d.k)*f;const e=d.k*d.k*(3-2*d.k);if(d.slide)d.g.position.lerpVectors(d.c,d.o,e);else d.g.rotation.y=d.c+(d.o-d.c)*e;}}
 function goTo(s){manual=false;if(cutOn)setCut(false);curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
  tbar(false);moveTo(P(s.e,s.ez||160),P(s.l,s.lz||110),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{if(ti===TOUR.length-1){overview();}else goTo(TOUR[ti+1]);},6500);});
  $('#card').hidden=false;$('#cn').textContent=i>=0?`${i+1} de ${TOUR.length}`:'Cômodo';$('#ch').textContent=s.n;$('#ca').textContent=s.a?s.a+' m²':'';$('#ce').textContent=s.d;$('#tprog').innerHTML=TOUR.map((_,k)=>'<i data-k="'+k+'" class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('');const cd=$('#card');cd.classList.remove('anim');void cd.offsetWidth;cd.classList.add('anim');
@@ -728,7 +736,10 @@ const ptr=new Map(),sph=new THREE.Spherical();
 function rotate(dx,dy){if(mode==='orbit'){const o=pos.clone().sub(look);sph.setFromVector3(o);sph.theta-=dx*.006;sph.phi=Math.min(1.5,Math.max(.12,sph.phi-dy*.006));pos.copy(look).add(o.setFromSpherical(sph));}
  else{const d=look.clone().sub(pos);sph.setFromVector3(d);sph.theta+=dx*.004;sph.phi=Math.min(2.6,Math.max(.4,sph.phi-dy*.004));sph.radius=1;look.copy(pos).add(d.setFromSpherical(sph));}}
 function zoom(f){if(mode==='orbit'){const o=pos.clone().sub(look),L=Math.min(70,Math.max(2.5,o.length()*f));pos.copy(look).add(o.setLength(L));}else walk((1-f)*5);}
-function walk(m){const d=look.clone().sub(pos);d.y=0;d.normalize().multiplyScalar(m);if(NAV&&mode==='eye'&&pos.y<2.6){const nx=(pos.x+d.x)/S,ny=(pos.z+d.z)/S,ox=pos.x/S,oy=pos.z/S,inNow=nFree(ox,oy);if(inNow&&!nFree(nx,ny)){if(nFree(nx,oy))d.z=0;else if(nFree(ox,ny))d.x=0;else return;}}pos.add(d);look.add(d);}
+function walk(m){const d=look.clone().sub(pos);d.y=0;d.normalize();if(!(NAV&&mode==='eye'&&pos.y<2.6)){d.multiplyScalar(m);pos.add(d);look.add(d);return;}
+ const n=Math.max(1,Math.ceil(Math.abs(m)/.04)),sx=d.x*m/n,sz=d.z*m/n;
+ const ok=(dx,dz)=>{if(!dx&&!dz)return false;const ox=pos.x/S,oy=pos.z/S,nx=ox+dx/S,ny=oy+dz/S,l=Math.hypot(dx,dz)/S;if(!nFree(nx,ny)&&nFree(ox,oy))return false;return nClear([ox,oy],[ox+dx/S/l*(l+22),oy+dz/S/l*(l+22)]);};
+ for(let i=0;i<n;i++){let dx=sx,dz=sz;if(!ok(dx,dz)){if(ok(dx,0))dz=0;else if(ok(0,dz))dx=0;else break;}pos.x+=dx;pos.z+=dz;look.x+=dx;look.z+=dz;}}
 function pan(dx,dy){if(mode!=='orbit')return;const k=pos.distanceTo(look)*.0016,r=new V().setFromMatrixColumn(cam.matrix,0),u=new V().setFromMatrixColumn(cam.matrix,1),m=r.multiplyScalar(-dx*k).add(u.multiplyScalar(dy*k));pos.add(m);look.add(m);}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});pause();});
