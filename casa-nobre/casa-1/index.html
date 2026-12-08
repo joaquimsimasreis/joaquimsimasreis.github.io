@@ -141,6 +141,7 @@ body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;backgr
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
@@ -536,6 +537,8 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
  const wd=MW(st.wood),lg=M(st.legs,{roughness:.4,metalness:.35}),fab=MF(st.sofa),fab2=MF(shade(st.sofa,1.07)),acc=MF(st.accent),white=MF('#f4f2ee'),stone=M(st.counter,{roughness:.25,envMapIntensity:.9}),cab=M(st.cab,{roughness:.4});
  const shadeM=M('#fff3dc',{roughness:.9,emissive:'#ffd9a0',emissiveIntensity:.3});
  const leg=(x,y,h,rad=1.8)=>cy(x,y,rad,0,h,lg,10);
+ const GLC={};function GLM(id,x,y,ry,z,par){if(!THREE.GLTFLoader)return;(GLC[id]||(GLC[id]=new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.gltf'))).then(g=>{const o=g.scene.clone(true);o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
+ o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(m.material)m.material.envMapIntensity=.9;}});(par||world).add(o);}).catch(()=>{});}
  const chair=(x,y,f)=>{const cm=st.chairFab?MF(st.chair):MW(st.chair);r(x-22,y-21,x+22,y+21,42,48,cm,2);[[-17,-16],[17,-16],[-17,16],[17,16]].forEach(([i,j])=>leg(x+i,y+j,42,1.5));
   const k={n:[x-22,y-22,x+22,y-17],s:[x-22,y+17,x+22,y+22],w:[x-22,y-22,x-17,y+22],e:[x+17,y-22,x+22,y+22]}[f];r(k[0],k[1],k[2],k[3],48,92,cm,2);sh(x-22,y-22,x+22,y+22);};
  const plant=(x,y,s=1)=>{cy(x,y,13*s,0,36*s,M(st.pot,{roughness:.5}),24,15*s);cy(x,y,13.5*s,35*s,36.5*s,M('#3b2a1e',{roughness:1}),24);
@@ -561,7 +564,7 @@ const accW=M(st.wallA,{roughness:.95});
  r(11,1495,105,1705,10,40,fab,4);r(11,1495,35,1705,40,88,fab,6);r(11,1495,105,1518,10,64,fab,6);r(11,1682,105,1705,10,64,fab,6);
  r(35,1519,103,1599,40,53,fab2,6);r(35,1601,103,1681,40,53,fab2,6);r(36,1522,54,1597,53,84,fab2,7);r(36,1603,54,1679,53,84,fab2,7);
  r(54,1538,67,1580,52,79,acc,6);r(54,1620,67,1662,52,79,acc,6);[[18,1502],[98,1502],[18,1698],[98,1698]].forEach(([x,y])=>leg(x,y,10,2));sh(11,1495,105,1705);
- r(135,1562,195,1638,32,36,wd,1.5);r(143,1570,187,1630,0,32,lg,1);sh(135,1562,195,1638);r(157,1588,174,1612,36,44,M(st.accent,{roughness:.3}),2);
+ GLM('modern_coffee_table_01',165.0,1600.0,0,0,F);sh(135,1562,195,1638);GLM('potted_plant_04',165.0,1570.0,0,39,F);GLM('potted_plant_01',100,1755,.6,0,F);
  r(262,1505,297,1665,18,56,wd,1);[[268,1512],[291,1512],[268,1658],[291,1658]].forEach(([x,y])=>leg(x,y,18,1.5));r(291.5,1525,294.5,1645,100,168,blkM,.5);sh(262,1505,297,1665);
  cy(279,1540,7,56,84,M(st.accent,{roughness:.25}),20,4);b(270,1610,292,1630,56,59.5,'#7a3b2e');b(271,1611,291,1629,59.5,63,'#2f4a5c');b(270,1610,292,1630,63,66.5,'#d8cbb3');
  r(10.6,1542,12.6,1658,122,202,lg,.6);box(12.6,1548,13.2,1652,128,196,MT(artTex(st.art),.8,.3),F,false);
@@ -701,10 +704,10 @@ function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)g[j*NW+i]=1;}));NAV=g;}catch(e){NAV=null;}}
 const nCell=(x,y)=>{const i=Math.floor((x-NX0)/NC),j=Math.floor((y-NY0)/NC);return(i<0||j<0||i>=NW||j>=NH)?-1:j*NW+i;};
 const nFree=(x,y)=>{const c=nCell(x,y);return c>=0&&!NAV[c];};
-function nNear(c){if(c<0)return -1;if(!NAV[c])return c;const seen=new Set([c]);let q=[c];for(let r=0;r<40&&q.length;r++){const nq=[];for(const k of q){const i=k%NW,j=(k-i)/NW;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=NW||jj>=NH)continue;const n=jj*NW+ii;if(seen.has(n))continue;seen.add(n);if(!NAV[n])return n;nq.push(n);}}q=nq;}return -1;}
+function nNear(c,pt){if(c<0)return -1;if(!NAV[c])return c;const ok=n=>{if(!pt)return true;const i=n%NW,j=(n-i)/NW;return nClear(pt,[NX0+(i+.5)*NC,NY0+(j+.5)*NC]);};const seen=new Set([c]);let q=[c];for(let r=0;r<40&&q.length;r++){const nq=[];for(const k of q){const i=k%NW,j=(k-i)/NW;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=NW||jj>=NH)continue;const n=jj*NW+ii;if(seen.has(n))continue;seen.add(n);if(!NAV[n]&&ok(n))return n;nq.push(n);}}q=nq;}return -1;}
 function nLos(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/4);for(let k=1;k<n;k++){const t=k/n;if(!nFree(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false;}return true;}
 const nRC=new THREE.Raycaster();let nMs=null;function nClear(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*S;if(d<.01)return true;nRC.set(new V(a[0]*S,1.3,a[1]*S),new V((b[0]-a[0])*S/d,0,(b[1]-a[1])*S/d));nRC.far=d;if(!nMs){nMs=[];world.traverse(o=>{if(o.isMesh&&o!==sky)nMs.push(o);});}return !nRC.intersectObjects(nMs,false).some(h=>h.object.visible&&h.object!==sky);}
-function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay));let e=nNear(nCell(bx,by));if(s<0||e<0)return null;
+function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay),[ax,ay]);let e=nNear(nCell(bx,by),[bx,by]);if(s<0||e<0)return null;
  const N=NW*NH,gS=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),cl=new Uint8Array(N),h=[];const ei=e%NW,ej=(e-ei)/NW;
  const H=k=>{const i=k%NW,j=(k-i)/NW,dx=Math.abs(i-ei),dy=Math.abs(j-ej);return Math.max(dx,dy)+.414*Math.min(dx,dy);};
  const push=(k,f)=>{h.push([f,k]);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p;}};
