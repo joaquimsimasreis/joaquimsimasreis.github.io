@@ -679,19 +679,25 @@ function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay),[ax,a
  if(from[e]<0&&s!==e){const bi=best%NW,bj=(best-bi)/NW,bp=[NX0+(bi+.5)*NC,NY0+(bj+.5)*NC];if(Math.hypot(bp[0]-bx,bp[1]-by)>170||!nClear(bp,[bx,by]))return null;e=best;}const pts=[];for(let k=e;k>=0;k=from[k]){const i=k%NW,j=(k-i)/NW;pts.push([NX0+(i+.5)*NC,NY0+(j+.5)*NC]);if(k===s)break;}pts.reverse();
  pts[0]=[ax,ay];pts.push([bx,by]);const out=[pts[0]];let a=0;while(a<pts.length-1){let b=pts.length-1;while(b>a+1&&!nLos(pts[a],pts[b]))b--;out.push(pts[b]);a=b;}return out;}
 function moveTo(p1,l1,ms,done){const ax=pos.x/S,ay=pos.z/S,bx=p1.x/S,by=p1.z/S;
- if(mode==='eye'&&pos.y<2.6&&NAV){const pth=nPath(ax,ay,bx,by);if(pth){let L=0;const seg=[0];for(let k=1;k<pth.length;k++){L+=Math.hypot(pth[k][0]-pth[k-1][0],pth[k][1]-pth[k-1][1]);seg.push(L);}
-  if(L<4000&&L>1){tween={path:pth,seg,L,t0:performance.now(),ms:Math.max(1400,L/120*1000+600),y0:pos.y,p1,l1,l0:look.clone(),done};return;}}}
+ if(mode==='eye'&&pos.y<2.6&&NAV){const raw=nPath(ax,ay,bx,by);if(raw){const pth=wkSmooth(raw);let L=0;const seg=[0];for(let k=1;k<pth.length;k++){L+=Math.hypot(pth[k][0]-pth[k-1][0],pth[k][1]-pth[k-1][1]);seg.push(L);}
+  if(L<4000&&L>1){const dv=look.clone().sub(pos);tween={path:pth,seg,L,t0:performance.now(),lt:performance.now(),ms:Math.max(2200,L/85*1000+1400),y0:pos.y,p1,l1,done,
+   yaw:Math.atan2(dv.z,dv.x),pit:Math.atan2(dv.y,Math.hypot(dv.x,dv.z))};return;}}}
  if(mode==='eye'&&pos.y<2.6&&p1.y<2.6){fadeCut(p1,l1,done);return;}
  fly(p1,l1,ms,done);}
 let fadeEl=null;function fadeCut(p1,l1,done){if(!fadeEl){fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b0d0c;opacity:0;pointer-events:none;transition:opacity .38s ease;z-index:40';document.body.appendChild(fadeEl);}
  tween=null;fadeEl.style.opacity=1;setTimeout(()=>{pos.copy(p1);look.copy(l1);fadeEl.style.opacity=0;done&&done();},420);}
+/* curvas suaves nos cantos (raio até 45 cm), como um estabilizador de câmera */
+function wkSmooth(P0){if(P0.length<3)return P0;const out=[P0[0]];for(let k=1;k<P0.length-1;k++){const a=P0[k-1],b=P0[k],c=P0[k+1],la=Math.hypot(b[0]-a[0],b[1]-a[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(45,la/2,lc/2);
+  if(r<2){out.push(b);continue;}const p=[b[0]+(a[0]-b[0])*r/la,b[1]+(a[1]-b[1])*r/la],q=[b[0]+(c[0]-b[0])*r/lc,b[1]+(c[1]-b[1])*r/lc];
+  for(let t=0;t<=1.0001;t+=1/8){const u=1-t;out.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]]);}}out.push(P0[P0.length-1]);return out;}
 const wkP=(tw,d)=>{const sg=tw.seg,pt=tw.path;let k=1;while(k<sg.length-1&&sg[k]<d)k++;const t=(d-sg[k-1])/Math.max(1e-6,sg[k]-sg[k-1]);return[pt[k-1][0]+(pt[k][0]-pt[k-1][0])*t,pt[k-1][1]+(pt[k][1]-pt[k-1][1])*t];};
-function walkTick(t){const tw=tween,k=Math.min(1,(t-tw.t0)/tw.ms),e=k<.12?k*k/.024:k>.88?1-(1-k)*(1-k)/.024:(k-.06)/.88,d=Math.min(1,Math.max(0,e))*tw.L;
- const[x,y]=wkP(tw,d),[ax,ay]=wkP(tw,Math.min(tw.L,d+90)),bob=Math.sin(d/68*Math.PI)*.012*(1-Math.pow(k,6)),ey=tw.y0+(tw.p1.y-tw.y0)*k;
- pos.set(x*S,ey+Math.abs(bob),y*S);const ahead=new V(ax*S,ey-.08,ay*S);if(ahead.distanceTo(pos)<.05)ahead.copy(tw.l1);
- const w=Math.max(0,(k-.62)/.38),wl=w*w*(3-2*w),lt=ahead.clone().sub(pos).normalize().lerp(tw.l1.clone().sub(tw.p1).normalize(),wl).normalize();
- if(k<.15){const a0=tw.l0.clone().sub(pos).normalize();lt.lerp(a0,1-k/.15).normalize();}look.copy(pos).add(lt);
- if(k>=1){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
+function walkTick(t){const tw=tween,dt=Math.min(.1,(t-tw.lt)/1000);tw.lt=t;const k=Math.min(1,(t-tw.t0)/tw.ms),e=k*k*k*(k*(k*6-15)+10),d=e*tw.L;
+ const[x,y]=wkP(tw,d),[ax,ay]=wkP(tw,Math.min(tw.L,d+80)),fd=tw.l1.clone().sub(tw.p1),fy=Math.atan2(fd.z,fd.x),fp=Math.atan2(fd.y,Math.hypot(fd.x,fd.z));
+ const py=(Math.hypot(ax-x,ay-y)>5)?Math.atan2(ay-y,ax-x):fy,w0=Math.max(0,Math.min(1,(k-.5)/.42)),w=w0*w0*(3-2*w0);
+ const ty=py+angD(fy,py)*w,tp=-.06+(fp+.06)*w,f=1-Math.exp(-dt/.45);tw.yaw+=angD(ty,tw.yaw)*f;tw.pit+=(tp-tw.pit)*f;
+ pos.set(x*S,tw.y0+(tw.p1.y-tw.y0)*e,y*S);look.set(pos.x+Math.cos(tw.yaw)*Math.cos(tw.pit),pos.y+Math.sin(tw.pit),pos.z+Math.sin(tw.yaw)*Math.cos(tw.pit));
+ if(k>=1&&(Math.abs(angD(fy,tw.yaw))<.004&&Math.abs(fp-tw.pit)<.004||t>tw.t0+tw.ms+1200)){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
 [1800,6000,13000].forEach(t=>setTimeout(navBuild,t));
 function goTo(s){manual=false;if(cutOn)setCut(false);curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
  tbar(false);moveTo(P(s.e,s.ez||160),P(s.l,s.lz||110),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{if(ti===TOUR.length-1){overview();}else goTo(TOUR[ti+1]);},6500);});
