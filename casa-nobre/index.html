@@ -6,11 +6,11 @@
 <title>Residencial Casa Nobre · Canelinha/SC</title>
 <meta name="description" content="Residencial Casa Nobre, em Canelinha/SC: duas casas com sala de pé-direito duplo, garagem coberta e área de lazer. Faça o tour em 3D pelas duas casas.">
 <meta property="og:title" content="Residencial Casa Nobre · Canelinha/SC">
-<meta property="og:description" content="Duas casas com tour em 3D.">
-<meta property="og:image" content="img/fotos/hero.jpg?v=20261207f">
+<meta property="og:description" content="Duas casas com imagens realistas, vídeo do passeio e tour em 3D.">
+<meta property="og:image" content="img/fotos/hero.jpg?v=20261208b">
 <meta name="theme-color" content="#0f2a19">
 <link rel="icon" href="img/logo-as.png">
-<link rel="preload" as="image" href="img/fotos/hero.jpg?v=20261207f">
+<link rel="preload" as="image" href="img/fotos/hero.jpg?v=20261208b">
 <style>
 :root{--dk:#0f2a19;--g:#689818;--lm:#b5e04a;--bg:#f6f4ef;--card:#fff;--ink:#18211b;--mute:#5b655e;--line:#e3e0d8;--r:18px;--sh:0 18px 50px rgba(15,42,25,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .menu{display:flex;gap:26px;margin-left:auto;color:rgba(255,255,255,.86);font-weight:700;font-size:14.5px}
 .menu a:hover{color:var(--lm)}
 .nav .btn{height:42px;padding:0 18px;font-size:14px}
-.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;background:#0f2a19 url(img/fotos/hero.jpg?v=20261207f) center/cover no-repeat;overflow:hidden}
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;background:#0f2a19 url(img/fotos/hero.jpg?v=20261208b) center/cover no-repeat;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,12,.82) 0%,rgba(8,20,12,.55) 38%,rgba(8,20,12,0) 70%),linear-gradient(180deg,rgba(8,20,12,.55) 0%,rgba(8,20,12,0) 26%,rgba(8,20,12,.2) 60%,rgba(8,20,12,.92) 100%)}
 .hero .wrap{position:relative;padding:150px 0 44px}
 .hero .eb{color:var(--lm)}
@@ -132,7 +132,7 @@ section{padding:clamp(70px,9vw,120px) 0}
 .addr svg{width:26px;height:26px;color:var(--g);flex:none;margin-top:2px}
 .addr b{display:block}.addr span{color:var(--mute);font-size:14.5px}
 .fin{padding:0 0 clamp(70px,9vw,110px)}
-.fbox{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:clamp(40px,6vw,76px);background:var(--dk) url(img/fotos/c2-piscina.jpg?v=20261207f) center/cover}
+.fbox{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:clamp(40px,6vw,76px);background:var(--dk) url(img/fotos/c2-piscina.jpg?v=20261208b) center/cover}
 .fbox:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,15,.94) 0%,rgba(10,26,15,.75) 55%,rgba(10,26,15,.35) 100%)}
 .fbox>*{position:relative}
 .fbox h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;max-width:620px;margin:10px 0 14px}
@@ -189,6 +189,14 @@ footer .lg{display:inline-flex;margin-bottom:14px}
  .lb{padding:56px 8px}.lb .pv,.lb .nx{top:auto;bottom:14px;transform:none;width:46px;height:46px}.lb .cap{bottom:24px;font-size:12.5px}
  .fwa{width:56px;height:56px;right:16px}
 }
+.vid{background:var(--dk);color:#f4f1ea}
+.vid .hd p,.vid .hd .eb{color:rgba(244,241,234,.72)}.vid .hd .eb{color:var(--lm)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:34px;margin-top:34px}
+.vids figure{margin:0}
+.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0b130e;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.vids figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:700}
+.vids figcaption a{color:var(--lm);font-size:14px}
+@media (max-width:760px){.vids{grid-template-columns:minmax(0,320px);gap:40px}}
 </style>
 </head>
 <body>
@@ -201,7 +209,7 @@ footer .lg{display:inline-flex;margin-bottom:14px}
 <header class="nav" id="nav">
  <div class="wrap">
   <a class="brand" href="#topo" aria-label="Residencial Casa Nobre, início"><span class="lg"><img src="img/logo-as.png" alt="AS Empreendimentos"></span><span><b>Casa Nobre</b><small>Residencial · Canelinha/SC</small></span></a>
-  <nav class="menu"><a href="#casas">As casas</a><a href="#galeria">Galeria</a><a href="#tour">Tour 3D</a><a href="#medidas">Medidas</a><a href="#local">Localização</a></nav>
+  <nav class="menu"><a href="#casas">As casas</a><a href="#galeria">Galeria</a><a href="#video">Vídeo</a><a href="#tour">Tour 3D</a><a href="#medidas">Medidas</a><a href="#local">Localização</a></nav>
   <a class="btn lm" data-wa="Olá! Quero saber mais sobre o Residencial Casa Nobre." href="https://wa.me/5548999674084" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp"><svg><use href="#wa"/></svg><span>Fale conosco</span></a>
  </div>
 </header>
@@ -227,23 +235,23 @@ footer .lg{display:inline-flex;margin-bottom:14px}
   <div class="hd rv"><p class="eb">As casas</p><h2 class="serif">Escolha a casa que combina com você</h2><p>Mesmo padrão de acabamento, dois projetos diferentes. Veja as medidas, as imagens do projeto e entre em cada cômodo pelo tour em 3D.</p></div>
   <div class="casas">
    <article class="casa rv">
-    <div class="ph"><img src="img/fotos/c1-jardim-p.jpg?v=20261207f" srcset="img/fotos/c1-jardim-p.jpg?v=20261207f 800w,img/fotos/c1-jardim.jpg?v=20261207f 1600w" sizes="(max-width:980px) 100vw,580px" alt="Casa 1: jardim e entrada" loading="lazy"><span class="tg">Casa 1</span><a class="t3" href="casa-1/?v=20261207f"><i></i>Tour 3D disponível</a></div>
+    <div class="ph"><img src="img/fotos/c1-jardim-p.jpg?v=20261208b" srcset="img/fotos/c1-jardim-p.jpg?v=20261208b 800w,img/fotos/c1-jardim.jpg?v=20261208b 1600w" sizes="(max-width:980px) 100vw,580px" alt="Casa 1: jardim e entrada" loading="lazy"><span class="tg">Casa 1</span><a class="t3" href="casa-1/?v=20261208b"><i></i>Tour 3D disponível</a></div>
     <div class="bd">
      <h3 class="serif">3 quartos, sendo 1 suíte</h3>
      <p class="sub">Sala com pé-direito duplo, cozinha integrada, serviço com churrasqueira e garagem coberta.</p>
      <div class="nums"><div><b>86,25 m²</b><span>área útil</span></div><div><b>97,50 m²</b><span>área privativa</span></div><div><b>185,75 m²</b><span>terreno</span></div></div>
      <ul class="chk"><li>Suíte com guarda-roupa</li><li>2 banheiros com box até o teto</li><li>Churrasqueira com coifa</li><li>Jardim com palmeiras na frente</li></ul>
-     <div class="bts"><a class="btn dk" href="casa-1/?v=20261207f"><svg><use href="#cube"/></svg>Tour 3D</a><button class="btn ln" data-planta="1"><svg><use href="#plan"/></svg>Ver medidas</button></div>
+     <div class="bts"><a class="btn dk" href="casa-1/?v=20261208b"><svg><use href="#cube"/></svg>Tour 3D</a><button class="btn ln" data-planta="1"><svg><use href="#plan"/></svg>Ver medidas</button></div>
     </div>
    </article>
    <article class="casa rv">
-    <div class="ph"><img src="img/fotos/c2-piscina-p.jpg?v=20261207f" srcset="img/fotos/c2-piscina-p.jpg?v=20261207f 800w,img/fotos/c2-piscina.jpg?v=20261207f 1600w" sizes="(max-width:980px) 100vw,580px" alt="Casa 2: quintal com piscina" loading="lazy"><span class="tg">Casa 2</span><a class="t3" href="casa-2/?v=20261207f"><i></i>Tour 3D disponível</a></div>
+    <div class="ph"><img src="img/fotos/c2-piscina-p.jpg?v=20261208b" srcset="img/fotos/c2-piscina-p.jpg?v=20261208b 800w,img/fotos/c2-piscina.jpg?v=20261208b 1600w" sizes="(max-width:980px) 100vw,580px" alt="Casa 2: quintal com piscina" loading="lazy"><span class="tg">Casa 2</span><a class="t3" href="casa-2/?v=20261208b"><i></i>Tour 3D disponível</a></div>
     <div class="bd">
      <h3 class="serif">2 quartos, cada um com banheiro</h3>
      <p class="sub">Sala com pé-direito duplo, cozinha ampla, espaço gourmet com churrasqueira, piscina no quintal, lavabo e garagem coberta.</p>
      <div class="nums"><div><b>85,77 m²</b><span>área útil</span></div><div><b>100,70 m²</b><span>área privativa</span></div><div><b>2 suítes</b><span>+ lavabo</span></div></div>
      <ul class="chk"><li>Piscina com deck de madeira</li><li>Espaço gourmet integrado</li><li>Box de vidro até o teto</li><li>Jardim e deck na frente</li></ul>
-     <div class="bts"><a class="btn dk" href="casa-2/?v=20261207f"><svg><use href="#cube"/></svg>Tour 3D</a><button class="btn ln" data-planta="2"><svg><use href="#plan"/></svg>Ver medidas</button></div>
+     <div class="bts"><a class="btn dk" href="casa-2/?v=20261208b"><svg><use href="#cube"/></svg>Tour 3D</a><button class="btn ln" data-planta="2"><svg><use href="#plan"/></svg>Ver medidas</button></div>
     </div>
    </article>
   </div>
@@ -268,9 +276,19 @@ footer .lg{display:inline-flex;margin-bottom:14px}
 
 <section id="galeria">
  <div class="wrap">
-  <div class="hd rv"><p class="eb">Galeria</p><h2 class="serif">Cada ambiente, do jardim aos quartos</h2><p>Imagens do projeto em 3D. Toque em uma imagem para ampliar.</p></div>
+  <div class="hd rv"><p class="eb">Galeria</p><h2 class="serif">Cada ambiente, do jardim aos quartos</h2><p>Imagens realistas do projeto. Toque em uma imagem para ampliar.</p></div>
   <div class="tabs" role="tablist"><button class="on" data-g="1">Casa 1 · 3 quartos</button><button data-g="2">Casa 2 · 2 quartos</button></div>
   <div class="gal rv" id="gal"></div>
+ </div>
+</section>
+
+<section class="vid" id="video">
+ <div class="wrap">
+  <div class="hd center rv"><p class="eb">Vídeo</p><h2 class="serif">Um passeio pela casa, do portão aos quartos</h2><p>Aperte o play e caminhe por cada ambiente como se já estivesse lá.</p></div>
+  <div class="vids">
+   <figure class="rv"><video src="video/tour-casa-1.mp4?v=20261208b" poster="img/fotos/c1-fachada-p.jpg?v=20261208b" controls muted playsinline loop preload="none" aria-label="Vídeo do passeio pela Casa 1"></video><figcaption><span>Casa 1 · 3 quartos</span><a href="casa-1/?v=20261208b">Tour 3D ›</a></figcaption></figure>
+   <figure class="rv"><video src="video/tour-casa-2.mp4?v=20261208b" poster="img/fotos/c2-fachada-p.jpg?v=20261208b" controls muted playsinline loop preload="none" aria-label="Vídeo do passeio pela Casa 2"></video><figcaption><span>Casa 2 · 2 quartos</span><a href="casa-2/?v=20261208b">Tour 3D ›</a></figcaption></figure>
+  </div>
  </div>
 </section>
 
@@ -278,11 +296,11 @@ footer .lg{display:inline-flex;margin-bottom:14px}
  <div class="wrap">
   <div>
    <div class="hd rv"><p class="eb">Tour em 3D</p><h2 class="serif">Entre na casa antes de ela ficar pronta</h2><p>Funciona no celular e no computador, sem instalar nada.</p></div>
-   <ol class="rv"><li>O tour passa sozinho por todos os cômodos, da fachada ao quintal.</li><li>Em cada parada aparecem o nome e a metragem do cômodo.</li><li>Pause quando quiser e ande livremente pela casa.</li><li>O minimapa no canto mostra onde você está. Toque nela para ir direto a um cômodo.</li><li>Veja a casa mobiliada ou vazia, com um toque.</li><li>No modo Maquete, as paredes são cortadas à meia altura para você ver a planta mobiliada de cima.</li></ol>
-   <div class="cta rv"><a class="btn lm" href="casa-1/?v=20261207f"><svg><use href="#cube"/></svg>Tour da Casa 1</a><a class="btn gl" href="casa-2/?v=20261207f"><svg><use href="#cube"/></svg>Tour da Casa 2</a></div>
+   <ol class="rv"><li>O tour passa sozinho por todos os cômodos, da fachada ao quintal.</li><li>Em cada parada aparecem o nome e a metragem do cômodo.</li><li>Pause quando quiser e ande livremente pela casa.</li><li>As portas se abrem sozinhas enquanto você caminha pela casa.</li><li>Em cada cômodo, veja também a foto realista do ambiente.</li><li>Veja a casa mobiliada ou vazia, com um toque.</li><li>No modo Maquete, as paredes são cortadas à meia altura para você ver a casa mobiliada de cima.</li></ol>
+   <div class="cta rv"><a class="btn lm" href="casa-1/?v=20261208b"><svg><use href="#cube"/></svg>Tour da Casa 1</a><a class="btn gl" href="casa-2/?v=20261208b"><svg><use href="#cube"/></svg>Tour da Casa 2</a></div>
   </div>
-  <a class="tv rv" href="casa-2/?v=20261207f" aria-label="Abrir o tour 3D da Casa 2">
-   <img src="img/fotos/c2-sala-p.jpg?v=20261207f" srcset="img/fotos/c2-sala-p.jpg?v=20261207f 800w,img/fotos/c2-sala.jpg?v=20261207f 1600w" sizes="(max-width:980px) 100vw,560px" alt="Sala da Casa 2 no tour 3D" loading="lazy">
+  <a class="tv rv" href="casa-2/?v=20261208b" aria-label="Abrir o tour 3D da Casa 2">
+   <img src="img/fotos/c2-sala-p.jpg?v=20261208b" srcset="img/fotos/c2-sala-p.jpg?v=20261208b 800w,img/fotos/c2-sala.jpg?v=20261208b 1600w" sizes="(max-width:980px) 100vw,560px" alt="Sala da Casa 2 no tour 3D" loading="lazy">
    <div class="cd"><i><u></u><u></u><u class="c"></u><u></u><u></u><u></u><u></u></i><small>Casa Nobre · Casa 2</small><b>Sala de estar e jantar <span>13,76 m²</span></b></div>
   </a>
  </div>
@@ -295,7 +313,7 @@ footer .lg{display:inline-flex;margin-bottom:14px}
   <div class="pl rv" style="display:block;max-width:760px">
    
    <div class="rooms"><h3 class="serif" id="pt">Casa 1</h3><p class="sub" id="ps"></p><ul id="pl"></ul>
-    <div class="bts"><a class="btn dk" id="p3d" href="casa-1/?v=20261207f"><svg><use href="#cube"/></svg>Tour 3D</a><a class="btn ln" id="pwa" href="https://wa.me/5548999674084" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a></div>
+    <div class="bts"><a class="btn dk" id="p3d" href="casa-1/?v=20261208b"><svg><use href="#cube"/></svg>Tour 3D</a><a class="btn ln" id="pwa" href="https://wa.me/5548999674084" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a></div>
    </div>
   </div>
  </div>
@@ -338,10 +356,10 @@ footer .lg{display:inline-flex;margin-bottom:14px}
 <div class="lb" id="lb" aria-hidden="true"><img id="lbi" alt=""><button class="x" id="lbx" aria-label="Fechar">×</button><button class="pv" id="lbp" aria-label="Anterior">‹</button><button class="nx" id="lbn" aria-label="Próxima">›</button><span class="cap" id="lbc"></span></div>
 
 <script>
-const V='?v=20261207f',$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const V='?v=20261208b',$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const G={
- 1:[['c1-fachada','Fachada'],['c1-jardim','Jardim e garagem'],['c1-sala','Sala de estar e jantar'],['c1-cozinha','Cozinha'],['c1-suite','Suíte'],['c1-quarto1','Quarto 1'],['c1-quarto2','Quarto 2']],
- 2:[['c2-fachada','Fachada'],['c2-piscina','Quintal com piscina'],['c2-sala','Sala de estar e jantar'],['c2-cozinha','Cozinha'],['c2-gourmet','Espaço gourmet'],['c2-suite','Suíte'],['c2-quarto','Quarto']]
+ 1:[['c1-aerea','Vista aérea'],['c1-fachada','Fachada'],['c1-jardim','Jardim e entrada'],['c1-sala','Sala de estar e jantar'],['c1-cozinha','Cozinha'],['c1-servico','Serviço com churrasqueira'],['c1-suite','Suíte'],['c1-quarto1','Quarto 1'],['c1-garagem','Garagem coberta'],['c1-quintal','Quintal']],
+ 2:[['c2-aerea','Vista aérea'],['c2-fachada','Fachada'],['c2-jardim','Jardim e entrada'],['c2-sala','Sala de estar e jantar'],['c2-cozinha','Cozinha'],['c2-gourmet','Espaço gourmet'],['c2-piscina','Quintal com piscina'],['c2-suite','Suíte'],['c2-quarto','Quarto'],['c2-garagem','Garagem coberta']]
 };
 const P={
  1:{t:'Casa 1 · 3 quartos',s:'86,25 m² úteis · 97,50 m² privativos · terreno de 185,75 m²',r:[['Sala de estar e jantar','15,52 m²'],['Cozinha','6,89 m²'],['Serviço','4,35 m²'],['Suíte','12,04 m²'],['Banheiro da suíte','3,92 m²'],['Quarto 1','9,08 m²'],['Quarto 2','9,21 m²'],['Banheiro','3,90 m²'],['Corredor','5,90 m²'],['Garagem','15,44 m²']]},
@@ -373,6 +391,11 @@ $$('[data-planta]').forEach(b=>b.onclick=()=>{planta(+b.dataset.planta);$('#medi
 if(/^#casa-[12]$/.test(location.hash)){planta(+location.hash.slice(-1));setTimeout(()=>$('#medidas').scrollIntoView(),50);}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
+</script>
+<script>
+(()=>{const vs=[...document.querySelectorAll('.vids video')];if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.35){if(v.dataset.u!=='1'){v.muted=true;v.play().catch(()=>{});}}else if(!v.paused&&v.dataset.u!=='1')v.pause();}),{threshold:[0,.35,.7]});
+vs.forEach(v=>{io.observe(v);v.addEventListener('volumechange',()=>{if(!v.muted)v.dataset.u='1';});v.addEventListener('pause',()=>{if(document.visibilityState==='visible'&&v.dataset.u)v.dataset.u='1';});});})();
 </script>
 </body>
 </html>
