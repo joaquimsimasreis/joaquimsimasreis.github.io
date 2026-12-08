@@ -235,7 +235,7 @@ function clad(f,fix,a0,a1,z0,z1,mat,tile,holes=[]){const hor=f==='n'||f==='s',P=
 function ao(cx,cy,len,n){if(len<6)return;const m=new THREE.Mesh(PG,aoM);m.scale.set(len*S,1,22*S);m.rotation.y={s:0,n:Math.PI,e:Math.PI/2,w:-Math.PI/2}[n];m.position.set(cx*S,.004,cy*S);m.renderOrder=1;world.add(m);}
 function blob(x0,y0,x1,y1,par){const m=new THREE.Mesh(PG,blobM);m.scale.set((Math.abs(x1-x0)+30)*S,1,(Math.abs(y1-y0)+30)*S);m.position.set((x0+x1)/2*S,.005,(y0+y1)/2*S);m.renderOrder=2;par.add(m);}
 function leaf(hx,hy,hor,w,side){const p=new THREE.Group();p.position.set(hx*S,0,hy*S);const m=new THREE.Mesh(BG,doorM);m.scale.set(w*S,2.05,.035);m.position.set(w*S/2,1.025,0);m.castShadow=m.receiveShadow=true;p.add(m);
- const hd=new THREE.Mesh(BG,steelM);hd.scale.set(.13,.018,.075);hd.position.set(w*S-.09,1.02,0);p.add(hd);p.rotation.y=hor?-side*1.2:-Math.PI/2+side*1.2;world.add(p);}
+ const hd=new THREE.Mesh(BG,steelM);hd.scale.set(.13,.018,.075);hd.position.set(w*S-.09,1.02,0);p.add(hd);const dc=hor?0:-Math.PI/2,dop=hor?-side*1.45:-Math.PI/2+side*1.45;p.rotation.y=dc;p.userData.door=1;world.add(p);(window.DOORS=window.DOORS||[]).push({g:p,c:dc,o:dop,cx:(hor?hx+w/2:hx)*S,cz:(hor?hy:hy+w/2)*S,k:0,tg:0});}
 function wall(x1,y1,x2,y2,h,ops=[],o={}){
  const t=o.t||15,mat=o.m||wallM,hor=y1===y2,L=hor?x2-x1:y2-y1;
  const seg=(a,b,z0,z1,m=mat,th=t,sh=true,plain=false)=>{if(b-a<.1||z1-z0<.1)return;hor?box(x1+a,y1-th/2,x1+b,y1+th/2,z0,z1,m,world,sh):box(x1-th/2,y1+a,x1+th/2,y1+b,z0,z1,m,world,sh);
@@ -697,7 +697,7 @@ function setCut(on){cutOn=on;R.localClippingEnabled=true;cutMats.forEach(m=>{m.c
 $('#bCut').onclick=()=>{if(cutOn){setCut(false);return;}overview();setCut(true);const a=cam.aspect,k=a<.7?1.6:a<1.1?1.3:1;fly(new V(3.4+4*k,12*k,10.2+8.5*k),new V(3.4,0,10.2),1800);};
 
 var NAV=null;const NX0=-60,NX1=800,NY0=-60,NY1=3100,NC=5,NW=(NX1-NX0)/NC,NH=(NY1-NY0)/NC,NRAD=12;
-function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,furn].forEach(G=>G&&G.visible&&G.traverse(o=>{if(!o.isMesh||!o.visible||o===sky||(typeof doorM!=='undefined'&&o.material===doorM))return;b.setFromObject(o);if(b.min.y>1.0||b.max.y<.3)return;
+function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,furn].forEach(G=>G&&G.visible&&G.traverse(o=>{if(!o.isMesh||!o.visible||o===sky||(typeof doorM!=='undefined'&&o.material===doorM)||(o.parent&&o.parent.userData.door))return;b.setFromObject(o);if(b.min.y>1.0||b.max.y<.3)return;
  const fx0=b.min.x/S-NRAD,fx1=b.max.x/S+NRAD,fy0=b.min.z/S-NRAD,fy1=b.max.z/S+NRAD;if((fx1-fx0)*(fy1-fy0)>300000)return;
  const i0=Math.max(0,Math.floor((fx0-NX0)/NC)),i1=Math.min(NW-1,Math.floor((fx1-NX0)/NC)),j0=Math.max(0,Math.floor((fy0-NY0)/NC)),j1=Math.min(NH-1,Math.floor((fy1-NY0)/NC));
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)g[j*NW+i]=1;}));NAV=g;}catch(e){NAV=null;}}
@@ -705,7 +705,7 @@ const nCell=(x,y)=>{const i=Math.floor((x-NX0)/NC),j=Math.floor((y-NY0)/NC);retu
 const nFree=(x,y)=>{const c=nCell(x,y);return c>=0&&!NAV[c];};
 function nNear(c,pt){if(c<0)return -1;if(!NAV[c])return c;const ok=n=>{if(!pt)return true;const i=n%NW,j=(n-i)/NW;return nClear(pt,[NX0+(i+.5)*NC,NY0+(j+.5)*NC]);};const seen=new Set([c]);let q=[c];for(let r=0;r<40&&q.length;r++){const nq=[];for(const k of q){const i=k%NW,j=(k-i)/NW;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=NW||jj>=NH)continue;const n=jj*NW+ii;if(seen.has(n))continue;seen.add(n);if(!NAV[n]&&ok(n))return n;nq.push(n);}}q=nq;}return -1;}
 function nLos(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/4);for(let k=1;k<n;k++){const t=k/n;if(!nFree(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false;}return true;}
-const nRC=new THREE.Raycaster();let nMs=null;function nClear(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*S;if(d<.01)return true;nRC.set(new V(a[0]*S,1.3,a[1]*S),new V((b[0]-a[0])*S/d,0,(b[1]-a[1])*S/d));nRC.far=d;if(!nMs){nMs=[];world.traverse(o=>{if(o.isMesh&&o!==sky)nMs.push(o);});}return !nRC.intersectObjects(nMs,false).some(h=>h.object.visible&&h.object!==sky);}
+const nRC=new THREE.Raycaster();let nMs=null;function nClear(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*S;if(d<.01)return true;nRC.set(new V(a[0]*S,1.3,a[1]*S),new V((b[0]-a[0])*S/d,0,(b[1]-a[1])*S/d));nRC.far=d;if(!nMs){nMs=[];world.traverse(o=>{if(o.isMesh&&o!==sky&&!(o.parent&&o.parent.userData.door))nMs.push(o);});}return !nRC.intersectObjects(nMs,false).some(h=>h.object.visible&&h.object!==sky);}
 function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay),[ax,ay]);let e=nNear(nCell(bx,by),[bx,by]);if(s<0||e<0)return null;
  const N=NW*NH,gS=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),cl=new Uint8Array(N),h=[];const ei=e%NW,ej=(e-ei)/NW;
  const H=k=>{const i=k%NW,j=(k-i)/NW,dx=Math.abs(i-ei),dy=Math.abs(j-ej);return Math.max(dx,dy)+.414*Math.min(dx,dy);};
@@ -737,6 +737,8 @@ function walkTick(t){const tw=tween,dt=Math.min(.1,(t-tw.lt)/1000);tw.lt=t;const
  pos.set(x*S,tw.y0+(tw.p1.y-tw.y0)*e,y*S);look.set(pos.x+Math.cos(tw.yaw)*Math.cos(tw.pit),pos.y+Math.sin(tw.pit),pos.z+Math.sin(tw.yaw)*Math.cos(tw.pit));
  if(k>=1&&(Math.abs(angD(fy,tw.yaw))<.004&&Math.abs(fp-tw.pit)<.004||t>tw.t0+tw.ms+1200)){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
 [1800,6000,13000].forEach(t=>setTimeout(navBuild,t));
+let doorT=0;function doorTick(t){const D=window.DOORS;if(!D)return;const dt=Math.min(.1,doorT?(t-doorT)/1000:0);doorT=t;const f=1-Math.exp(-dt/.3),eye=pos.y<2.6;
+ for(const d of D){const dist=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(eye&&dist<1.75)d.tg=1;else if(!eye||dist>2.5)d.tg=0;if(Math.abs(d.tg-d.k)<.001)continue;d.k+=(d.tg-d.k)*f;const e=d.k*d.k*(3-2*d.k);d.g.rotation.y=d.c+(d.o-d.c)*e;}}
 function goTo(s){manual=false;if(cutOn)setCut(false);curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
  tbar(false);moveTo(P(s.e,s.ez||160),P(s.l,s.lz||110),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{if(ti===TOUR.length-1){overview();}else goTo(TOUR[ti+1]);},6500);});
  $('#card').hidden=false;$('#cn').textContent=i>=0?`${i+1} de ${TOUR.length}`:'Cômodo';$('#ch').textContent=s.n;$('#ca').textContent=s.a?s.a+' m²':'';$('#ce').textContent=s.d;$('#tprog').innerHTML=TOUR.map((_,k)=>'<i data-k="'+k+'" class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('');const cd=$('#card');cd.classList.remove('anim');void cd.offsetWidth;cd.classList.add('anim');
@@ -788,7 +790,7 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect
 addEventListener('resize',size);size();
 const tmp=new V(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=performance.now(),first=true;
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
- if(tween&&tween.path)walkTick(t);
+ doorTick(t);if(tween&&tween.path)walkTick(t);
  else if(tween){const k=Math.min(1,(t-tween.t0)/tween.ms),e=ease(k);pos.lerpVectors(tween.p0,tween.p1,e);pos.y+=Math.sin(e*Math.PI)*tween.arc;look.lerpVectors(tween.l0,tween.l1,e);if(k>=1){const d=tween.done;tween=null;d&&d();}}
  else if(mode==='eye'){roomCheck(t);mmDraw();const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
  cam.position.copy(pos);cam.lookAt(look);sky.position.copy(pos);if(PP&&!cutOn){PP.render();ppN++;if(ppN>40&&ppN<=100){ppT+=dt;if(ppN===100&&ppT/60>.05){PP=null;}}}else R.render(scene,cam);
