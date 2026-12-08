@@ -101,7 +101,6 @@ body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;backgr
 <p class="hint panel" id="hint">Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover</p>
 <p class="osm">Ruas do entorno © colaboradores do OpenStreetMap</p>
 <div class="mm" id="mm"><canvas id="mmc" width="460" height="184"></canvas><button id="bFurn" type="button">Ver vazia</button></div>
-<div class="pov" id="pov" hidden><div class="pvh"><b>Planta · Casa 2</b><span>Toque para ampliar</span><button id="pvx" type="button" aria-label="Fechar">×</button></div><div class="pvb" id="pvb"><img src="../img/planta-casa-2.png?v=20261204e" alt="Planta da Casa 2"></div></div>
 <a class="home" href="../" aria-label="Voltar para a página inicial"><span>‹</span> Voltar ao início</a>
 <div class="tour" id="card" hidden>
  <div class="tprog" id="tprog"></div>
@@ -657,7 +656,7 @@ function setCut(on){cutOn=on;R.localClippingEnabled=true;cutMats.forEach(m=>{m.c
   cutMats.forEach(m=>{m.clippingPlanes=[cutP];m.clipShadows=true;m.needsUpdate=true;});}
  $('#bCut').classList.toggle('on',on);}
 $('#bCut').onclick=()=>{if(cutOn){setCut(false);return;}overview();setCut(true);const a=cam.aspect,k=a<.7?1.6:a<1.1?1.3:1;fly(new V(3.4+4*k,12*k,10.2+8.5*k),new V(3.4,0,10.2),1800);};
-$('#bPlan').onclick=()=>{$('#pov').hidden=false;$('#pvb').classList.remove('z');};$('#pvx').onclick=()=>{$('#pov').hidden=true;};$('#pvb').onclick=()=>$('#pvb').classList.toggle('z');
+
 var NAV=null;const NX0=-60,NX1=800,NY0=-60,NY1=3100,NC=5,NW=(NX1-NX0)/NC,NH=(NY1-NY0)/NC,NRAD=12;
 function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,furn].forEach(G=>G&&G.visible&&G.traverse(o=>{if(!o.isMesh||!o.visible||o===sky||(typeof doorM!=='undefined'&&o.material===doorM))return;b.setFromObject(o);if(b.min.y>1.0||b.max.y<.3)return;
  const fx0=b.min.x/S-NRAD,fx1=b.max.x/S+NRAD,fy0=b.min.z/S-NRAD,fy1=b.max.z/S+NRAD;if((fx1-fx0)*(fy1-fy0)>300000)return;
