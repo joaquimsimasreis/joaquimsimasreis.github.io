@@ -42,6 +42,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- page CSS: only what sits inside a visual -->
 <style>
 .nav__logo img { height: 28px; }
@@ -55,18 +56,15 @@
 .fillgrid > .tile:has(> .tile__facts) { grid-template-rows: minmax(0, 1fr) auto auto; }
 .fillgrid .tile__media { aspect-ratio: auto; min-height: 0; }
 .fillgrid .tile__media > img { position: absolute; inset: 0; }
-.film-col { display: flex; flex-direction: column; min-height: 0; }
-.film-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); }
-.film-head h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
-.film { flex: 1 1 0; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: #0b100c; }
-.film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 1023px) { .tourgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tourgrid > .span-6 { grid-column: 1 / -1; } .tourgrid > .film { grid-column: auto; } .tourgrid { grid-template-rows: auto auto; } .tourgrid > .film { aspect-ratio: 9 / 16; width: 100%; } }
+.film { margin: 0; position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-lg); background: #0b100c; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 639px) { .film video { object-fit: contain; } }
 @media (max-width: 1023px) {
   .fillgrid--split { grid-template-rows: auto minmax(0, 1fr); }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .grid.fillgrid--pair > .tile.span-6 { grid-column: 1 / -1; }
-  .fillgrid--split { grid-template-rows: auto auto; }
-  .fillgrid--split > .ph { height: auto; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 639px) { .footer__col--more { display: none; } :root { --display-stretch: 96%; } .close__word { font-size: 15vw; } }
 </style>
@@ -74,7 +72,7 @@
 <body>
 <!-- Plano: kind product (casas à venda). Deal: hero product · paleta da marca AS (verde #3e6114 sobre areia #f4f1eb,
      a cor do logo do cliente, start.mjs brand) · Archivo · nav-mega · footer-columns · close-word · rhythm dark-band ·
-     buttons pill · mark = logo do cliente · moment picture-develops (medidas). -->
+     buttons pill · mark = logo do cliente · moments picture-develops (medidas) e word-highlight (o projeto). -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
@@ -96,7 +94,7 @@
               <a href="#quartos">Quartos<span>Suítes e quartos</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#tour">
-              <div class="panel"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHEAAAMBAQAAAAAAAAAAAAAAAAYFAwQAAQEBAQEBAAAAAAAAAAAAAAACAQADBBAAAQQBAgMHBQEAAAAAAAAAAQIAAxEEITEFMhKhkfCxwRNhglIzJIEiEQEBAAMBAQEBAAAAAAAAAAAAAQIRMUESUSH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwBgnMmz1+1Kmk82gI1TqGTlIDMtYTAkWdOmToOoB0729nAEseg5nN1KJwIcTUUShR+O16eJyFMlBINoRuLe2HqEKYFBWGivsc8Y/pIsV/g+rmQ5OuLYtKZDHChrs3GVkYiEoNGwex7f8LxPUvRItVBxk2fS3Q5ccmC+ZkACxzAimqy9vqHk+VoUokXT1TAFYSpY2sbCnTH8dzn1Rh/U/HFtGSr2+mgNCNA1yfV9Os9MoTg1xKmgFjwH3Dvw/wBPm+sWNUr/2Q==) center/cover" class="frame__img" src="img/fotos/c2-jardim-s.jpg?v=20261208c" alt="Entrada da Casa 2 com jardim e deck" width="640" height="360" loading="lazy"></div>
+              <div class="panel"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHMAAAMBAQEBAAAAAAAAAAAAAAYFAwQBAAcBAQEBAQEAAAAAAAAAAAAAAAECAwAEEAABAwIEBAYDAQAAAAAAAAABAhEAAwQhBRIxQROxIsFRkRRyJPCBMzIRAQEAAgMBAQAAAAAAAAAAAAABAjEREkFRIf/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/ANlO+r5hU5NZLJ/1gCMU4iGLDykS0lz57b5pcorctnTqbHyeHJQjU+kekJlYU8KBOdVQiuCRwE9my2qkMD2o3D+kOUeuIhoqC7NBG2iRtz9JDhuw+MnIZNcTilVqKpUKbFomzjCxR8h0hb+Lg9Rdj8lpNW00tTUOJbq9FHYOXaIL/cfMdJncmVJiqibhlKCSvg4wE7Q4fnCHapiu0+MWj3CuXoZIwbATCd5rsR6ZUTR77ZGYWeheHgRGGX/w/Z6zeCCur//Z) center/cover" class="frame__img" src="img/fotos/c2-jardim-s.jpg?v=20261208h" alt="Entrada da Casa 2 com jardim e deck" width="640" height="360" loading="lazy"></div>
               <span class="t-card">Tour 3D</span>
               <span class="t-small muted">Entre em cada cômodo</span>
             </a>
@@ -127,7 +125,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a><a class="btn btn--secondary" href="#tour">Fazer o tour 3D</a></div>
       </div>
       <div class="hero__stage">
-        <img src="img/fotos/hero.jpg?v=20261208c" srcset="img/fotos/hero-s.jpg?v=20261208c 640w, img/fotos/hero-m.jpg?v=20261208c 1280w, img/fotos/hero.jpg?v=20261208c 1920w" sizes="(max-width: 639px) 520px, (max-width: 1023px) 1280px, 100vw" alt="Vista aérea das duas casas do Residencial Casa Nobre, lado a lado, com jardim na frente" width="1920" height="1080" style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAG8AAAMBAQEAAAAAAAAAAAAAAAYFBAEAAwEBAAMBAAAAAAAAAAAAAAAAAwIBBAAQAAIBAwQCAQUBAAAAAAAAAAECABEDBBIhMkExcWGhQlETwRQRAQEBAQACAwEBAAAAAAAAAAABEQIhMVESkYFh/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8Au0idWY8i2nEmaSfFTGeGaPv313IZ/ScoYPdbZxrp3A0fSO/9Cq/6+z8Tpz/mG+03EtgSJTlDWTqAU0G9ax+l1StTQQ8pyyyiBAuNls3M6DSpG0LMIoVbTTkSafJmO82/LZCeKIO2mFQ3kTws8DBzE+jfbRxaURn1IxVj+d51vmvuHkrol6XXvdW8pUV8fdL8jlB7nXiT9NfakSq5hXhulz3uRCNuJ9fyHeO/HlqrlBXHvNjW207sT34knUzbeZ8qq5xhn//Z) center/cover;--ly-pos: 50% 50%" fetchpriority="high">
+        <img src="img/fotos/hero.jpg?v=20261208h" srcset="img/fotos/hero-s.jpg?v=20261208h 640w, img/fotos/hero-m.jpg?v=20261208h 1280w, img/fotos/hero.jpg?v=20261208h 1920w" sizes="(max-width: 639px) 520px, (max-width: 1023px) 1280px, 100vw" alt="Vista aérea das duas casas do Residencial Casa Nobre, lado a lado, com jardim na frente" width="1920" height="1080" style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHAAAQADAQEAAAAAAAAAAAAAAAYEAgUHAwEAAwEBAQAAAAAAAAAAAAAAAQMCBAAFEAACAQMDBAEFAQEAAAAAAAABAhEDADEhBBIyYXFBUQUiE8Gh8IERAQEAAgMBAQAAAAAAAAAAAAEAAhEhMRITA//AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/AMem+sFf8bugI9zfkb1Z1oG69qVIAkIInzaf6fTKHkwzj5vR69TfxE5aohRKOx3RU8W498Wsp7lGc011iZMfFkwyt+4Vaikb9AWLNxXTMz3tglRSpmB2vCmeJb6dsbmZrbjd1ZhyqSMaTfQdl+Mq3GOokx3N+a+k3ekcFO4xOlTTkHyBkXaj0m8XyB3asquG4tBlV3BRipOmut1p9a+bXobiPVTe7LVpQB/1hGtzq/VaszLgJz3CFmPsao+5HxnUj+YtI3SfH6sJkHc5hCL0K521NuOrE+8XDPu0ubqW1GM2/9k=) center/cover;--ly-pos: 50% 50%" fetchpriority="high">
       </div>
     </div></div>
   </section>
@@ -140,16 +138,23 @@
       </div>
       <div class="grid fillgrid fillgrid--pair">
         <a class="tile span-6" href="casa-1/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHQAAQEBAQEAAAAAAAAAAAAAAAYFBAEDAQEBAQEBAAAAAAAAAAAAAAADBAIBABAAAQQABAQEBwEAAAAAAAAAAQIRAwAEEnEhQTETBTJRM4GxweFSckIUNBEBAQEAAgMBAQEAAAAAAAAAAAERAiExYQMSQlH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwCzL3NUisqMwHFudyiIlbtwsd+lreaDv2uuR0Ygxo6jyEvuCWvZUDoK4kqbbW8nK+3vCbjxOapkdCS+6mb3o+UyxSxhL5SgknyYWjQiwpotUqSnKAr7nLNpRCZcRn9Yt5fWttDocNhOrErE4QdnBIGlNwyKW8qi6kyFIJ5s1fQy90GHs6ivJGpJduQN3TeFWhqV2jcEcNL1cQElIyvxufAf6E/l8rNvbP8AUa1k9WkAOzsL6SeA6Wl6tODv9UJJBR8LA/Y2f9QJZNJx8PLH4hOHieJ95MxfSyO5+iNau/4MPPZGvp4f/9k=) center/cover" src="img/fotos/c1-fachada.jpg?v=20261208c" srcset="img/fotos/c1-fachada-s.jpg?v=20261208c 640w, img/fotos/c1-fachada-m.jpg?v=20261208c 1280w, img/fotos/c1-fachada.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 1 com janela alta e garagem coberta" width="1600" height="900" loading="lazy"></div>
+          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHQAAQADAQEAAAAAAAAAAAAAAAYHBQMEAgEBAQEBAQAAAAAAAAAAAAAAAwIEAAEQAAEEAAQFAwUBAAAAAAAAAAECEQMABBIhcTETBTJBFIEioXKRQjM0EQEAAwACAgMBAAAAAAAAAAAAARECEiExAxNRQkH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwBRh+qKkUsSJ5YHAu701FBLIdB70PkYc51pDiaXqZTmUgFQSw10Be8MmG5UBB+RV9Lv52KM8VxCoLRI6AXYqZveicUqWFaAl2MZJI8EC6bE8pZwtcqSnKAoftqzWI4uo4o4gIKpMpLO2n5q3KP4KiJN9Qr1AjOjgkDam8NM55kjqUmRSATxAarYYkdGmOoISkoDtwvRL2Hao6ROG4sZzpggoGV/PG1GD/0p+65+XaP1CrQeSIDEs7C6ydh2ul0reI6VDEqbOFyJD9oZr78mlzZyRmyZ8McfOnDxAx5tV5i+zWq6n/Eb1b+hi3cQr2eH/9k=) center/cover" src="img/fotos/c1-fachada.jpg?v=20261208h" srcset="img/fotos/c1-fachada-s.jpg?v=20261208h 640w, img/fotos/c1-fachada-m.jpg?v=20261208h 1280w, img/fotos/c1-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 1 com janela alta e garagem coberta" width="1600" height="900" loading="lazy"></div>
           <div class="tile__head"><h3>Casa 1, com 3 quartos</h3><span class="tile__price">97,50 m²</span></div>
           <p class="tile__facts">Uma suíte · 86,25 m² úteis · terreno de 185,75 m²</p>
         </a>
         <a class="tile span-6" href="casa-2/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAG0AAAMBAQEAAAAAAAAAAAAAAAUGAwAEAgEAAwEBAAAAAAAAAAAAAAAAAQACAwQQAAEEAQMDAwUBAAAAAAAAAAECAwAREiExBHFBYSKhURSRMxPRMhEBAQEBAQEBAAAAAAAAAAAAAAEREgIhMf/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/AD37OUsDNYbCttNfeUa4yi2Q7a9yDZ9PiVtQ5+a2xlcr6RKLJdKvIFe0BPthAaBsgky+qzRI0NfGedW45kPTkMftIFGSe+g/srrXOcbGWx8xAadcGZdGIF15nTsYYw+tR/lYGysXRodIIQhT7FJOtjfpN5Noebjn9fn1fuaY2lZNmeGPxGSVAGbkC+8w/wBjrASRpCNNTLJhEQSUwhQogEdBO2AiQ5LSWhQrf4E6F9oDRL//2Q==) center/cover" src="img/fotos/c2-fachada.jpg?v=20261208c" srcset="img/fotos/c2-fachada-s.jpg?v=20261208c 640w, img/fotos/c2-fachada-m.jpg?v=20261208c 1280w, img/fotos/c2-fachada.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 2 com pilar de pedra e ripado de madeira" width="1600" height="900" loading="lazy"></div>
+          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGoAAQEBAQEAAAAAAAAAAAAAAAYFBwMEAQEBAQEBAAAAAAAAAAAAAAACAAMBBBAAAgEEAQMDBQEBAAAAAAAAAQIDEQAEIRIyMQVxIlFygUFhE8EUEQEBAQEBAAAAAAAAAAAAAAAAARECIf/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/AHkmSYac2Va/NLGxeOnZZBM2jTjvkRQ3aLmOr2X5MwpG0XFwxIJs/louMsCDYDG7aFWES42TO7yhh7QfaT6X4Zl5Rsd6Wuvva2ss1Y1pK8sgiJUBnpoV1eO4vkJEaTn/AENK0rW9doZjGnrSpMiREEzLRxrjXW7iw8snEIHVVe/pe09HmsLch9zSk8z2pShr832TpNzjqCJElLe4nR71ulN1X5sutDloxajxmMJBahZaVurH0L6W5CdtEXxfEtGx5yCRT+CtsFuqdiFlx/8Ajag7PJr9aulmdUf1/wCGxChVyv/Z) center/cover" src="img/fotos/c2-fachada.jpg?v=20261208h" srcset="img/fotos/c2-fachada-s.jpg?v=20261208h 640w, img/fotos/c2-fachada-m.jpg?v=20261208h 1280w, img/fotos/c2-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 2 com pilar de pedra e ripado de madeira" width="1600" height="900" loading="lazy"></div>
           <div class="tile__head"><h3>Casa 2, com 2 suítes</h3><span class="tile__price">100,70 m²</span></div>
           <p class="tile__facts">Lavabo · piscina · 85,77 m² úteis</p>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="projeto" data-moment="word-highlight" aria-label="O projeto">
+    <div class="wrap">
+      <p class="t-label">O projeto</p>
+      <p class="mo-wh__text">Cada casa foi desenhada para o dia a dia: muita luz natural na sala, um canto tranquilo em cada quarto e um quintal para receber <strong>a família e os amigos</strong> no fim de semana.</p>
     </div>
   </section>
 
@@ -166,7 +171,7 @@
             <li><span class="rows__name">Casa 2</span><span class="rows__value">13,76 m² de sala</span></li>
           </ul>
         </div>
-        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGwAAAMBAQEAAAAAAAAAAAAAAAUEAwYAAQEAAwEAAAAAAAAAAAAAAAAAAQMAAhAAAgEDAwMEAwEAAAAAAAAAAQIAAwQRQSEyURKBFAUxIvCxcTQRAQEBAQEBAQEAAAAAAAAAAAABEQISQTEh/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8A2ts3qQDoRkRejWpW2AHG2g0/cQjQR9wpNQXPx0nnuTPc0wyHII1OwEhQMPcVq6YPccGDrt+4KO4Ht6fEyMohg/bsz29Qtud4rZvi2cSaGVkIVwxI6RKhzf8AsRW+j5dY5bu3oVFty1QgEjTeFT/l8S649fTlOsLAluGOEIyi6amKJyaYv8Cj+jEbijSuWJpfQdMStvrM+iufo5hvQXVb06lB+bSV7zMZoF40Rocm8TqHJvEqqoMf/9k=) center/cover" src="img/fotos/c2-sala.jpg?v=20261208c" srcset="img/fotos/c2-sala-s.jpg?v=20261208c 640w, img/fotos/c2-sala-m.jpg?v=20261208c 1280w, img/fotos/c2-sala.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 100vw, 1260px" alt="Sala da Casa 2 com pé-direito duplo, sofá cinza e mesa de jantar" width="1600" height="900" loading="lazy"></figure>
+        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAG4AAAIDAQEBAAAAAAAAAAAAAAUEBgMBAAIHAQEBAQEBAAAAAAAAAAAAAAABAgMABBAAAQQBAgUFAQEAAAAAAAAAAQIAAwQRQRIhMVEygQUiFPCxcTQRAQEBAQEBAQAAAAAAAAAAAAABEQJBITH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwCZ1VfJAOhGQ9rba+MEYHT6Xi5oCnqESoE55dHvqRXYQCg5GNTwAYSEHsTWEYO44LH21bgkZB29OTDKRiQ1VKkrSFXE8XTSViqt9i3akDEgUSBo0Ye+T+vz1fT0S6jl9KrKlTX3TEAkacfx2L/zeG3nWiZcQFmyVYSE+xOmpY9HMuL8FP6qK54YrJJi9g6YfuvyLJ1rLn02Y068D5V/HQY0/eDXu95euj1nivA6HuX4fQ9yvDK6uhj/2Q==) center/cover" src="img/fotos/c2-sala.jpg?v=20261208h" srcset="img/fotos/c2-sala-s.jpg?v=20261208h 640w, img/fotos/c2-sala-m.jpg?v=20261208h 1280w, img/fotos/c2-sala.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Sala da Casa 2 com pé-direito duplo, sofá cinza e mesa de jantar" width="1600" height="900" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -179,7 +184,7 @@
       </div>
       <div class="grid fillgrid">
         <figure class="ph span-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGwAAAIDAQEAAAAAAAAAAAAAAAQHAgUBAwYBAAMBAQEAAAAAAAAAAAAAAAECAAMFBBAAAgICAAUEAwEAAAAAAAAAAQIAAxEEIRIxQXGxcjIFQsEzNBEBAQEBAQEAAAAAAAAAAAAAABEBAhIx/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8A99MzGMQHE4JmvaqdZnWkOzAlWDcDJC1X6GATFT1eY7ABY4gVGvYNlrS55FQnl7dIA0yw0wARPPD7jSVBm5R2lWXrFD0ra9ux7hljjMq6f6jzPUmALvbs4iDbPaBJAtZjTZlicEzmfx8yEQM6i5DU74zlf1K7W/yn2n0mXXwemuFKvZSm1yVDJxOQDIn5HzOegB//2Q==) center/cover" src="img/fotos/c2-gourmet.jpg?v=20261208c" srcset="img/fotos/c2-gourmet-s.jpg?v=20261208c 640w, img/fotos/c2-gourmet-m.jpg?v=20261208c 1280w, img/fotos/c2-gourmet.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 880px" alt="Espaço gourmet da Casa 2 com churrasqueira, bancada e mesa redonda" width="1600" height="900" loading="lazy"></figure>
-        <figure class="ph span-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHcAAAEFAQEAAAAAAAAAAAAAAAYIBQQHAwABAQADAQEBAAAAAAAAAAAAAAACAwQFAQAQAAIBBAEDBAMBAAAAAAAAAAECAwARBCExQRKBYZFxBTKhQlERAAICAQQBBQEAAAAAAAAAAAABAhExBCFSEiIDUUJhE0H/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwAfSRZjZd0MwTrjNcN3eKcBaQk6PcgYXC6INqhLltI91i7t360Qq28HjtFu4GXFGvbJIitYaJAqlsiCXIcvcAn+Q1cs9+c80GK7w5IUis0L/iyn4IpMgjzEYKGce4816xD8focDXsKRyIFmGuarH6TKysZ2XJdjHbVzfdUWT90EcAdYoI+hc+vHtXNzWpH0F/S0zZajijONGlNrDQ/waqOaFRSwgw5TlLLFDtC62swveokfSktMMsjVbgLCDTBADHqLcHYr3B5PxU7SllBj03DeLaBkPjQwPyvb6obfqtKglp4vGxeWLUv5JMzmf//Z) center/cover" src="img/fotos/c2-piscina.jpg?v=20261208c" srcset="img/fotos/c2-piscina-s.jpg?v=20261208c 640w, img/fotos/c2-piscina-m.jpg?v=20261208c 1280w, img/fotos/c2-piscina.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 880px" alt="Quintal da Casa 2 com piscina e deck de madeira" width="1600" height="900" loading="lazy"></figure>
+        <figure class="ph span-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHIAAAIDAQEBAAAAAAAAAAAAAAYHCAQDBQACAQADAQEBAAAAAAAAAAAAAAACAwQBAAUQAAEEAQQCAwEBAAAAAAAAAAECAwARBCExEkFRkQWhUoFxEQACAgIBBQEAAAAAAAAAAAAAAQIRMSFBAxIEUlEy/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8AHkOJeNJ1g2w8nGVfPl/I4C0hJp2XAoWE6G6lRGWVqtLXLW+4Qq28HG0NrBzGWk066hJAFgkCJjJYcyVldpCvyFTDuyfwYK7o+yJGJdx3KIU2rwdDIyBrKbWmioexOEvWRwFWSddYbeGvsRefDZ7rSSjJOgrj3H2SqaXIQK0LAJYb6Kz5Vt6mSt56seiuSwhl1/VEBqp5RFbDwNBKpgqKWEEE5yllgI67DiAKULuU2uopoP6VKqA4QdfHilHsVsdR9z2Buf8AIlpSyghluG4toGQQllhe6OB8oNfU+jIpePF40Xla8qS/STPMZ//Z) center/cover" src="img/fotos/c2-piscina.jpg?v=20261208h" srcset="img/fotos/c2-piscina-s.jpg?v=20261208h 640w, img/fotos/c2-piscina-m.jpg?v=20261208h 1280w, img/fotos/c2-piscina.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 880px" alt="Quintal da Casa 2 com piscina e deck de madeira" width="1600" height="900" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -192,7 +197,7 @@
       </div>
       <div class="grid fillgrid fillgrid--pair">
         <a class="tile span-6" href="casa-1/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGkAAQEBAQEAAAAAAAAAAAAAAAYFBAIHAQEAAwEAAAAAAAAAAAAAAAACAQMABBAAAQQBAwMEAwEAAAAAAAAAAQIABAMREjFxIQVhI0EyUUITkTQRAQEBAQEAAAAAAAAAAAAAAAABEQIh/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8ASXWghlV3+Xy6DoIriEKRlx4t3oZB23/rviq2yeTVVLNq/aBhwTKWRt0dqjnvbmYC285N0Zv7guqxSAlOAfLlTI95sK9CsK6gvokTKp1FNISjYjUffq+O3ZFIz9MMTMcSNWtfrEnwNnrj/McsyEVqC/8ARVo0hI0/T0+zSRQJT0JojrxnAGz67v8A5V8MYkkCsWauwhKiSAMDLjQPkGGNnoUc9VcviN+XLTQWf//Z) center/cover" src="img/fotos/c1-suite.jpg?v=20261208c" srcset="img/fotos/c1-suite-s.jpg?v=20261208c 640w, img/fotos/c1-suite-m.jpg?v=20261208c 1280w, img/fotos/c1-suite.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Suíte da Casa 1 com cama de casal e guarda-roupa" width="1600" height="900" loading="lazy"></div>
+          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGoAAAMAAwEBAAAAAAAAAAAAAAUBAwQCAAcGAQEBAQEBAAAAAAAAAAAAAAAAAQIDBBAAAgIBBAICAwEAAAAAAAAAAQIAAxEEElEhEzIFMXLBMyIRAQEBAQEBAAAAAAAAAAAAAAABERJBMv/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/APnRNBPOOosQW65iFnjYNxJRqIJ7PAF39ZiutX5A1g2Ku3r6xMNc60mjFAFuMHMP0HRaFEy2dwIPMsJOUPpz0VqjkAZxNdQ6MjMjnBBno8ctcW8eYiITI0E77P8AXExtR6GFBkMUsQkDBxnIkK/5n8ZFAf01Y1KqLCTtHUr8f+oogMuvjqIBP1K3+hmFUf/Z) center/cover" src="img/fotos/c1-suite.jpg?v=20261208h" srcset="img/fotos/c1-suite-s.jpg?v=20261208h 640w, img/fotos/c1-suite-m.jpg?v=20261208h 1280w, img/fotos/c1-suite.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Suíte da Casa 1 com cama de casal e guarda-roupa" width="1600" height="900" loading="lazy"></div>
           <div class="tile__head"><h3>Suíte da Casa 1</h3><span class="tile__price">12,04 m²</span></div>
         </a>
         <a class="tile span-6" href="casa-2/">
@@ -205,19 +210,19 @@
 
   <section class="section ground-inverse" id="tour" aria-labelledby="tour-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="tour-h">Tour 3D pelas duas casas</h2>
-        <p>Do portão aos quartos, no celular ou no computador, sem instalar nada.</p>
-      </div>
-      <div class="grid fillgrid">
-        <div class="film-col span-6">
-          <div class="film-head"><h3>Casa 1</h3><a class="link" href="casa-1/">Abrir o tour da Casa 1</a></div>
-          <figure class="film"><video src="video/tour-casa-1.mp4?v=20261208c" poster="img/fotos/c1-jardim-p.jpg?v=20261208c" controls muted playsinline preload="none" width="1280" height="720" aria-label="Vídeo do passeio pela Casa 1"></video></figure>
+      <div class="grid fillgrid fillgrid--split tourgrid">
+        <div class="span-6 stack-5">
+          <div class="section-head">
+            <h2 id="tour-h">Tour 3D pelas duas casas</h2>
+            <p>Do portão aos quartos, no celular ou no computador, sem instalar nada. Os vídeos mostram o passeio; no tour, você anda pela casa do seu jeito.</p>
+          </div>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Casa 1, com 3 quartos</span><a class="link" href="casa-1/">Abrir o tour</a></li>
+            <li><span class="rows__name">Casa 2, com 2 suítes</span><a class="link" href="casa-2/">Abrir o tour</a></li>
+          </ul>
         </div>
-        <div class="film-col span-6">
-          <div class="film-head"><h3>Casa 2</h3><a class="link" href="casa-2/">Abrir o tour da Casa 2</a></div>
-          <figure class="film"><video src="video/tour-casa-2.mp4?v=20261208c" poster="img/fotos/c2-jardim-p.jpg?v=20261208c" controls muted playsinline preload="none" width="1280" height="720" aria-label="Vídeo do passeio pela Casa 2"></video></figure>
-        </div>
+        <figure class="film span-3"><video src="video/tour-casa-1.mp4?v=20261208h" poster="img/fotos/c1-video.jpg?v=20261208h" controls muted playsinline preload="none" width="720" height="1280" aria-label="Vídeo do passeio pela Casa 1"></video></figure>
+        <figure class="film span-3"><video src="video/tour-casa-2.mp4?v=20261208h" poster="img/fotos/c2-video.jpg?v=20261208h" controls muted playsinline preload="none" width="720" height="1280" aria-label="Vídeo do passeio pela Casa 2"></video></figure>
       </div>
     </div>
   </section>
@@ -238,7 +243,7 @@
           </ul>
         </div>
         <!-- picture-develops: uma fotografia com assunto claro, metade do container ou mais -->
-        <figure class="ph develop span-7 start-6" data-moment="picture-develops"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGYAAAIDAQEBAAAAAAAAAAAAAAQDBQcCAQAGAQEBAQEBAAAAAAAAAAAAAAABAgADBBAAAgEDAwQDAQAAAAAAAAAAAAECEgMhgTERBDMFsUEyNCQRAQEAAAAAAAAAAAAAAAAAAAAR/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8AHnuJqyecugA3VCWOckF1DuO5KjcymBtMqtwVOUWqnywUUrO8d+eOvsX41/zR19klQTbMsGIVw7uQJ7k1C4tiT5lj5OL7HQORMVvUIEAvteg7EdT3Q9halMlkqzjFmZ//2Q==) center/cover" src="img/fotos/c2-cozinha.jpg?v=20261208c" srcset="img/fotos/c2-cozinha-s.jpg?v=20261208c 640w, img/fotos/c2-cozinha-m.jpg?v=20261208c 1280w, img/fotos/c2-cozinha.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 100vw, 1260px" alt="Cozinha da Casa 2 com armários claros e bancada" width="1600" height="900" loading="lazy"></figure>
+        <figure class="ph develop span-7 start-6" data-moment="picture-develops"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGYAAAIDAQEBAAAAAAAAAAAAAAQDBQcCAQAGAQEBAQEBAAAAAAAAAAAAAAABAgADBBAAAgEDAwQDAQAAAAAAAAAAAAECEgMhgTERBDMFsUEyNCQRAQEAAAAAAAAAAAAAAAAAAAAR/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8AHnuJqyecugA3VCWOckF1DuO5KjcymBtMqtwVOUWqnywUUrO8d+eOvsX41/zR19klQTbMsGIVw7uQJ7k1C4tiT5lj5OL7HQORMVvUIEAvteg7EdT3Q9halMlkqzjFmZ//2Q==) center/cover" src="img/fotos/c2-cozinha.jpg?v=20261208c" srcset="img/fotos/c2-cozinha-s.jpg?v=20261208c 640w, img/fotos/c2-cozinha-m.jpg?v=20261208c 1280w, img/fotos/c2-cozinha.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Cozinha da Casa 2 com armários claros e bancada" width="1600" height="900" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -253,7 +258,7 @@
           </div>
           <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Etelvino+Leal+Nunes%2C+Canelinha+-+SC">Ver no mapa</a></p>
         </div>
-        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHIAAAMBAQAAAAAAAAAAAAAAAAQGAwUAAQADAQEAAAAAAAAAAAAAAAADAgEEBRAAAQQBAgUEAwEAAAAAAAAAAQIRAAMhEgQTQTJCMVFhcYFDBbEUEQEBAAIBBAMBAAAAAAAAAAAAARECEjEhAxNhUUJB/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8A0RXqOHf2kqLzVaHBPrMXHJpcVoDvRpV7SxRyw+Zx3VvESzJSSMc25yzSjZXIEzRydnYHZTN8y9u74OhLdRi8D8u+BuUBtwxx/qUpSQF6R3PgxqcJBPJoK635HyLmUhIVtVAEsYy1LTwkqX3qJz7+JivjbILiBFatQ18QgKw0jX0GJ0NTJG5TwVWheX9DBNt1iTtSxMHo39iVkowG8jxyzLb/APH9/wAgfLy/Im5ULKrrFl9ShjkTBhOd7NgaZR6rF6KwC+kvmR7ROlNrJ9p/Emoj/9k=) center/cover" src="img/fotos/c2-aerea.jpg?v=20261208c" srcset="img/fotos/c2-aerea-s.jpg?v=20261208c 640w, img/fotos/c2-aerea-m.jpg?v=20261208c 1280w, img/fotos/c2-aerea.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 100vw, 1260px" alt="Vista aérea das duas casas e da rua" width="1600" height="900" loading="lazy"></figure>
+        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHQAAAMBAQAAAAAAAAAAAAAAAAUEBgMHAQEAAwEBAAAAAAAAAAAAAAACAQQFAAMQAAIBAwIFBAMBAQAAAAAAAAECEQADIQQxcSJRQRIFEzJhI7FyQzMRAAICAQUBAQEAAAAAAAAAAAABAhEhEhMxUUFhA0L/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwAXZZrjeAt8Mdd6JaJjYuBmz1rKTfmQwlplwFM5Ibs+lvmOSiz6u8HEBVUkcSMzVjblL4WtSJGkYr6dqgpC3YjvJosdeohV5sw31xxVXal2XrPPIngnAPUPIjmKCRM71cyEB6RVGppdl4i2ScyaxfD+RBCDB41dWmX2lZ452Jg/e1ZlOraNFcBES9th5+4QGxWNv4GhQ5CIQcs+y90PknodqT03zFDHJCJJY7rZQqFUKDnEZO9ba7/Pgf1Xl+mr+RzCcTxvO7SWbbsTmlR2rP3JdnixHD2t1TLZQoB+MTB7xQ7V/wDB/wCa1lLCAvDqGf/Z) center/cover" src="img/fotos/c2-aerea.jpg?v=20261208h" srcset="img/fotos/c2-aerea-s.jpg?v=20261208h 640w, img/fotos/c2-aerea-m.jpg?v=20261208h 1280w, img/fotos/c2-aerea.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Vista aérea das duas casas e da rua" width="1600" height="900" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -281,7 +286,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 AS Empreendimentos</span>
-        <span class="t-small muted">Imagens ilustrativas geradas a partir do projeto. Móveis, objetos de decoração, eletrodomésticos e paisagismo são sugestões e não fazem parte do imóvel. Medidas conforme o projeto, sujeitas a pequenas variações na obra.</span>
+        <span class="t-small muted">Imagens ilustrativas geradas a partir do projeto. Móveis, objetos de decoração, eletrodomésticos, veículos e paisagismo são sugestões e não fazem parte do imóvel. Medidas conforme o projeto, sujeitas a pequenas variações na obra. Carros: <a href="https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5" target="_blank" rel="noopener">“Generic passenger car pack”</a>, comrade1280 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>).</span>
       </div>
     </div>
   </div>
