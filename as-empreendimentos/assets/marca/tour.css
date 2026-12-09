@@ -1,0 +1,294 @@
+/* Tour 3D — identidade "Altura" (noite, marfim, champanhe; cantos retos, linhas finas).
+   Folha de pele: só muda a aparência da interface do tour (casa-1 e casa-2); não mexe em nenhuma função.
+   Entra no fim do <body> (tour_skin.py) para valer sobre os estilos que o build gera.
+   Mantém: minimapa #mmc sempre oculto (a planta nunca aparece), WhatsApp 4084 e "Agendar visita". */
+
+:root{
+  --noite:#10161d;--noite-2:#17202a;--marfim:#f3eee4;--champ:#c8a974;--champ-cl:#e2cda3;--champ-esc:#7b5f2c;--pedra:#b9b4aa;
+  /* variáveis que o build do tour já usa: apontam para a paleta nova */
+  --gls:rgba(16,22,29,.92);--glb:rgba(200,169,116,.3);--tx:#f3eee4;--mu:rgba(243,238,228,.68);--lime:#e2cda3;--deep:#10161d;--acc:#c8a974;
+  --t-corpo:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --t-titulo:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --t-sombra:0 22px 60px rgba(0,0,0,.4);
+}
+html,body,button,input,select{font-family:var(--t-corpo)}
+/* a fonte de títulos traz algarismos antigos; o atalho font:... zera isso, por isso !important */
+*{font-variant-numeric:lining-nums!important}
+.sun b{font-variant-numeric:lining-nums tabular-nums!important}
+body button:focus-visible,body a:focus-visible,body input:focus-visible{outline:2px solid var(--champ-cl);outline-offset:2px}
+
+/* o minimapa é uma planta: nunca aparece */
+.mm canvas,#mmc{display:none!important}
+
+/* fontes que o build marcou com !important */
+body #cta,body .home,body .mm button,body #lbx .cap,body .pvh,body #intro p,body #intro span{font-family:var(--t-corpo)!important}
+body #intro h2{font-family:var(--t-titulo)!important}
+
+/* ---------- painéis ---------- */
+body .panel{background:var(--gls);color:var(--tx);border:1px solid var(--glb);border-radius:0;box-shadow:var(--t-sombra);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+
+/* ---------- visão geral: cabeçalho ---------- */
+body .hd{left:20px;top:20px;padding:18px 26px 22px;max-width:min(540px,calc(100% - 40px))}
+body .hd .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:6px 0;color:var(--champ-cl);font:700 10.5px/1 var(--t-corpo);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+body .hd .back:hover{color:#fff;text-decoration:none;border-bottom-color:var(--champ)}
+body .hd .eyebrow{margin:0;color:var(--pedra);font:600 10.5px/1.3 var(--t-corpo);letter-spacing:.22em}
+body .hd h1{margin:8px 0 16px;color:var(--marfim);font:500 clamp(30px,3vw,38px)/1.04 var(--t-titulo);font-stretch:100%;letter-spacing:-.005em}
+body .chips{gap:8px}
+body .chips span{border-radius:0;border:1px solid var(--glb);background:transparent;color:var(--mu);font:500 12px/1.2 var(--t-corpo);letter-spacing:.02em;padding:7px 11px}
+body .chips b{color:var(--marfim);font-weight:700}
+body .hint{border-radius:0;top:20px;right:20px;font:500 11.5px/1.3 var(--t-corpo);letter-spacing:.04em;padding:10px 14px}
+
+/* ---------- visão geral: barra de baixo ---------- */
+body .dock{z-index:8;bottom:20px;padding:6px;gap:0;border-radius:0}
+body .dock button{position:relative;min-width:80px;padding:11px 12px 10px;gap:7px;border-radius:0;background:transparent;color:var(--mu);font:600 10px/1.1 var(--t-corpo);letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
+body .dock button:hover{background:rgba(243,238,228,.06);color:var(--marfim)}
+body .dock button.on{background:transparent;color:var(--champ-cl);box-shadow:inset 0 -2px 0 var(--champ)}
+body .dock #bTour{margin:0 8px;background:var(--champ);color:var(--noite)}
+body .dock #bTour:hover{background:var(--champ-cl);color:var(--noite)}
+body .dock .sep{margin:0 6px;background:var(--glb)}
+body .dock .sun{color:var(--tx);padding:0 14px 0 10px;gap:10px}
+body .dock .sun>span{color:var(--champ)}
+body .dock .sun input{accent-color:var(--champ)}
+body .dock .sun b{min-width:54px;color:var(--marfim);font:500 21px/1 var(--t-titulo);font-weight:500}
+body .dd .pop{bottom:calc(100% + 12px);padding:6px;gap:2px;min-width:190px;border-radius:0}
+body .dd .pop button,body .dd .pop .seg button{flex-direction:row;justify-content:flex-start;gap:10px;width:100%;min-width:0;padding:13px 16px;border-radius:0;text-align:left;font:600 10.5px/1.1 var(--t-corpo);letter-spacing:.16em}
+body .dd .pop button.on{background:rgba(200,169,116,.12);color:var(--champ-cl);box-shadow:inset 2px 0 0 var(--champ)}
+
+/* rótulo "entrar na casa" sobre a maquete */
+body #pin .b{padding:13px 18px 15px;border-radius:0;background:rgba(16,22,29,.93);border:1px solid var(--glb);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+body #pin b{font:500 22px/1.1 var(--t-titulo);letter-spacing:0}
+body #pin span{margin-top:5px;font:500 11.5px/1.3 var(--t-corpo);opacity:.8}
+body #pin em{margin-top:12px;padding:9px 13px;border-radius:0;background:var(--champ);color:var(--noite);font:700 10px/1 var(--t-corpo);letter-spacing:.18em;text-transform:uppercase}
+body #pin::after{width:1px;background:linear-gradient(180deg,var(--champ),rgba(200,169,116,0))}
+body .lb{border-radius:0;background:rgba(16,22,29,.88);border:1px solid var(--glb);color:var(--marfim);font:600 11px/1.2 var(--t-corpo);letter-spacing:.06em}
+body .lb span{color:var(--champ-cl)}
+
+/* lista de cômodos */
+body .list{z-index:9;border-radius:0;padding:18px 20px}
+@media (min-width:701px){body .list{top:20px;right:20px;bottom:104px}}
+body .list li{border-color:var(--glb)}
+body .list li b{font:500 22px/1.15 var(--t-titulo)}
+body .list li b i{color:var(--champ-cl);font:600 12px/1.4 var(--t-corpo);letter-spacing:.04em}
+body .list li small{font:400 13px/1.45 var(--t-corpo);color:var(--mu)}
+body .list li button:hover{background:rgba(243,238,228,.05)}
+body .list .x{border-radius:0}
+
+/* ---------- WhatsApp: Agendar visita ---------- */
+body #cta{right:20px;bottom:20px;height:46px;padding:0 22px 0 16px;gap:10px;border-radius:0;background:var(--champ);color:var(--noite);border:1px solid var(--champ-cl);font:800 11px/1 var(--t-corpo);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 34px rgba(0,0,0,.36)}
+body #cta b{font-weight:800}
+body #cta svg{width:20px;height:20px}
+body #cta:hover{background:var(--champ-cl);transform:none}
+
+/* ---------- modo tour guiado ---------- */
+body .home{left:20px;top:20px;height:46px;padding:0 20px 0 14px;gap:10px;border-radius:0;background:var(--marfim);color:var(--noite);border:1px solid rgba(16,22,29,.12);font:700 11px/1 var(--t-corpo);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+body .home span{margin-top:-2px;color:var(--champ-esc);font-size:22px;line-height:.6}
+body .home:hover{background:#fff}
+body.touring #cta{inset:20px 20px auto auto;transform:none;bottom:auto;padding:0 22px 0 16px;font-size:11px}
+
+body .mm{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.touring .mm{top:78px;right:20px;bottom:auto}
+body .mm button,body #lz{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:156px;height:40px;padding:0 12px;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.86);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body .mm button:hover,body #lz:hover{border-color:var(--champ);background:rgba(16,22,29,.94)}
+body #lz{right:20px;bottom:88px}
+body.touring #lz{top:126px;right:20px;bottom:auto}
+body #lz[hidden]{display:none}
+body #lz i{width:8px;height:8px;background:rgba(243,238,228,.35)}
+body #lz.on i{background:var(--champ);box-shadow:0 0 0 4px rgba(200,169,116,.22)}
+
+/* ---------- painel "Sol e luz" (tour.js): um botão no lugar de três controles soltos ---------- */
+body #ajb,body #ajp{display:none}
+body.touring #ajb{display:inline-flex}
+body.touring #ajp:not([hidden]){display:block}
+body #ajb{position:fixed;z-index:9;top:78px;right:20px;align-items:center;justify-content:center;gap:10px;width:156px;height:40px;padding:0 12px;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.86);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s,border-color .2s,color .2s}
+body #ajb svg{flex:0 0 auto;color:var(--champ)}
+body #ajb:hover,body #ajb.on{border-color:var(--champ);background:rgba(16,22,29,.95);color:#fff}
+body #ajp{position:fixed;z-index:10;top:126px;right:20px;width:min(320px,calc(100% - 40px));max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px);overflow:auto;padding:18px 20px 20px;border-radius:0;background:var(--gls);border:1px solid var(--glb);box-shadow:var(--t-sombra);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body #ajp .aj-lin{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+body #ajp .aj-lin label{color:var(--pedra);font:600 10px/1.2 var(--t-corpo);letter-spacing:.2em;text-transform:uppercase}
+body #ajp .aj-lin b{color:var(--marfim);font:500 26px/1 var(--t-titulo)}
+body #ajp input[type=range]{display:block;width:100%;height:36px;margin:8px 0 0;background:transparent;accent-color:var(--champ);cursor:pointer;touch-action:pan-y}
+body #ajp .aj-esc{display:flex;justify-content:space-between;color:var(--mu);font:500 10.5px/1 var(--t-corpo);letter-spacing:.04em}
+body #ajp #lz,body #ajp .mm{position:static;display:flex;width:100%;margin:12px 0 0;inset:auto}
+body #ajp .mm{padding:0;border:0;background:transparent}
+body #ajp #lz[hidden]{display:none}
+body #ajp #lz,body #ajp .mm button{width:100%;height:46px;white-space:normal;line-height:1.25;text-align:center}
+body #ajp .mm button{display:flex;align-items:center;justify-content:center}
+body #ajp #lz:first-of-type{margin-top:16px}
+
+/* aviso "Vista realista 360° / Modelo 3D" (aparece em alguns cômodos) */
+body #pv{top:20px;height:46px;padding:0 6px 0 16px;gap:14px;border-radius:0;background:rgba(16,22,29,.9);border:1px solid var(--glb);box-shadow:var(--t-sombra);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase}
+body #pv .dot{background:var(--champ);box-shadow:0 0 0 4px rgba(200,169,116,.22)}
+body #pv small{color:var(--mu);font:500 11.5px/1 var(--t-corpo);letter-spacing:.02em;text-transform:none}
+body #pv button{height:34px;padding:0 14px;border:1px solid var(--glb);border-radius:0;background:transparent;color:var(--marfim);font:700 10px/1 var(--t-corpo);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+body #pv button:hover{border-color:var(--champ);background:rgba(200,169,116,.1)}
+body #pv button.go{background:var(--champ);border-color:var(--champ);color:var(--noite)}
+body #pv button.go:hover{background:var(--champ-cl)}
+@media (max-width:1000px){body #pv{top:130px;left:auto;right:20px;transform:none;height:auto;flex-direction:column;align-items:stretch;gap:10px;width:156px;padding:12px;white-space:normal}body #pv small{display:none}body #pv button{height:38px}}
+
+/* cartão do tour */
+body .tour{left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(540px,calc(100% - 40px));padding:14px 22px 22px;border-radius:0;background:rgba(16,22,29,.93);border:1px solid var(--glb);box-shadow:var(--t-sombra);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body .tprog{gap:5px;margin-bottom:16px}
+body .tprog i{position:relative;height:2px;border-radius:0;background:rgba(243,238,228,.18)}
+body .tprog i::before{content:"";position:absolute;inset:-12px 0}
+body .tprog i.d{background:rgba(200,169,116,.5)}
+body .tprog i.c{background:var(--champ)}
+body .ttimer{height:2px}
+body .ttimer i{background:linear-gradient(90deg,rgba(200,169,116,.45),var(--champ-cl))}
+body .tmeta{padding-right:48px;color:var(--pedra);font:600 10px/1 var(--t-corpo);letter-spacing:.2em}
+body .ttitle{margin:8px 0 2px;padding-right:48px}
+body .ttitle b{font:500 clamp(28px,3vw,34px)/1.08 var(--t-titulo);letter-spacing:0;color:var(--marfim)}
+body .ttitle .area{padding:5px 10px;border-radius:0;background:transparent;border:1px solid var(--glb);color:var(--champ-cl);font:600 12px/1.2 var(--t-corpo);letter-spacing:.04em}
+body .tour .desc{max-height:30vh;overflow:auto;margin:10px 0 2px;color:rgba(243,238,228,.82);font:400 14px/1.55 var(--t-corpo)}
+
+/* botões do cartão: grade de 6 colunas, nada corta */
+body .tour .cb{display:grid;grid-template-columns:46px repeat(4,minmax(0,1fr)) 46px;gap:8px;align-items:stretch;margin-top:18px}
+body .tour .cb button,body .tour .cb .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:46px;padding:0 10px;border-radius:0;border:1px solid var(--glb);background:transparent;color:var(--marfim);font:600 11px/1 var(--t-corpo);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+body .tour .cb button:hover,body .tour .cb .wa:hover{border-color:var(--champ);background:rgba(200,169,116,.1);color:#fff}
+body .tour .cb .ar{grid-column:1;grid-row:1;padding:0;font-size:22px;letter-spacing:0;text-transform:none}
+body .tour .cb .play{grid-column:2 / 6;grid-row:1;min-width:0;background:var(--champ);border-color:var(--champ);color:var(--noite)}
+body .tour .cb .play:hover{background:var(--champ-cl);border-color:var(--champ-cl);color:var(--noite)}
+body .tour .cb #cnx{grid-column:6;grid-row:1}
+body .tour .cb .ph{grid-column:1 / 4;grid-row:2;margin-left:0}
+body .tour .cb .ph[hidden]{display:none}
+body .tour .cb #cinfo{grid-column:4 / 6;grid-row:2;margin-left:0}
+body .tour .cb .ph[hidden]+#cinfo{grid-column:1 / 6}
+body .tour .cb .txt.on{background:rgba(200,169,116,.14);border-color:var(--champ);color:var(--champ-cl)}
+body .tour .cb .wa{grid-column:6;grid-row:2;width:auto;padding:0;background:transparent;color:var(--champ-cl)}
+body .tour .cb .wa svg{width:20px;height:20px}
+body .tour .cb .x2{position:absolute;top:24px;right:16px;width:40px;height:40px;padding:0;font-size:20px;letter-spacing:0;text-transform:none}
+
+/* lightbox da foto realista */
+body #lbx{background:rgba(10,14,19,.95)}
+body #lbx img{border-radius:0;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+body #lbx .cap{color:var(--champ-cl);font:600 11px/1.5 var(--t-corpo);letter-spacing:.16em;text-transform:uppercase}
+body #lbx .cap small{margin-top:4px;color:var(--mu);font-weight:500;letter-spacing:.08em;text-transform:none}
+body #lbx button{width:46px;height:46px;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.7)}
+
+/* abertura */
+body #intro{background:radial-gradient(ellipse at 50% 38%,#1b2530 0%,#10161d 72%)}
+body #intro p{color:var(--champ);font:600 11px/1 var(--t-corpo);letter-spacing:.34em}
+body #intro h2{margin:18px 0 12px;color:var(--marfim);font:500 clamp(40px,7vw,70px)/1 var(--t-titulo);font-stretch:100%;letter-spacing:-.01em}
+body #intro span{color:var(--pedra);font:500 12px/1.4 var(--t-corpo);letter-spacing:.2em;text-transform:uppercase}
+body #intro .bar{height:1px;background:rgba(200,169,116,.25);border-radius:0}
+body #intro .bar i{background:var(--champ)}
+
+/* visão geral em tela estreita: a barra de hora some do dock, então o botão "Sol e luz" aparece aqui também */
+@media (max-width:900px){
+  body:not(.touring) #ajb{display:inline-flex;top:auto;bottom:92px;left:20px;right:auto}
+  body:not(.touring) #ajp:not([hidden]){display:block;top:auto;right:auto;left:20px;bottom:144px}
+}
+
+/* telas médias e celular deitado: o botão de visita sobe para não bater na barra de baixo */
+@media (max-width:1200px){body #cta{bottom:92px}}
+
+/* ---------- celular ---------- */
+@media (max-width:700px){
+  body .hd{left:10px;top:10px;right:10px;max-width:none;padding:14px 18px 16px}
+  body .hd .back{margin-bottom:10px}
+  body .hd h1{margin:6px 0 12px;font-size:30px}
+  body .chips span{padding:5px 9px;font-size:11px}
+  body .dock{bottom:10px;max-width:calc(100% - 20px)}
+  body .dock button{min-width:0;padding:9px 8px 8px;font-size:11px;letter-spacing:.02em;text-transform:none}
+  body .dock #bTour{margin:0 4px}
+  body #pin b{font-size:18px}
+  body .dd .pop{left:auto;right:0;transform:translateY(6px)}
+  body .dd.open .pop{transform:none}
+  body .dd .pop button,body .dd .pop .seg button{padding:16px 16px}
+  body #cta{right:10px;bottom:108px;height:44px;padding:0 18px 0 14px;border-radius:0}
+  body:not(.touring) .osm{left:10px;right:10px;top:auto;bottom:70px;text-align:center;white-space:normal;font-size:9px;line-height:1.3}
+  body #cta b{display:inline}
+  body.touring #cta{display:inline-flex;inset:10px 10px auto auto}
+  body .home{left:10px;top:10px;height:44px;padding:0 16px 0 12px;font-size:10.5px;letter-spacing:.12em}
+  body.touring .mm{top:64px;right:10px}
+  body .mm button,body #lz{width:150px;height:44px;font-size:10.5px}
+  body.touring #lz{top:114px;right:10px}
+  body #pv{top:64px;left:10px;right:auto;transform:none;width:auto;height:44px;flex-direction:row;align-items:center;gap:10px;padding:0 4px 0 12px;white-space:nowrap}
+  body #pv small{display:none}
+  body #pv button{height:36px;padding:0 12px}
+  body #ajb{width:44px;height:44px;padding:0}
+  body #ajb span{display:none}
+  body.touring #ajb{top:64px;right:10px}
+  body.touring #ajp{top:114px;right:10px;width:min(320px,calc(100% - 20px));max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px)}
+  body:not(.touring) #ajb{bottom:108px;left:10px}
+  body:not(.touring) #ajp:not([hidden]){left:10px;bottom:160px;width:min(320px,calc(100% - 20px))}
+  body .tour{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);padding:12px 14px 16px}
+  body .tmeta{font-size:9.5px;letter-spacing:.14em;padding-right:54px}
+  body .ttitle{padding-right:54px}
+  body .ttitle b{font-size:25px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body .ttitle .area{padding:4px 8px;font-size:11px}
+  body .list{left:10px;right:10px;top:auto;bottom:calc(128px + env(safe-area-inset-bottom,0px));width:auto;max-height:52vh}
+  body .tprog{margin-bottom:14px}
+  body .tour .cb{margin-top:14px;gap:6px}
+  body .tour .cb button,body .tour .cb .wa{height:46px}
+  body .tour .cb .x2{top:18px;right:8px;width:44px;height:44px}
+  body .tour .desc{max-height:26vh;font-size:13.5px}
+  /* cartão enxuto: título + uma linha de controles (foto e detalhes só com ícone) */
+  body .tmeta{display:none}
+  body .ttitle{margin:0}
+  body .tour .cb{grid-template-columns:44px minmax(0,1fr) 44px 44px 44px;margin-top:12px}
+  body .tour .cb .play{grid-column:2;grid-row:1}
+  body .tour .cb #cnx{grid-column:3;grid-row:1}
+  body .tour .cb .ph{grid-column:4;grid-row:1;font-size:0;gap:0;padding:0}
+  body .tour .cb .ph svg{width:20px;height:20px}
+  body .tour .cb #cinfo{grid-column:5;grid-row:1;font-size:0;padding:0}
+  body .tour .cb #cinfo::before{content:"i";font:italic 600 24px/1 var(--t-titulo);letter-spacing:0;text-transform:none}
+  body .tour .cb .ph[hidden]+#cinfo{grid-column:4 / 6}
+  body .tour .cb .wa{display:none}
+}
+@media (max-width:700px) and (max-height:700px){
+  body .hd .eyebrow,body .chips{display:none}
+  body .hd h1{margin:4px 0 0;font-size:26px}
+  body .hd{padding:12px 16px 14px}
+}
+@media (max-width:400px){
+  body .dock{bottom:6px;max-width:calc(100% - 12px)}
+  body .dock button{padding:9px 2px 8px;font-size:10px;letter-spacing:0}
+  body .dock #bTour{margin:0 2px}
+  body #cta,body .home{font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:700}
+  body #cta{padding:0 14px 0 12px;gap:8px}
+  body .home{padding:0 12px 0 10px}
+  body .tour .cb button,body .tour .cb .wa{font-size:12px;letter-spacing:.02em;text-transform:none;padding:0 6px;gap:6px}
+  body .tour .cb .ar{font-size:22px}
+  body .tmeta{letter-spacing:.1em}
+}
+/* telas baixas (celular deitado): cartão encosta à esquerda, controles à direita */
+@media (max-height:520px){
+  body .hd .eyebrow,body .chips{display:none}
+  body .tour{left:12px;transform:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(470px,calc(100% - 200px));padding:10px 16px 14px}
+  body .tour .desc{max-height:18vh}
+  body .tprog{margin-bottom:10px}
+  body .ttitle{margin:6px 0 0}
+  body .ttitle b{font-size:24px}
+  body .tour .cb{margin-top:10px}
+  body .tour .cb button,body .tour .cb .wa{height:40px}
+  body .tour .cb .x2{top:16px;width:36px;height:36px}
+  body #ajp{top:126px;width:min(296px,calc(100% - 40px));padding:12px 14px 14px}
+  body #ajp .aj-lin b{font-size:22px}
+  body #ajp input[type=range]{height:30px;margin-top:4px}
+  body #ajp #lz,body #ajp .mm button{height:40px}
+  body #ajp #lz,body #ajp .mm{margin-top:8px}
+  body .hd{padding:12px 18px}
+  body .hd h1{margin:4px 0 8px;font-size:24px}
+  body .hd .back{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){body *{transition:none!important}}
+
+/* créditos: "Créditos 3D" (CC BY) e ruas/carros sempre à vista, nunca atrás da barra ou do cartão */
+body #cred3d{font:600 10px/1.35 var(--t-corpo);color:rgba(243,238,228,.8)}
+body #cred3d summary{display:flex;align-items:center;min-height:16px;letter-spacing:.04em;text-decoration:underline;text-underline-offset:2px}
+body #cred3d[open]{z-index:20;background:rgba(16,22,29,.97);border:1px solid var(--glb);border-radius:0;padding:8px 12px 12px;color:var(--marfim,#f3eee4)}
+body #cred3d[open] summary{min-height:28px}
+@media (max-width:700px){
+  body:not(.touring) #cred3d{left:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  body:not(.touring) #cred3d:not([open]) summary{min-height:26px}
+  body:not(.touring) .osm{left:84px;right:10px;bottom:calc(81px + env(safe-area-inset-bottom,0px));text-align:right}
+  body:not(.touring) #cta{bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+  body:not(.touring) #ajb{bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+  body:not(.touring) #ajp:not([hidden]){bottom:calc(166px + env(safe-area-inset-bottom,0px))}
+  body.touring #cred3d{left:12px;bottom:calc(3px + env(safe-area-inset-bottom,0px))}
+  body .tour{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:520px){
+  body.touring #cred3d{left:auto;right:12px}
+}
+body:not(.touring) #ajb{z-index:7}   /* a lista de cômodos (9) abre por cima do botão de sol */
