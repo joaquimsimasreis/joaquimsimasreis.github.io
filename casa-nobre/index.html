@@ -1,303 +1,224 @@
 <!doctype html>
-<html lang="pt-BR" data-type="product" data-radius="soft" data-buttons="pill" data-motion>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Residencial Casa Nobre: casas de 2 e 3 quartos em Canelinha, SC</title>
-<meta name="description" content="Duas casas lado a lado em Canelinha, SC, com sala de pé-direito duplo, garagem coberta e área de lazer. Casa 1 com 3 quartos; Casa 2 com duas suítes e piscina.">
+<meta name="description" content="Duas casas lado a lado em Canelinha, SC: Casa 1 com 3 quartos e Casa 2 com 2 suítes e piscina. Pé-direito duplo e garagem coberta.">
+<link rel="canonical" href="https://joaquimsimasreis.github.io/casa-nobre/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Residencial Casa Nobre: casas de 2 e 3 quartos em Canelinha, SC">
-<meta property="og:description" content="Duas casas lado a lado, com sala de pé-direito duplo, garagem coberta e área de lazer. Faça o tour 3D.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Residencial Casa Nobre">
+<meta property="og:url" content="https://joaquimsimasreis.github.io/casa-nobre/">
+<meta property="og:title" content="Residencial Casa Nobre · Canelinha, SC">
+<meta property="og:description" content="Duas casas lado a lado. Veja as fotos, passeie por dentro e agende sua visita.">
+<meta property="og:image" content="https://joaquimsimasreis.github.io/casa-nobre/share-casa-nobre.jpg?v=20261209a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada da Casa 1 do Residencial Casa Nobre, com o título Mais altura. Mais luz.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo-as.png" type="image/png">
-<meta name="theme-color" content="#f4f1eb">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="product">
+<meta name="theme-color" content="#10161d">
+<link rel="icon" href="assets/marca/simbolo.svg?v=20261209a" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f4f1eb; --p-surface: #e8e3d9; --p-ink: #17201a; --p-muted: #59625b;
-  --p-accent: #3e6114; --p-accent-ink: #f4f1eb; --p-action: #3e6114; --p-action-ink: #f4f1eb;
-  --p-inv-bg: #17201a; --p-inv-surface: #242c26; --p-inv-ink: #f4f1eb; --p-inv-muted: #989a94;
-  --p-inv-accent: #f4f1eb; --p-inv-accent-ink: #17201a; --p-inv-action: #f4f1eb; --p-inv-action-ink: #17201a;
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-text: "Archivo", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
-  --display-stretch: 110%;
-  --ly-scale: 0.9;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<!-- page CSS: only what sits inside a visual -->
-<style>
-.nav__logo img { height: 28px; }
-@media (max-width: 639px) { .hero--product .hero__stage { aspect-ratio: 4 / 3; } }
-/* the block under the heading takes what the screen leaves: its rows share that height */
-.fillgrid { flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
-.fillgrid > * { min-height: 0; }
-.ph { margin: 0; position: relative; overflow: hidden; border-radius: var(--r-lg); height: 100%; min-height: 0; }
-.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fillgrid > .tile { height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
-.fillgrid > .tile:has(> .tile__facts) { grid-template-rows: minmax(0, 1fr) auto auto; }
-.fillgrid .tile__media { aspect-ratio: auto; min-height: 0; }
-.fillgrid .tile__media > img { position: absolute; inset: 0; }
-@media (max-width: 1023px) { .tourgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tourgrid > .span-6 { grid-column: 1 / -1; } .tourgrid > .film { grid-column: auto; } .tourgrid { grid-template-rows: auto auto; } .tourgrid > .film { aspect-ratio: 9 / 16; width: 100%; } }
-.film { margin: 0; position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-lg); background: #0b100c; }
-.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 639px) { .film video { object-fit: contain; } }
-@media (max-width: 1023px) {
-  .fillgrid--split { grid-template-rows: auto minmax(0, 1fr); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .grid.fillgrid--pair > .tile.span-6 { grid-column: 1 / -1; }
-}
-@media (max-width: 639px) { .footer__col--more { display: none; } :root { --display-stretch: 96%; } .close__word { font-size: 15vw; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/marca/marca.css?v=20261209a">
 </head>
 <body>
-<!-- Plano: kind product (casas à venda). Deal: hero product · paleta da marca AS (verde #3e6114 sobre areia #f4f1eb,
-     a cor do logo do cliente, start.mjs brand) · Archivo · nav-mega · footer-columns · close-word · rhythm dark-band ·
-     buttons pill · mark = logo do cliente · moments picture-develops (medidas) e word-highlight (o projeto). -->
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="#top"><img src="img/logo-as-s.png" alt="" width="84" height="57">Casa Nobre</a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item">
-        <a class="nav__link" href="#casas">As casas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">As casas</p>
-              <a href="casa-1/">Casa 1<span>3 quartos, sendo 1 suíte</span></a>
-              <a href="casa-2/">Casa 2<span>2 suítes, lavabo e piscina</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Ambientes</p>
-              <a href="#sala">Sala<span>Pé-direito duplo</span></a>
-              <a href="#lazer">Lazer<span>Churrasqueira e piscina</span></a>
-              <a href="#quartos">Quartos<span>Suítes e quartos</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#tour">
-              <div class="panel"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHMAAAMBAQEBAAAAAAAAAAAAAAYFAwQBAAcBAQEBAQEAAAAAAAAAAAAAAAECAwAEEAABAwIEBAYDAQAAAAAAAAABAhEAAwQhBRIxQROxIsFRkRRyJPCBMzIRAQEAAgMBAQAAAAAAAAAAAAABAjEREkFRIf/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/ANlO+r5hU5NZLJ/1gCMU4iGLDykS0lz57b5pcorctnTqbHyeHJQjU+kekJlYU8KBOdVQiuCRwE9my2qkMD2o3D+kOUeuIhoqC7NBG2iRtz9JDhuw+MnIZNcTilVqKpUKbFomzjCxR8h0hb+Lg9Rdj8lpNW00tTUOJbq9FHYOXaIL/cfMdJncmVJiqibhlKCSvg4wE7Q4fnCHapiu0+MWj3CuXoZIwbATCd5rsR6ZUTR77ZGYWeheHgRGGX/w/Z6zeCCur//Z) center/cover" class="frame__img" src="img/fotos/c2-jardim-s.jpg?v=20261208h" alt="Entrada da Casa 2 com jardim e deck" width="640" height="360" loading="lazy"></div>
-              <span class="t-card">Tour 3D</span>
-              <span class="t-small muted">Entre em cada cômodo</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#tour">Tour 3D</a></div>
-      <div class="nav__item"><a class="nav__link" href="#medidas">Medidas</a></div>
-      <div class="nav__item"><a class="nav__link" href="#local">Endereço</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Casa Nobre, início"><svg viewBox="0 0 34 50" fill="none" aria-hidden="true" focusable="false"><rect x=".7" y=".7" width="32.6" height="48.6" stroke="currentColor" stroke-width="1.4"/><rect x="3.6" y="3.6" width="26.8" height="42.8" stroke="currentColor" stroke-width=".6"/><g fill="currentColor" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="22" text-anchor="middle"><text x="17" y="23">C</text><text x="17" y="42">N</text></g></svg><span><b>Casa Nobre</b><small>Residencial</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 11h16M3 15h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    <div id="menu">
+      <nav class="menu-esq" aria-label="Principal"><a href="#casas">As casas</a><a href="#passeio">Tour e vídeo</a><a href="#ambientes">Ambientes</a></nav>
+      <nav class="menu-dir" aria-label="Mais seções"><a href="#fotos">Fotos</a><a href="#medidas">Medidas</a><a href="#local">Local</a><a class="btn btn-fio" data-wa="livre" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a></nav>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Casas de 2 e 3 quartos em Canelinha</h1>
-          <p class="hero__lead">Residencial Casa Nobre: duas casas lado a lado na Rua Etelvino Leal Nunes, com até 100,70 m² privativos, garagem coberta e lazer nos fundos.</p>
+<main id="inicio">
+  <section class="capa" id="capa" aria-labelledby="capa-h">
+    <div class="palco">
+      <img src="img/fotos/c1-fachada.jpg?v=20261208h" srcset="img/fotos/c1-fachada-s.jpg?v=20261208h 640w, img/fotos/c1-fachada-m.jpg?v=20261208h 1280w, img/fotos/c1-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 820px) 100vw, 91vw" alt="Fachada da Casa 1 com janela alta e garagem coberta" width="1600" height="900" data-casa="1" fetchpriority="high">
+      <img src="img/fotos/c2-fachada.jpg?v=20261208h" srcset="img/fotos/c2-fachada-s.jpg?v=20261208h 640w, img/fotos/c2-fachada-m.jpg?v=20261208h 1280w, img/fotos/c2-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 820px) 100vw, 91vw" alt="Fachada da Casa 2 com pilar de pedra e ripado de madeira" width="1600" height="900" data-casa="2" class="fora" aria-hidden="true" decoding="async">
+    </div>
+    <div class="veu" aria-hidden="true"></div>
+    <div class="moldura" aria-hidden="true"></div>
+    <div class="capa-miolo">
+      <div class="capa-texto">
+        <p class="olho">Canelinha · Santa Catarina</p>
+        <h1 id="capa-h">Mais altura.<em>Mais luz.</em></h1>
+        <p>Duas casas lado a lado, com sala de pé-direito duplo, garagem coberta e lazer nos fundos.</p>
+        <div class="botoes">
+          <a class="btn btn-ouro" data-wa="livre" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a>
+          <a class="elo" href="#passeio">Conhecer por dentro</a>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a><a class="btn btn--secondary" href="#tour">Fazer o tour 3D</a></div>
-      </div>
-      <div class="hero__stage">
-        <img src="img/fotos/hero.jpg?v=20261208h" srcset="img/fotos/hero-s.jpg?v=20261208h 640w, img/fotos/hero-m.jpg?v=20261208h 1280w, img/fotos/hero.jpg?v=20261208h 1920w" sizes="(max-width: 639px) 520px, (max-width: 1023px) 1280px, 100vw" alt="Vista aérea das duas casas do Residencial Casa Nobre, lado a lado, com jardim na frente" width="1920" height="1080" style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHAAAQADAQEAAAAAAAAAAAAAAAYEAgUHAwEAAwEBAQAAAAAAAAAAAAAAAQMCBAAFEAACAQMDBAEFAQEAAAAAAAABAhEDADEhBBIyYXFBUQUiE8Gh8IERAQEAAgMBAQAAAAAAAAAAAAEAAhEhMRITA//AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/AMem+sFf8bugI9zfkb1Z1oG69qVIAkIInzaf6fTKHkwzj5vR69TfxE5aohRKOx3RU8W498Wsp7lGc011iZMfFkwyt+4Vaikb9AWLNxXTMz3tglRSpmB2vCmeJb6dsbmZrbjd1ZhyqSMaTfQdl+Mq3GOokx3N+a+k3ekcFO4xOlTTkHyBkXaj0m8XyB3asquG4tBlV3BRipOmut1p9a+bXobiPVTe7LVpQB/1hGtzq/VaszLgJz3CFmPsao+5HxnUj+YtI3SfH6sJkHc5hCL0K521NuOrE+8XDPu0ubqW1GM2/9k=) center/cover;--ly-pos: 50% 50%" fetchpriority="high">
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="casas" aria-labelledby="casas-h">
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <h2 id="casas-h">Duas casas, dois projetos</h2>
-        <a class="link" href="#medidas">Ver as medidas</a>
-      </div>
-      <div class="grid fillgrid fillgrid--pair">
-        <a class="tile span-6" href="casa-1/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHQAAQADAQEAAAAAAAAAAAAAAAYHBQMEAgEBAQEBAQAAAAAAAAAAAAAAAwIEAAEQAAEEAAQFAwUBAAAAAAAAAAECEQMABBIhcTETBTJBFIEioXKRQjM0EQEAAwACAgMBAAAAAAAAAAAAARECEiExAxNRQkH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwBRh+qKkUsSJ5YHAu701FBLIdB70PkYc51pDiaXqZTmUgFQSw10Be8MmG5UBB+RV9Lv52KM8VxCoLRI6AXYqZveicUqWFaAl2MZJI8EC6bE8pZwtcqSnKAoftqzWI4uo4o4gIKpMpLO2n5q3KP4KiJN9Qr1AjOjgkDam8NM55kjqUmRSATxAarYYkdGmOoISkoDtwvRL2Hao6ROG4sZzpggoGV/PG1GD/0p+65+XaP1CrQeSIDEs7C6ydh2ul0reI6VDEqbOFyJD9oZr78mlzZyRmyZ8McfOnDxAx5tV5i+zWq6n/Eb1b+hi3cQr2eH/9k=) center/cover" src="img/fotos/c1-fachada.jpg?v=20261208h" srcset="img/fotos/c1-fachada-s.jpg?v=20261208h 640w, img/fotos/c1-fachada-m.jpg?v=20261208h 1280w, img/fotos/c1-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 1 com janela alta e garagem coberta" width="1600" height="900" loading="lazy"></div>
-          <div class="tile__head"><h3>Casa 1, com 3 quartos</h3><span class="tile__price">97,50 m²</span></div>
-          <p class="tile__facts">Uma suíte · 86,25 m² úteis · terreno de 185,75 m²</p>
-        </a>
-        <a class="tile span-6" href="casa-2/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGoAAQEBAQEAAAAAAAAAAAAAAAYFBwMEAQEBAQEBAAAAAAAAAAAAAAACAAMBBBAAAgEEAQMDBQEBAAAAAAAAAQIDEQAEIRIyMQVxIlFygUFhE8EUEQEBAQEBAAAAAAAAAAAAAAAAARECIf/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/AHkmSYac2Va/NLGxeOnZZBM2jTjvkRQ3aLmOr2X5MwpG0XFwxIJs/louMsCDYDG7aFWES42TO7yhh7QfaT6X4Zl5Rsd6Wuvva2ss1Y1pK8sgiJUBnpoV1eO4vkJEaTn/AENK0rW9doZjGnrSpMiREEzLRxrjXW7iw8snEIHVVe/pe09HmsLch9zSk8z2pShr832TpNzjqCJElLe4nR71ulN1X5sutDloxajxmMJBahZaVurH0L6W5CdtEXxfEtGx5yCRT+CtsFuqdiFlx/8Ajag7PJr9aulmdUf1/wCGxChVyv/Z) center/cover" src="img/fotos/c2-fachada.jpg?v=20261208h" srcset="img/fotos/c2-fachada-s.jpg?v=20261208h 640w, img/fotos/c2-fachada-m.jpg?v=20261208h 1280w, img/fotos/c2-fachada.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Fachada da Casa 2 com pilar de pedra e ripado de madeira" width="1600" height="900" loading="lazy"></div>
-          <div class="tile__head"><h3>Casa 2, com 2 suítes</h3><span class="tile__price">100,70 m²</span></div>
-          <p class="tile__facts">Lavabo · piscina · 85,77 m² úteis</p>
-        </a>
       </div>
     </div>
-  </section>
-
-  <section class="section statement" id="projeto" data-moment="word-highlight" aria-label="O projeto">
-    <div class="wrap">
-      <p class="t-label">O projeto</p>
-      <p class="mo-wh__text">Cada casa foi desenhada para o dia a dia: muita luz natural na sala, um canto tranquilo em cada quarto e um quintal para receber <strong>a família e os amigos</strong> no fim de semana.</p>
+    <div class="capa-rodape">
+      <div class="troca" data-troca role="group" aria-label="Escolha a casa"><button type="button" value="1" aria-pressed="true">Casa 1</button><button type="button" value="2" aria-pressed="false">Casa 2</button></div>
+      <ul class="fatos" data-casa="1"><li><b>3 quartos</b><span>sendo 1 suíte</span></li><li><b>97,50 m²</b><span>área privativa</span></li><li><b>185,75 m²</b><span>de terreno</span></li><li><b>Garagem</b><span>coberta</span></li></ul>
+      <ul class="fatos" data-casa="2" hidden><li><b>2 suítes</b><span>e lavabo</span></li><li><b>100,70 m²</b><span>área privativa</span></li><li><b>185,75 m²</b><span>de terreno</span></li><li><b>Piscina</b><span>com deck de madeira</span></li></ul>
     </div>
+    <p class="nota">Imagens ilustrativas</p>
   </section>
 
-  <section class="section" id="sala" aria-labelledby="sala-h">
+  <section class="bloco" id="casas" aria-labelledby="casas-h">
     <div class="wrap">
-      <div class="grid fillgrid fillgrid--split">
-        <div class="span-5 stack-5">
-          <div class="section-head">
-            <h2 id="sala-h">Pé-direito duplo na sala das casas</h2>
-            <p>Mais de 4 metros de altura e vidro do chão ao alto. A cozinha fica aberta para a sala, com bancada e lugar para a mesa de jantar.</p>
+      <div class="cabeca" data-rev><div><p class="olho">As casas</p><h2 id="casas-h">Qual combina com a <em>sua família</em>?</h2></div><a class="elo" href="#medidas">Comparar as medidas</a></div>
+      <div class="duas">
+      <article class="casa" data-rev>
+        <figure class="quadro"><img src="img/fotos/c1-jardim.jpg?v=20261208h" srcset="img/fotos/c1-jardim-p.jpg?v=20261208h 800w, img/fotos/c1-jardim.jpg?v=20261208h 1600w" sizes="(max-width: 700px) 100vw, 590px" alt="Entrada da Casa 1 com a janela alta da sala" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div class="casa-corpo">
+          <h3>Casa 1<span>3 quartos, sendo 1 suíte</span></h3>
+          <dl class="numeros"><div><dt>Privativos</dt><dd>97,50 m²</dd></div><div><dt>Úteis</dt><dd>86,25 m²</dd></div><div><dt>Terreno</dt><dd>185,75 m²</dd></div></dl>
+          <ul class="lista"><li>Mais espaço para filhos ou escritório</li><li>Churrasqueira com coifa no quintal</li><li>Garagem coberta</li></ul>
+          <div class="botoes">
+            <a class="btn btn-ouro" data-wa="casa" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%201%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
+            <a class="btn btn-fio" href="casa-1/">Tour 3D</a>
+            <a class="elo" href="#fotos" data-ver-fotos="1">Ver fotos</a>
           </div>
-          <ul class="rows rows--spec">
-            <li><span class="rows__name">Casa 1</span><span class="rows__value">15,52 m² de sala</span></li>
-            <li><span class="rows__name">Casa 2</span><span class="rows__value">13,76 m² de sala</span></li>
-          </ul>
         </div>
-        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAG4AAAIDAQEBAAAAAAAAAAAAAAUEBgMBAAIHAQEBAQEBAAAAAAAAAAAAAAABAgMABBAAAQQBAgUFAQEAAAAAAAAAAQIAAwQRQRIhMVEygQUiFPCxcTQRAQEBAQEBAQAAAAAAAAAAAAABEQJBITH/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwCZ1VfJAOhGQ9rba+MEYHT6Xi5oCnqESoE55dHvqRXYQCg5GNTwAYSEHsTWEYO44LH21bgkZB29OTDKRiQ1VKkrSFXE8XTSViqt9i3akDEgUSBo0Ye+T+vz1fT0S6jl9KrKlTX3TEAkacfx2L/zeG3nWiZcQFmyVYSE+xOmpY9HMuL8FP6qK54YrJJi9g6YfuvyLJ1rLn02Y068D5V/HQY0/eDXu95euj1nivA6HuX4fQ9yvDK6uhj/2Q==) center/cover" src="img/fotos/c2-sala.jpg?v=20261208h" srcset="img/fotos/c2-sala-s.jpg?v=20261208h 640w, img/fotos/c2-sala-m.jpg?v=20261208h 1280w, img/fotos/c2-sala.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Sala da Casa 2 com pé-direito duplo, sofá cinza e mesa de jantar" width="1600" height="900" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="lazer" aria-labelledby="lazer-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="lazer-h">Lazer nos fundos de cada casa</h2>
-        <p>Na Casa 2, o espaço gourmet com churrasqueira abre para a piscina com deck de madeira. Na Casa 1, a churrasqueira com coifa fica no quintal.</p>
-      </div>
-      <div class="grid fillgrid">
-        <figure class="ph span-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGwAAAIDAQEAAAAAAAAAAAAAAAQHAgUBAwYBAAMBAQEAAAAAAAAAAAAAAAECAAMFBBAAAgICAAUEAwEAAAAAAAAAAQIAAxEEIRIxQXGxcjIFQsEzNBEBAQEBAQEAAAAAAAAAAAAAABEBAhIx/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8A99MzGMQHE4JmvaqdZnWkOzAlWDcDJC1X6GATFT1eY7ABY4gVGvYNlrS55FQnl7dIA0yw0wARPPD7jSVBm5R2lWXrFD0ra9ux7hljjMq6f6jzPUmALvbs4iDbPaBJAtZjTZlicEzmfx8yEQM6i5DU74zlf1K7W/yn2n0mXXwemuFKvZSm1yVDJxOQDIn5HzOegB//2Q==) center/cover" src="img/fotos/c2-gourmet.jpg?v=20261208c" srcset="img/fotos/c2-gourmet-s.jpg?v=20261208c 640w, img/fotos/c2-gourmet-m.jpg?v=20261208c 1280w, img/fotos/c2-gourmet.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 880px" alt="Espaço gourmet da Casa 2 com churrasqueira, bancada e mesa redonda" width="1600" height="900" loading="lazy"></figure>
-        <figure class="ph span-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHIAAAIDAQEBAAAAAAAAAAAAAAYHCAQDBQACAQADAQEBAAAAAAAAAAAAAAACAwQBAAUQAAEEAQQCAwEBAAAAAAAAAAECAwARBCExEkFRkQWhUoFxEQACAgIBBQEAAAAAAAAAAAAAAQIRMSFBAxIEUlEy/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8AHkOJeNJ1g2w8nGVfPl/I4C0hJp2XAoWE6G6lRGWVqtLXLW+4Qq28HG0NrBzGWk066hJAFgkCJjJYcyVldpCvyFTDuyfwYK7o+yJGJdx3KIU2rwdDIyBrKbWmioexOEvWRwFWSddYbeGvsRefDZ7rSSjJOgrj3H2SqaXIQK0LAJYb6Kz5Vt6mSt56seiuSwhl1/VEBqp5RFbDwNBKpgqKWEEE5yllgI67DiAKULuU2uopoP6VKqA4QdfHilHsVsdR9z2Buf8AIlpSyghluG4toGQQllhe6OB8oNfU+jIpePF40Xla8qS/STPMZ//Z) center/cover" src="img/fotos/c2-piscina.jpg?v=20261208h" srcset="img/fotos/c2-piscina-s.jpg?v=20261208h 640w, img/fotos/c2-piscina-m.jpg?v=20261208h 1280w, img/fotos/c2-piscina.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 880px" alt="Quintal da Casa 2 com piscina e deck de madeira" width="1600" height="900" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="quartos" aria-labelledby="quartos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="quartos-h">Suítes das duas casas</h2>
-        <p>Cama de casal, guarda-roupa e banheiro com box de vidro do piso ao teto. A Casa 1 tem mais dois quartos; a Casa 2, um segundo quarto com banheiro.</p>
-      </div>
-      <div class="grid fillgrid fillgrid--pair">
-        <a class="tile span-6" href="casa-1/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGoAAAMAAwEBAAAAAAAAAAAAAAUBAwQCAAcGAQEBAQEBAAAAAAAAAAAAAAAAAQIDBBAAAgIBBAICAwEAAAAAAAAAAQIAAxEEElEhEzIFMXLBMyIRAQEBAQEBAAAAAAAAAAAAAAABERJBMv/AABEIABcAKAMBEgACEgADEgD/2gAMAwEAAhEDEQA/APnRNBPOOosQW65iFnjYNxJRqIJ7PAF39ZiutX5A1g2Ku3r6xMNc60mjFAFuMHMP0HRaFEy2dwIPMsJOUPpz0VqjkAZxNdQ6MjMjnBBno8ctcW8eYiITI0E77P8AXExtR6GFBkMUsQkDBxnIkK/5n8ZFAf01Y1KqLCTtHUr8f+oogMuvjqIBP1K3+hmFUf/Z) center/cover" src="img/fotos/c1-suite.jpg?v=20261208h" srcset="img/fotos/c1-suite-s.jpg?v=20261208h 640w, img/fotos/c1-suite-m.jpg?v=20261208h 1280w, img/fotos/c1-suite.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Suíte da Casa 1 com cama de casal e guarda-roupa" width="1600" height="900" loading="lazy"></div>
-          <div class="tile__head"><h3>Suíte da Casa 1</h3><span class="tile__price">12,04 m²</span></div>
-        </a>
-        <a class="tile span-6" href="casa-2/">
-          <div class="tile__media"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGsAAAEFAQEAAAAAAAAAAAAAAAYFBwQCAwABAQEBAQEBAAAAAAAAAAAAAAACAAEDBBAAAQMEAgEDBQEAAAAAAAAAAQACAxEEMSGBEgUTIzIisWFRNEERAQEBAQAAAAAAAAAAAAAAAAABEQL/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwA0ljDjwvXPFTtchtx0WIvtRt+oFC17FeTStMT+rABUV0k2M0bohZ6U4JjJoNf6o9qHxtPcgk71hYi0ZofeD7gaaH9rQ7L+UWOiCk3kjHrpXlDt1nlIozRPJGyWZ5dqmMpTs/jyvL1zbZXd35skrkVY4x0FQMbW7MBJooGXNwy0l9M1Idj8JH8z/VHx90VSUWBr2Kqz4lFNRuLnPK65zynECf/Z) center/cover" src="img/fotos/c2-suite.jpg?v=20261208c" srcset="img/fotos/c2-suite-s.jpg?v=20261208c 640w, img/fotos/c2-suite-m.jpg?v=20261208c 1280w, img/fotos/c2-suite.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 400px, (max-width: 1023px) 100vw, 860px" alt="Suíte da Casa 2 com cabeceira cinza e guarda-roupa" width="1600" height="900" loading="lazy"></div>
-          <div class="tile__head"><h3>Suíte da Casa 2</h3><span class="tile__price">11,24 m²</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-inverse" id="tour" aria-labelledby="tour-h">
-    <div class="wrap">
-      <div class="grid fillgrid fillgrid--split tourgrid">
-        <div class="span-6 stack-5">
-          <div class="section-head">
-            <h2 id="tour-h">Tour 3D pelas duas casas</h2>
-            <p>Do portão aos quartos, no celular ou no computador, sem instalar nada. Os vídeos mostram o passeio; no tour, você anda pela casa do seu jeito.</p>
+      </article>
+      <article class="casa" data-rev>
+        <figure class="quadro"><img src="img/fotos/c2-jardim.jpg?v=20261208h" srcset="img/fotos/c2-jardim-s.jpg?v=20261208h 640w, img/fotos/c2-jardim-m.jpg?v=20261208h 1280w, img/fotos/c2-jardim.jpg?v=20261208h 1600w" sizes="(max-width: 700px) 100vw, 590px" alt="Entrada da Casa 2 com ripado de madeira, pilar de pedra e jardim" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div class="casa-corpo">
+          <h3>Casa 2<span>2 suítes e lavabo</span></h3>
+          <dl class="numeros"><div><dt>Privativos</dt><dd>100,70 m²</dd></div><div><dt>Úteis</dt><dd>85,77 m²</dd></div><div><dt>Terreno</dt><dd>185,75 m²</dd></div></dl>
+          <ul class="lista"><li>Piscina com deck de madeira</li><li>Espaço gourmet com churrasqueira</li><li>Garagem coberta</li></ul>
+          <div class="botoes">
+            <a class="btn btn-ouro" data-wa="casa" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%202%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
+            <a class="btn btn-fio" href="casa-2/">Tour 3D</a>
+            <a class="elo" href="#fotos" data-ver-fotos="2">Ver fotos</a>
           </div>
-          <ul class="rows rows--spec">
-            <li><span class="rows__name">Casa 1, com 3 quartos</span><a class="link" href="casa-1/">Abrir o tour</a></li>
-            <li><span class="rows__name">Casa 2, com 2 suítes</span><a class="link" href="casa-2/">Abrir o tour</a></li>
-          </ul>
         </div>
-        <figure class="film span-3"><video src="video/tour-casa-1.mp4?v=20261208h" poster="img/fotos/c1-video.jpg?v=20261208h" controls muted playsinline preload="none" width="720" height="1280" aria-label="Vídeo do passeio pela Casa 1"></video></figure>
-        <figure class="film span-3"><video src="video/tour-casa-2.mp4?v=20261208h" poster="img/fotos/c2-video.jpg?v=20261208h" controls muted playsinline preload="none" width="720" height="1280" aria-label="Vídeo do passeio pela Casa 2"></video></figure>
+      </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="medidas" aria-labelledby="medidas-h">
-    <div class="wrap">
-      <div class="grid fillgrid fillgrid--split">
-        <div class="span-5 stack-5">
-          <div class="section-head">
-            <h2 id="medidas-h">Medidas dos cômodos de cada casa</h2>
-            <p>Casa 1 e Casa 2, conforme o projeto.</p>
-          </div>
-          <ul class="rows rows--spec">
-            <li><span class="rows__name">Cozinha</span><span class="rows__value">6,89 · 9,75 m²</span></li>
-            <li><span class="rows__name">Gourmet e serviço</span><span class="rows__value">4,35 · 15,10 m²</span></li>
-            <li><span class="rows__name">Segundo quarto</span><span class="rows__value">9,21 · 9,64 m²</span></li>
-            <li><span class="rows__name">Garagem coberta</span><span class="rows__value">15,44 · 15,64 m²</span></li>
-          </ul>
+  <section class="bloco escuro" id="passeio" aria-labelledby="passeio-h">
+    <div class="wrap passeio">
+      <div data-rev>
+        <p class="olho">Tour e vídeo</p>
+        <h2 id="passeio-h">Entre na casa <em>antes</em> de visitar</h2>
+        <p>Ande do portão aos quartos, no seu ritmo, pelo celular ou computador. Se preferir, assista ao passeio.</p>
+        <div class="portas">
+          <a class="porta" href="casa-1/"><figure class="quadro"><img src="img/fotos/c1-sala-p.jpg?v=20261208h" alt="Sala da Casa 1" width="800" height="450" loading="lazy"></figure><span>Tour 3D · Casa 1 <i aria-hidden="true">→</i></span></a>
+          <a class="porta" href="casa-2/"><figure class="quadro"><img src="img/fotos/c2-sala-p.jpg?v=20261208h" alt="Sala da Casa 2" width="800" height="450" loading="lazy"></figure><span>Tour 3D · Casa 2 <i aria-hidden="true">→</i></span></a>
         </div>
-        <!-- picture-develops: uma fotografia com assunto claro, metade do container ou mais -->
-        <figure class="ph develop span-7 start-6" data-moment="picture-develops"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAGYAAAIDAQEBAAAAAAAAAAAAAAQDBQcCAQAGAQEBAQEBAAAAAAAAAAAAAAABAgADBBAAAgEDAwQDAQAAAAAAAAAAAAECEgMhgTERBDMFsUEyNCQRAQEAAAAAAAAAAAAAAAAAAAAR/8AAEQgAFwAoAwESAAISAAMSAP/aAAwDAQACEQMRAD8AHnuJqyecugA3VCWOckF1DuO5KjcymBtMqtwVOUWqnywUUrO8d+eOvsX41/zR19klQTbMsGIVw7uQJ7k1C4tiT5lj5OL7HQORMVvUIEAvteg7EdT3Q9halMlkqzjFmZ//2Q==) center/cover" src="img/fotos/c2-cozinha.jpg?v=20261208c" srcset="img/fotos/c2-cozinha-s.jpg?v=20261208c 640w, img/fotos/c2-cozinha-m.jpg?v=20261208c 1280w, img/fotos/c2-cozinha.jpg?v=20261208c 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Cozinha da Casa 2 com armários claros e bancada" width="1600" height="900" loading="lazy"></figure>
+      </div>
+      <div class="video" data-rev>
+        <div class="troca" data-troca role="group" aria-label="Vídeo de qual casa"><button type="button" value="1" aria-pressed="true">Casa 1</button><button type="button" value="2" aria-pressed="false">Casa 2</button></div>
+        <div class="tela">
+          <video id="video" preload="none" playsinline poster="img/fotos/c1-video.jpg?v=20261208h" width="720" height="1280"></video>
+          <button class="tocar" id="tocar" type="button" aria-label="Assistir ao vídeo"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+          <p class="aviso" id="aviso" role="status" hidden>O vídeo não carregou. Você pode conhecer a casa pelo tour 3D.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="local" aria-labelledby="local-h">
+  <section class="bloco" id="ambientes" aria-label="Ambientes">
     <div class="wrap">
-      <div class="grid fillgrid fillgrid--split">
-        <div class="span-5 stack-5">
-          <div class="section-head">
-            <h2 id="local-h">Rua Etelvino Leal Nunes, Canelinha</h2>
-            <p>Rua residencial em Canelinha, Santa Catarina, com acesso fácil ao centro da cidade.</p>
-          </div>
-          <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Etelvino+Leal+Nunes%2C+Canelinha+-+SC">Ver no mapa</a></p>
+      <article class="ambiente" data-rev>
+        <figure class="quadro"><img src="img/fotos/c1-sala.jpg?v=20261208h" srcset="img/fotos/c1-sala-p.jpg?v=20261208h 800w, img/fotos/c1-sala.jpg?v=20261208h 1600w" sizes="(max-width: 1000px) 100vw, 690px" alt="Sala da Casa 1 com sofá, mesa de jantar e luminária alta" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div><p class="olho">Sala</p><h2>Pé-direito <em>duplo</em></h2><p>Mais de 4 metros de altura e vidro do chão ao alto. A cozinha é aberta para a sala, com bancada e lugar para a mesa de jantar.</p></div>
+      </article>
+      <article class="ambiente" data-rev>
+        <figure class="quadro"><img src="img/fotos/c2-piscina.jpg?v=20261208h" srcset="img/fotos/c2-piscina-s.jpg?v=20261208h 640w, img/fotos/c2-piscina-m.jpg?v=20261208h 1280w, img/fotos/c2-piscina.jpg?v=20261208h 1600w" sizes="(max-width: 1000px) 100vw, 690px" alt="Quintal da Casa 2 com piscina e deck de madeira" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div><p class="olho">Lazer</p><h2>Fim de semana <em>em casa</em></h2><p>Na Casa 2, o espaço gourmet com churrasqueira abre para a piscina com deck de madeira. Na Casa 1, a churrasqueira com coifa fica no quintal.</p></div>
+      </article>
+      <article class="ambiente" data-rev>
+        <figure class="quadro"><img src="img/fotos/c1-suite.jpg?v=20261208h" srcset="img/fotos/c1-suite-s.jpg?v=20261208h 640w, img/fotos/c1-suite-m.jpg?v=20261208h 1280w, img/fotos/c1-suite.jpg?v=20261208h 1600w" sizes="(max-width: 1000px) 100vw, 690px" alt="Suíte da Casa 1 com cama de casal e criados-mudos" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div><p class="olho">Quartos</p><h2>Seu canto de <em>descanso</em></h2><p>Suíte com espaço para cama de casal e guarda-roupa, e banheiro com box de vidro do piso ao teto. A Casa 1 tem mais dois quartos; a Casa 2, uma segunda suíte.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bloco escuro t2" id="fotos" aria-labelledby="fotos-h">
+    <div class="wrap">
+      <div class="cabeca" data-rev><div><p class="olho">Fotos</p><h2 id="fotos-h">Cômodo por <em>cômodo</em></h2><p>Toque em uma foto para ampliar.</p></div><div class="troca" data-troca role="group" aria-label="Fotos de qual casa"><button type="button" value="1" aria-pressed="true">Casa 1</button><button type="button" value="2" aria-pressed="false">Casa 2</button></div></div>
+      <div class="mosaico" id="mosaico"></div>
+      <noscript><p>Veja as fotos de cada casa nos tours da <a href="casa-1/">Casa 1</a> e da <a href="casa-2/">Casa 2</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="bloco" id="medidas" aria-labelledby="medidas-h">
+    <div class="wrap medidas">
+      <div data-rev><p class="olho">Medidas</p><h2 id="medidas-h">Lado a <em>lado</em></h2><p>Todas em metros quadrados, conforme o projeto.</p></div>
+      <table data-rev>
+        <thead><tr><th scope="col">Medidas em m²</th><th scope="col">Casa 1</th><th scope="col">Casa 2</th></tr></thead>
+        <tbody><tr><th scope="row">Área privativa</th><td>97,50</td><td>100,70</td></tr><tr><th scope="row">Área útil</th><td>86,25</td><td>85,77</td></tr><tr><th scope="row">Terreno</th><td>185,75</td><td>185,75</td></tr><tr><th scope="row">Sala</th><td>15,52</td><td>13,76</td></tr><tr><th scope="row">Cozinha</th><td>6,89</td><td>9,75</td></tr><tr><th scope="row">Gourmet e serviço</th><td>4,35</td><td>15,10</td></tr><tr><th scope="row">Suíte</th><td>12,04</td><td>11,24</td></tr><tr><th scope="row">Segundo quarto</th><td>9,21</td><td>9,64</td></tr><tr><th scope="row">Garagem coberta</th><td>15,44</td><td>15,64</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bloco escuro t2" id="local" aria-labelledby="local-h">
+    <div class="wrap local">
+      <div data-rev><p class="olho">Local</p><h2 id="local-h">Rua Etelvino <em>Leal Nunes</em></h2><p>Canelinha, Santa Catarina. Rua residencial, com acesso fácil ao centro da cidade.</p>
+        <a class="btn btn-fio" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Etelvino+Leal+Nunes%2C+Canelinha+-+SC" target="_blank" rel="noopener">Como chegar</a></div>
+      <figure class="quadro" data-rev><img src="img/fotos/c2-aerea.jpg?v=20261208h" srcset="img/fotos/c2-aerea-s.jpg?v=20261208h 640w, img/fotos/c2-aerea-m.jpg?v=20261208h 1280w, img/fotos/c2-aerea.jpg?v=20261208h 1600w" sizes="(max-width: 1000px) 100vw, 690px" alt="Vista aérea das duas casas e da rua" width="1600" height="900" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="bloco escuro t3" id="visita" aria-labelledby="visita-h">
+    <div class="wrap">
+      <div class="visita-quadro">
+      <div class="visita">
+        <div data-rev>
+          <p class="olho">Visita</p>
+          <h2 id="visita-h">Venha conhecer <em>de perto</em></h2>
+          <form id="agenda" onsubmit="return false">
+            <fieldset><legend>Qual casa?</legend><div class="opcoes"><label><input type="radio" name="casa" value="as duas casas" checked><span>As duas</span></label><label><input type="radio" name="casa" value="a Casa 1" data-n="1"><span>Casa 1</span></label><label><input type="radio" name="casa" value="a Casa 2" data-n="2"><span>Casa 2</span></label></div></fieldset>
+            <fieldset><legend>Melhor período para você?</legend><div class="opcoes"><label><input type="radio" name="periodo" value="de manhã" checked><span>Manhã</span></label><label><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label><label><input type="radio" name="periodo" value="no fim de semana"><span>Fim de semana</span></label></div></fieldset>
+          </form>
+          <p class="recado" id="recado">Olá! Quero agendar uma visita ao Residencial Casa Nobre.</p>
+          <a class="btn btn-ouro" id="enviar" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita pelo WhatsApp</a>
+          <p class="fone">WhatsApp (48) 99967-4084</p>
         </div>
-        <figure class="ph span-7 start-6"><img style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALgAtAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACA4OEA4QExMTExMTFhUWFxcXFhYWFhcXFxkZGR0dHRkZGRcXGRkcHB0dICEgHh4dHiEhIyMjKiooKDExMjw8SP/EAHQAAAMBAQAAAAAAAAAAAAAAAAUEBgMHAQEAAwEBAAAAAAAAAAAAAAACAQQFAAMQAAIBAwIFBAMBAQAAAAAAAAECEQADIQQxcSJRQRIFEzJhI7FyQzMRAAICAQUBAQEAAAAAAAAAAAABAhEhEhMxUUFhA0L/wAARCAAXACgDARIAAhIAAxIA/9oADAMBAAIRAxEAPwAXZZrjeAt8Mdd6JaJjYuBmz1rKTfmQwlplwFM5Ibs+lvmOSiz6u8HEBVUkcSMzVjblL4WtSJGkYr6dqgpC3YjvJosdeohV5sw31xxVXal2XrPPIngnAPUPIjmKCRM71cyEB6RVGppdl4i2ScyaxfD+RBCDB41dWmX2lZ452Jg/e1ZlOraNFcBES9th5+4QGxWNv4GhQ5CIQcs+y90PknodqT03zFDHJCJJY7rZQqFUKDnEZO9ba7/Pgf1Xl+mr+RzCcTxvO7SWbbsTmlR2rP3JdnixHD2t1TLZQoB+MTB7xQ7V/wDB/wCa1lLCAvDqGf/Z) center/cover" src="img/fotos/c2-aerea.jpg?v=20261208h" srcset="img/fotos/c2-aerea-s.jpg?v=20261208h 640w, img/fotos/c2-aerea-m.jpg?v=20261208h 1280w, img/fotos/c2-aerea.jpg?v=20261208h 1600w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 1280px, 1260px" alt="Vista aérea das duas casas e da rua" width="1600" height="900" loading="lazy"></figure>
+        <div data-rev>
+          <p class="olho">Dúvidas</p>
+          <details><summary>Qual a diferença entre as casas?</summary><p>A Casa 1 tem 3 quartos, sendo 1 suíte. A Casa 2 tem 2 suítes, lavabo, espaço gourmet e piscina.</p></details>
+          <details><summary>Os móveis das imagens vêm com a casa?</summary><p>Não. Móveis, objetos de decoração, eletrodomésticos, veículos e paisagismo são sugestões e não fazem parte do imóvel.</p></details>
+          <details><summary>As medidas são exatas?</summary><p>São as do projeto e podem ter pequenas variações na obra.</p></details>
+          <details><summary>Posso conhecer à distância?</summary><p>Sim. Cada casa tem fotos, vídeo e tour 3D, no celular ou no computador.</p></details>
+        </div>
+      </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contato" aria-labelledby="close-h">
+<footer class="rodape">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Agendar visita</h2><p class="t-lead">Fale com a equipe pelo WhatsApp (48) 99967-4084.</p></div>
-        <a class="btn btn--primary" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">Casa Nobre</p>
+    <div class="rodape-topo">
+      <a class="marca" href="#inicio" aria-label="Casa Nobre, voltar ao início"><svg viewBox="0 0 34 50" fill="none" aria-hidden="true" focusable="false"><rect x=".7" y=".7" width="32.6" height="48.6" stroke="currentColor" stroke-width="1.4"/><rect x="3.6" y="3.6" width="26.8" height="42.8" stroke="currentColor" stroke-width=".6"/><g fill="currentColor" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="22" text-anchor="middle"><text x="17" y="23">C</text><text x="17" y="42">N</text></g></svg><span><b>Casa Nobre</b><small>Residencial</small></span></a>
+      <nav aria-label="Rodapé"><a href="#casas">As casas</a><a href="#passeio">Tour e vídeo</a><a href="#ambientes">Ambientes</a><a href="#fotos">Fotos</a><a href="#medidas">Medidas</a><a href="#local">Local</a><a href="#visita">Visita</a></nav>
+      <!-- Outras obras da AS: quando existirem, o link entra aqui e no menu do topo. -->
+      <div class="realiza"><span>Uma realização</span><span class="placa"><img src="img/logo-as.png" alt="AS Empreendimentos" width="752" height="510" loading="lazy"></span></div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="img/logo-as-s.png" alt="" width="84" height="57" loading="lazy">Casa Nobre</a>
-          <p class="footer__lede">Duas casas da AS Empreendimentos em Canelinha, SC.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>As casas</h3><ul><li><a href="casa-1/">Casa 1</a></li><li><a href="casa-2/">Casa 2</a></li></ul></div>
-        <div class="span-2 footer__col footer__col--more"><h3>Ambientes</h3><ul><li><a href="#sala">Sala</a></li><li><a href="#lazer">Lazer</a></li></ul></div>
-        <div class="span-2 footer__col footer__col--more"><h3>Conheça</h3><ul><li><a href="#tour">Tour 3D</a></li><li><a href="#medidas">Medidas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://wa.me/5548999674084">WhatsApp</a></li><li><a href="#local">Endereço</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 AS Empreendimentos</span>
-        <span class="t-small muted">Imagens ilustrativas geradas a partir do projeto. Móveis, objetos de decoração, eletrodomésticos, veículos e paisagismo são sugestões e não fazem parte do imóvel. Medidas conforme o projeto, sujeitas a pequenas variações na obra. Carros: <a href="https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5" target="_blank" rel="noopener">“Generic passenger car pack”</a>, comrade1280 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>).</span>
-      </div>
+    <div class="legal">
+      <p>Imagens ilustrativas geradas a partir do projeto. Móveis, objetos de decoração, eletrodomésticos, veículos e paisagismo são sugestões e não fazem parte do imóvel. Medidas conforme o projeto, sujeitas a pequenas variações na obra.</p>
+      <p>Carros: <a href="https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5" target="_blank" rel="noopener">“Generic passenger car pack”</a>, comrade1280 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>). Entorno: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+      <p>© 2026 AS Empreendimentos</p>
     </div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Ações rápidas">
-  <a class="btn btn--primary" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a>
-</nav>
+<div class="barra">
+  <a class="btn btn-fio" href="#passeio">Tour 3D</a>
+  <a class="btn btn-ouro" data-wa="livre" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20Residencial%20Casa%20Nobre.">Agendar visita</a>
+</div>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<dialog class="luz" id="luz" aria-label="Foto ampliada">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <img alt="Foto ampliada">
+  <button class="ant" type="button" aria-label="Foto anterior">‹</button>
+  <p aria-live="polite"></p>
+  <button class="prox" type="button" aria-label="Próxima foto">›</button>
+</dialog>
+<script src="assets/marca/obra.js?v=20261209a" defer></script>
 </body>
 </html>
