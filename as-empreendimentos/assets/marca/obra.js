@@ -1,13 +1,13 @@
 (function () {
   'use strict';
   /* Dados da obra: é o que muda de um empreendimento para outro. */
-  var V = '?v=20261210revisao';
+  var V = '?v=fachadas-20261210';
   var OBRA = {
     nome: 'Residencial Casa Nobre',
     whats: '5548999674084',
     casas: {
       1: { nome: 'Casa 1', fotos: [['c1-fachada', 'Fachada'], ['c1-jardim', 'Entrada e jardim'], ['c1-garagem', 'Garagem coberta'], ['c1-sala', 'Sala'], ['c1-cozinha', 'Cozinha'], ['c1-suite', 'Suíte'], ['c1-quarto1', 'Quarto'], ['c1-quarto2', 'Quarto'], ['c1-banheiro', 'Banheiro']] },
-      2: { nome: 'Casa 2', fotos: [['c2-fachada', 'Fachada'], ['c2-gourmet', 'Espaço gourmet'], ['c2-sala', 'Sala'], ['c2-cozinha', 'Cozinha'], ['c2-suite', 'Suíte'], ['c2-quarto', 'Quarto'], ['c2-banho-suite', 'Banheiro da suíte'], ['c2-garagem', 'Garagem coberta']] }
+      2: { nome: 'Casa 2', fotos: [['c2-fachada', 'Fachada'], ['c2-jardim', 'Entrada e jardim'], ['c2-gourmet', 'Espaço gourmet'], ['c2-sala', 'Sala'], ['c2-cozinha', 'Cozinha'], ['c2-suite', 'Suíte'], ['c2-quarto', 'Quarto'], ['c2-banho-suite', 'Banheiro da suíte'], ['c2-garagem', 'Garagem coberta']] }
     }
   };
 
@@ -25,24 +25,35 @@
     }).join('');
   }
 
-  /* ---------- escolha da casa nas fotos, no vídeo e no formulário ---------- */
+  /* ---------- escolha da casa: vale para capa, fotos, vídeo e mensagens ---------- */
   var video = $('#video'), tocar = $('#tocar'), aviso = $('#aviso');
   function escolher(n, daPessoa) {
     atual = n;
     $$('[data-troca] button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.value === n)); });
+    $$('.palco img').forEach(function (i) {
+      var fora = +i.dataset.casa !== n;
+      i.classList.toggle('fora', fora);
+      i.setAttribute('aria-hidden', String(fora));
+    });
+    $$('.fatos[data-casa]').forEach(function (u) { u.hidden = +u.dataset.casa !== n; });
     galeria(n);
     if (video.dataset.casa !== String(n)) {
       video.pause();
       video.dataset.casa = n;
       video.controls = false;
-      video.poster = 'img/fotos/c' + n + '-video.jpg' + V;
+      video.poster = 'img/fotos/c' + n + (n === 1 ? '-video.jpg' : '-fachada-p.jpg') + V;
       video.removeAttribute('src');
       video.load();
       video.setAttribute('aria-label', 'Vídeo do passeio pela Casa ' + n);
-      tocar.hidden = false;
-      aviso.hidden = true;
+      tocar.hidden = n !== 1;
+      aviso.hidden = n === 1;
+      aviso.textContent = n === 1 ? 'O vídeo não carregou. Você pode conhecer a casa pelo tour 3D.' :
+        'Conheça a Casa 2 pelo tour 3D.';
     }
     if (daPessoa) {
+      $$('a[data-wa="livre"]').forEach(function (a) {
+        a.href = zap('Olá! Quero agendar uma visita à Casa ' + n + ' do ' + OBRA.nome + '.');
+      });
       var r = $('input[name="casa"][data-n="' + n + '"]');
       if (r) { r.checked = true; recado(); }
     }
@@ -50,18 +61,15 @@
   $$('[data-troca] button').forEach(function (b) {
     b.addEventListener('click', function () { escolher(+b.value, true); });
   });
+  $$('[data-ver-fotos]').forEach(function (a) {
+    a.addEventListener('click', function () { escolher(+a.dataset.verFotos, true); });
+  });
 
   /* ---------- vídeo ---------- */
-  function falhou() {
-    tocar.hidden = true;
-    video.controls = false;
-    var alternativa = $('a', aviso);
-    alternativa.href = 'casa-' + atual + '/';
-    alternativa.textContent = 'Explorar a Casa ' + atual + ' no tour';
-    aviso.hidden = false;
-  }
+  function falhou() { tocar.hidden = true; aviso.hidden = false; }
   tocar.addEventListener('click', function () {
-    video.src = 'video/tour-casa-' + atual + '.mp4' + V;
+    if (atual !== 1) return;
+    video.src = 'video/tour-casa-1.mp4' + V;
     video.controls = true;
     tocar.hidden = true;
     video.focus({ preventScroll: true });
@@ -71,7 +79,7 @@
   video.addEventListener('error', falhou);
 
   /* ---------- foto ampliada ---------- */
-  var luz = $('#luz'), grande = $('img', luz), legenda = $('p', luz), i = 0, x0 = null;
+  var fotoAtiva = null, luz = $('#luz'), grande = $('img', luz), legenda = $('p', luz), i = 0, x0 = null;
   function mostrar(k) {
     var lista = OBRA.casas[atual].fotos;
     i = (k + lista.length) % lista.length;
@@ -82,6 +90,7 @@
   mosaico.addEventListener('click', function (e) {
     var b = e.target.closest('.foto');
     if (!b) return;
+    fotoAtiva = b;
     mostrar(+b.dataset.i);
     luz.showModal();
     document.body.style.overflow = 'hidden';
@@ -89,18 +98,20 @@
   $('.ant', luz).addEventListener('click', function () { mostrar(i - 1); });
   $('.prox', luz).addEventListener('click', function () { mostrar(i + 1); });
   $('.fechar', luz).addEventListener('click', function () { luz.close(); });
-  luz.addEventListener('close', function () { document.body.style.overflow = ''; });
+  luz.addEventListener('close', function () {
+    document.body.style.overflow = '';
+    if (fotoAtiva) fotoAtiva.focus();
+  });
   luz.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') mostrar(i - 1);
     if (e.key === 'ArrowRight') mostrar(i + 1);
   });
-  luz.addEventListener('pointerdown', function (e) { x0 = e.target.closest('button') ? null : e.clientX; });
-  luz.addEventListener('pointercancel', function () { x0 = null; });
+  luz.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
   luz.addEventListener('pointerup', function (e) {
-    if (x0 === null) return;
+    if (x0 === null || e.target.closest('button')) return;
     var d = e.clientX - x0;
     x0 = null;
-    if (!e.target.closest('button') && Math.abs(d) > 45) mostrar(i + (d < 0 ? 1 : -1));
+    if (Math.abs(d) > 45) mostrar(i + (d < 0 ? 1 : -1));
   });
 
   /* ---------- agendar visita ---------- */
@@ -114,7 +125,7 @@
   form.addEventListener('change', recado);
   recado();
 
-  /* ---------- menu e topo ---------- */
+  /* ---------- menu, topo e barra ---------- */
   var menu = $('#menu'), botao = $('.menu-btn'), topo = $('.topo');
   function abrir(sim) {
     menu.classList.toggle('aberto', sim);
@@ -142,7 +153,9 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main > section[id]').forEach(function (s) { espia.observe(s); });
-
+    new IntersectionObserver(function (es) {
+      $('.barra').classList.toggle('some', es[0].isIntersecting);
+    }, { threshold: 0.2 }).observe($('#visita'));
   }
 
   escolher(1, false);
