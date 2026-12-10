@@ -1,4 +1,4 @@
-﻿const links = [...document.querySelectorAll('[data-photo]')];
+const links = [...document.querySelectorAll('[data-photo]')];
 const dialog = document.querySelector('#foto');
 if (dialog && typeof dialog.showModal === 'function') {
   const photo = dialog.querySelector('img');
@@ -26,6 +26,9 @@ if (dialog && typeof dialog.showModal === 'function') {
   dialog.querySelector('[data-next]').onclick = () => show(index + 1);
   dialog.querySelector('[data-close]').onclick = () => dialog.close();
   dialog.addEventListener('close', () => opener?.focus());
+  const initialPhoto = new URLSearchParams(location.search).get('foto');
+  const selected = links.find(link => link.dataset.photo === initialPhoto);
+  if (selected) selected.click();
   dialog.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
@@ -48,4 +51,14 @@ if (visit) {
   unit.addEventListener('change', updateVisit);
   period.addEventListener('change', updateVisit);
   updateVisit();
+}
+
+const video = document.querySelector('video');
+if (video) {
+  function showVideoError() {
+    video.hidden = true;
+    document.querySelector('[data-video-error]').hidden = false;
+  }
+  video.addEventListener('error', showVideoError);
+  if (video.error) showVideoError();
 }
