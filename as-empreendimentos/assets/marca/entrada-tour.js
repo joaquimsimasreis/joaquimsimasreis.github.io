@@ -63,7 +63,6 @@
   comodo.addEventListener('change', () => selecionar(comodo.value));
   repetir.addEventListener('click', () => {
     url.searchParams.delete('falha3d');
-    url.searchParams.delete('modo');
     url.searchParams.set('comodo', comodo.value);
     location.assign(url);
   });

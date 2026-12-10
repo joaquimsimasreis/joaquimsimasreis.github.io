@@ -313,3 +313,44 @@ body #card .cb .ph[hidden]+#cinfo{grid-column:4 / 6}
 body #card .cb .wa{display:none}
 body #card .cb .x2{top:12px;right:8px;width:44px;height:44px}
 @media (max-width:360px){body #card .ttitle .area{display:none}body #card .cb .play{font-size:10px;letter-spacing:0}}
+
+/* A seleção de ambiente também fica acessível durante a caminhada. */
+body #card .tmeta {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; min-height:44px; margin:0; padding-right:44px;
+  color:var(--marfim); font-size:10px; letter-spacing:.06em;
+}
+body #card #rooms {
+  min-height:44px; padding:0 10px; color:var(--champ-cl);
+  background:transparent; border:0; text-decoration:underline;
+  text-underline-offset:4px; font:600 13px/1.2 var(--t-corpo);
+}
+body #card .ttitle b { display:block; overflow:visible; white-space:normal; overflow-wrap:anywhere }
+body #card .ttitle { min-height:28px; padding-right:0; }
+body #card.tour { bottom:calc(24px + env(safe-area-inset-bottom,0px)); max-height:58dvh; overflow:auto }
+body #card .cb button { min-width:44px; min-height:44px }
+body #list.list {
+  position:fixed; top:calc(66px + env(safe-area-inset-top,0px)); bottom:auto;
+  right:12px; left:auto; width:min(340px,calc(100vw - 24px));
+  max-height:calc(100dvh - 170px - env(safe-area-inset-bottom,0px));
+  padding:0 16px 12px; z-index:48; background:#1a1c1d; overflow:auto;
+  overscroll-behavior:contain;
+}
+body #list .lh { position:sticky; top:0; background:#1a1c1d; padding-block:8px; z-index:1 }
+body #list #lx { width:44px; height:44px }
+body #list li small { display:none }
+body #list li button { min-height:46px; padding:8px 2px }
+body #list li b { font-size:18px; flex-wrap:wrap; gap:4px }
+body:has(#list:not([hidden])) :is(#walk-stick,#pv,#ajb,#ajp) { visibility:hidden }
+body.touring #pv button { min-height:42px }
+body.touring :is(.home,#cta) { top:calc(10px + env(safe-area-inset-top,0px)) }
+body.touring #pv,body.touring #ajb { top:calc(66px + env(safe-area-inset-top,0px)) }
+body :is(#list,#card) button:focus-visible { outline:2px solid #fff;outline-offset:-3px }
+@media(max-width:420px){
+  body.touring .home,body.touring #cta {padding-inline:10px;letter-spacing:0;font-size:11px}
+  body.touring #pv {gap:6px;padding-left:8px;letter-spacing:.05em;font-size:10px}
+  body.touring #pv button {padding-inline:8px;letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){
+  body #card,body #card *,body #list {animation:none!important;transition:none!important}
+}
