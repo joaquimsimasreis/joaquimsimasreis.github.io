@@ -418,3 +418,11 @@ body #ajb:focus-visible { outline:2px solid white; outline-offset:-3px }
   body #card.tour { width:min(360px,55vw); left:auto; right:12px; transform:none; max-height:48dvh }
   body #ajp:not([hidden]) { max-height:calc(100dvh - 130px) }
 }
+
+body #ajp #tour-ver-fotos {
+  border:1px solid var(--glb); background:transparent; color:var(--marfim);
+  padding:6px 8px; margin:0 4px 4px 0; font-size:12px; min-height:44px;
+}
+body .dock button:focus-visible,body #card button:focus-visible,body #list button:focus-visible {
+  outline:2px solid #fff; box-shadow:0 0 0 2px #252421; outline-offset:-2px;
+}

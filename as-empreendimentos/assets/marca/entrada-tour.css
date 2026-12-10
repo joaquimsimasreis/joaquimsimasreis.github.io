@@ -28,3 +28,13 @@
   font: inherit;
 }
 .entrada-painel :focus-visible { outline: 2px solid #f5dfb8; outline-offset: 3px; }
+
+.tour-sr {
+  position:absolute; width:1px; height:1px; padding:0;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+#entrada-fotos { cursor:pointer; }
+@media (orientation:landscape) and (max-height:500px) {
+  #entrada-tour { grid-template-columns:minmax(0,1fr) minmax(260px,44%); grid-template-rows:1fr; }
+  .entrada-painel { align-self:center; padding:12px; }
+}

@@ -55,7 +55,12 @@
   fechar.textContent = '×';
   fechar.addEventListener('click', () => { abrir(false); btn.focus(); });
   const modo = $('#pv');
-  const visual = secao('Visualização', [$('#bOver'), $('#bCut'), $('#bRoof'), $('#bNames'), modo]);
+  const fotos = document.createElement('button');
+  fotos.id = 'tour-ver-fotos';
+  fotos.type = 'button';
+  fotos.textContent = 'Explorar por fotos';
+  fotos.addEventListener('click', () => { abrir(false); window.entradaTour?.abrirFotos(); });
+  const visual = secao('Visualização', [$('#bOver'), $('#bCut'), $('#bRoof'), $('#bNames'), fotos, modo]);
   const estilo = secao('Estilo', [$('#styles')]);
   const luz = secao('Sol e luz', [...pn.children]);
   const creditos = secao('Créditos', [$('.osm'), $('#cred3d')]);

@@ -204,7 +204,11 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <meta property="og:image:alt" content="Fachada da Casa 1 do Residencial Casa Nobre">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/marca/simbolo.svg?v=20261209a">
-<link rel="stylesheet" href="../assets/marca/entrada-tour.css?v=3">
+<link rel="stylesheet" href="../assets/marca/entrada-tour.css?v=4">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js" as="script">
 </head>
 <body>
 <main id="entrada-tour" data-casa="1">
@@ -218,18 +222,20 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     <div class="entrada-acoes">
       <label>Cômodos <select id="entrada-comodo"><option value="fachada">Fachada</option><option value="jardim">Jardim e entrada</option><option value="garagem">Garagem</option><option value="sala">Sala de estar e jantar</option><option value="cozinha">Cozinha</option><option value="servico">Serviço</option><option value="banheiro">Banheiro</option><option value="quarto1">Quarto 1</option><option value="quarto2">Quarto 2</option><option value="suite">Suíte</option><option value="banho-suite">Banheiro da suíte</option><option value="quintal">Quintal</option></select></label>
       <a href="../unidades/casa-1/#galeria">Abrir galeria</a>
+      <button id="entrada-fotos" type="button">Explorar por fotos</button>
       <a href="https://wa.me/5548999674084?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%201%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
       <button id="entrada-repetir" type="button" hidden>Tentar de novo</button>
     </div>
   </div>
 </main>
-<script src="../assets/marca/entrada-tour.js?v=8"></script>
+<p class="tour-sr" id="tour-anuncio" role="status" aria-live="polite"></p>
+<script src="../assets/marca/entrada-tour.js?v=9"></script>
 <div id="tour-conteudo" inert>
 
 <div id="load">Montando a casa em 3D…</div>
 <a id="cta" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Vi%20o%20tour%203D%20da%20Casa%201%20do%20Residencial%20Casa%20Nobre%20e%20quero%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><b>Agendar visita</b></a>
-<div id="lbx" inert aria-hidden="true" role="dialog" aria-label="Render do cômodo"><button type="button" aria-label="Fechar">×</button><img alt=""><div class="cap"></div></div>
-<canvas id="c" tabindex="0" aria-label="Vista 3D. Arraste para olhar. W e S para andar, A e D para girar."></canvas>
+<div id="lbx" inert aria-hidden="true" role="dialog" aria-modal="true" aria-label="Render do cômodo"><button type="button" aria-label="Fechar">×</button><img alt=""><div class="cap"></div></div>
+<canvas id="c" tabindex="0" aria-label="Vista 3D. Arraste para olhar. Use W e S para andar, A e D para girar."></canvas>
 <div id="labels" class="off"></div>
 <header class="hd panel">
  <a class="back" href="../unidades/casa-1/">‹ Voltar à Casa 1</a>
@@ -268,21 +274,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
  <label class="sun" title="Hora do dia (sol de hoje)"><span aria-hidden="true">☀</span><input id="hr" type="range" min="5.5" max="19" step="0.25" value="10" aria-label="Hora do dia"><b id="hrl">10:00</b></label>
 </nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/SSAOShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/math/SimplexNoise.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/SSAOPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -304,12 +296,50 @@ R.setPixelRatio(perfLimit());
 R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+const carregarDetalhes=new Promise(resolve=>{
+ window.addEventListener('tour-pronto',()=>{
+  let inicioDaPausa=performance.now();
+  function aguardarPausa(){
+   if(window.entradaTour?.soFotos||R.getContext().isContextLost())return;
+   if(document.hidden||tween||stickFadeTimer||performance.now()-ultimoComando<700)inicioDaPausa=performance.now();
+   if(performance.now()-inicioDaPausa>=950){resolve();return;}
+   setTimeout(aguardarPausa,180);
+  }
+  aguardarPausa();
+ },{once:true});
+});
+let ultimoComando=-Infinity;
+const registrarComando=()=>{ultimoComando=performance.now();};
+document.addEventListener('pointerdown',registrarComando,true);
+document.addEventListener('keydown',registrarComando,true);
+canvas.addEventListener('pointermove',e=>{if(e.buttons)registrarComando();});
+
+const jsTres='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
+function complemento(nome){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=jsTres+nome;script.onload=resolve;script.onerror=reject;
+  document.head.appendChild(script);
+ });
+}
+const modelosProntos=carregarDetalhes.then(()=>complemento('loaders/GLTFLoader.js'));
+modelosProntos.catch(()=>{});
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,0.04,420);
 const world=new THREE.Group(),roof=new THREE.Group();scene.add(world,roof);let furn=null;
 {const pm=new THREE.PMREMGenerator(R),c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
  [[0,'#5f8fd0'],[.3,'#8fb4e2'],[.49,'#e9eef2'],[.51,'#a59d8a'],[.7,'#6e6b58'],[1,'#4a4a3c']].forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,512,256);
  const et=new THREE.CanvasTexture(c);et.mapping=THREE.EquirectangularReflectionMapping;et.encoding=THREE.sRGBEncoding;scene.environment=pm.fromEquirectangular(et).texture;et.dispose();
- if(THREE.RGBELoader)new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('../tex/ceu.hdr?v=1',h=>{scene.environment=pm.fromEquirectangular(h).texture;h.dispose();pm.dispose();});}
+ const ambienteProvisorio=scene.environment;
+ carregarDetalhes.then(()=>complemento('loaders/RGBELoader.js')).then(()=>{
+  if(R.getContext().isContextLost()){pm.dispose();return;}
+  new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('../tex/ceu.hdr?v=1',h=>{
+   if(!R.getContext().isContextLost()){
+    scene.environment=pm.fromEquirectangular(h).texture;
+    ambienteProvisorio.dispose();
+   }
+   h.dispose();pm.dispose();
+  },undefined,()=>pm.dispose());
+ },()=>pm.dispose());}
 const RBG=THREE.RoundedBoxGeometry||null;
 
 /* ---------- texturas ---------- */
@@ -339,7 +369,12 @@ function PT(n,srgb=true){
  fill.fillRect(0,0,1,1);
  const img=new Image(),t=new THREE.CanvasTexture(pixel);
  img.onload=()=>PTL.forEach(x=>{if(x.image===pixel){x.image=img;x.needsUpdate=true;}});
-img.src=TP+n+TS+'.jpg?v=1';t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());PTL.push(t);return t;}
+const carregar=()=>{img.src=TP+n+TS+'.jpg?v=1';};
+ img.fetchPriority='low';
+ if(MOB&&!window.entradaTour?.pronto){
+  // Tons provisórios permitem interagir antes de transferir o conjunto de materiais.
+  window.addEventListener('tour-pronto',()=>setTimeout(carregar,120),{once:true});
+ }else carregar();t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());PTL.push(t);return t;}
 function PTc(t){const c=t.clone();PTL.push(c);c.needsUpdate=true;return c;}
 const LAM={m:PT('laminate_floor_02_diff'),n:PT('laminate_floor_02_nor_gl',false),r:PT('laminate_floor_02_rough',false)},WFL={m:PT('wood_floor_diff'),n:PT('wood_floor_nor_gl',false),r:PT('wood_floor_rough',false)};
 const OAK=PT('oak_cinza'),OAKN=PT('oak_veneer_01_nor_gl',false),FABN=PT('denim_fabric_nor_gl',false),PLN=PT('painted_plaster_wall_nor_gl',false);
@@ -429,7 +464,7 @@ const VEGX=o=>{for(let q=o;q;q=q.parent){const u=q.userData;if(u&&(u.veg||(u.rea
 const H=290,HS=430;
 /* céu e chão */
 const skyU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,.95,.85)},tex:{value:null},tw:{value:0},off:{value:0}};
-{const img=new Image(),t=new THREE.Texture(img);img.onload=()=>{t.needsUpdate=true;skyU.tex.value=t;};img.src=TP+'ceu'+TS+'.jpg?v=1';t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;}
+{const img=new Image(),t=new THREE.Texture(img);img.onload=()=>{t.needsUpdate=true;skyU.tex.value=t;};window.addEventListener('tour-pronto',()=>setTimeout(()=>{img.src=TP+'ceu'+TS+'.jpg?v=1';},120),{once:true});t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;}
 const sky=new THREE.Mesh(new THREE.SphereGeometry(190,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
  vertexShader:'varying vec3 vp;void main(){vp=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform vec3 top;uniform vec3 hor;uniform vec3 sd;uniform vec3 sc;uniform sampler2D tex;uniform float tw;uniform float off;varying vec3 vp;void main(){vec3 n=normalize(vp);float h=clamp(n.y,0.,1.);vec3 c=mix(hor,top,pow(h,.45));float d=max(dot(n,sd),0.);if(tw>0.){vec2 uv=vec2(fract(atan(n.z,n.x)/6.2832+off),.5+asin(clamp(n.y,-1.,1.))/3.1416);uv.y=max(uv.y,.502);vec3 p=pow(texture2D(tex,uv).rgb,vec3(2.2))*1.05;c=mix(c,p,tw);}c+=sc*(pow(d,900.)*6.+pow(d,40.)*.35*(1.-tw*.6)+pow(d,6.)*.12*(1.-tw));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'}));
@@ -595,11 +630,8 @@ const benchW=MW('#7a5233',.6);rbox(250,205,400,247,40,45,benchW,1.5);[[258,212],
 floor(500,840,700,1020,pebM,.6,.007);[[540,880],[650,900],[600,990]].forEach(([x,y],k)=>flowerBush(x,y,.7,['#d9467a','#f2f0ea','#e8a33c'][k]));
 lawnGrass(85,1955,208,2380);lawnGrass(10,0,718,257.5,600);lawnGrass(10,257.5,284.5,345.5,600);lawnGrass(467.5,819.5,718,1040.5,600,[[500,840,700,1020]]);lawnGrass(362,1978,392,2468,700);lawnGrass(640,1978,655,2468,700);
 /* carros de verdade (Generic passenger car pack, comrade1280, CC BY 4.0) */
-const carregarDetalhes=new Promise(resolve=>{
- window.addEventListener('tour-pronto',()=>setTimeout(resolve,450),{once:true});
-});
 const CARL={},CARO=['hatchback','sedan','suv','compact','wagon','hatchback','sedan','minivan','suv','pickup','compact','sedan','wagon','hatchback'];let carN=0;
-const carLd=n=>CARL[n]||(CARL[n]=carregarDetalhes.then(()=>new THREE.GLTFLoader().loadAsync('../models/carros/'+n+'.glb?v=2')).then(g=>g.scene,()=>null));
+const carLd=n=>CARL[n]||(CARL[n]=modelosProntos.then(()=>new THREE.GLTFLoader().loadAsync('../models/carros/'+n+'.glb?v=2')).then(g=>g.scene,()=>null));
 function carReal(g,col){const nm=CARO[carN++%CARO.length];g.name='carro';g.userData.car=1;const keep=g.children[g.children.length-1];
  for(const c of [...g.children])if(c!==keep)g.remove(c);carLd(nm).then(sc=>{if(!sc)return;const m=sc.clone(true);m.name='carro_'+nm;
   m.traverse(o=>{o.userData.car=1;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const t=o.material;if(t){t.envMapIntensity=/glass/i.test(t.name)?1.6:1.15;if(/^body/i.test(t.name)&&col){const k=t.clone();k.color=new THREE.Color(col).convertSRGBToLinear();o.material=k;}if(/glass/i.test(t.name)){t.roughness=Math.min(t.roughness,.08);t.metalness=Math.max(t.metalness,.3);}}}});g.add(m);R.shadowMap.needsUpdate=true;});}
@@ -736,7 +768,7 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
  const wd=MW(st.wood),lg=M(st.legs,{roughness:.4,metalness:.35}),fab=MF(st.sofa),fab2=MF(shade(st.sofa,1.07)),acc=MF(st.accent),white=MF('#f4f2ee'),stone=st.pedra?envizPedra():M(st.counter,{roughness:.25,envMapIntensity:.9}),cab=M(st.cab,{roughness:.4});
  const shadeM=M('#fff3dc',{roughness:.9,emissive:'#ffd9a0',emissiveIntensity:.3});
  const leg=(x,y,h,rad=1.8)=>cy(x,y,rad,0,h,lg,10);
- const GLC={};function GLM(id,x,y,ry,z,par){if(!THREE.GLTFLoader)return;(GLC[id]||(GLC[id]=carregarDetalhes.then(()=>new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.gltf')))).then(g=>{const o=g.scene.clone(true);o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
+ const GLC={};function GLM(id,x,y,ry,z,par){(GLC[id]||(GLC[id]=modelosProntos.then(()=>new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.gltf')))).then(g=>{const o=g.scene.clone(true);o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;if(m.material){m.material.envMapIntensity=/vase|lamp/.test(id)?.3:.9;if(/vase/.test(id))m.material.color.setRGB(.3,.22,.16);}}});(par||world).add(o);R.shadowMap.needsUpdate=true;}).catch(()=>{});}
  const BED=(x0,y0,x1,y1,hd,o={})=>{
   const ns=hd==='n'||hd==='s',W=ns?x1-x0:y1-y0,L=ns?y1-y0:x1-x0,dbl=W>135,ins=o.ins??(W>165?6:W>140?4:1.5);
@@ -871,7 +903,7 @@ const accW=M(st.wallA,{roughness:.95});
 
 /* ---------- enviz: moveis ---------- */
 const ENVG={};let ENVT=0;
-function envizGLB(id,x,y,ry,z,par,fx){(ENVG[id]||(ENVG[id]=new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.glb?v=1'))).then(g=>{const o=new THREE.Group();o.add(g.scene.clone(true));o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
+function envizGLB(id,x,y,ry,z,par,fx){(ENVG[id]||(ENVG[id]=modelosProntos.then(()=>new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.glb?v=1')))).then(g=>{const o=new THREE.Group();o.add(g.scene.clone(true));o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.material=m.material.clone();m.material.envMapIntensity=.45;fx&&fx(m.material);}});par.add(o);R.shadowMap.needsUpdate=true;clearTimeout(ENVT);ENVT=setTimeout(navBuild,400);}).catch(e=>console.warn('enviz',id,e));}
 const envizSofa=st=>m=>{if(m.name==='Almofada')m.color.set(st.accent);else if(m.map)m.color.set(st.sofa);};
 const envizInox=m=>{m.envMapIntensity=.55;m.metalness=Math.min(m.metalness,.45);m.roughness=Math.max(m.roughness,.45);};
@@ -1144,10 +1176,10 @@ const LUZ=(()=>{const C='c1',mob=matchMedia('(max-width:820px)').matches||(navig
    sh.uniforms.lmTint=TINT;sh.fragmentShader='uniform vec3 lmTint;\n'+sh.fragmentShader.replace('#include <lights_fragment_begin>',b).replace('#include <lights_fragment_maps>',f);};
   m.customProgramCacheKey=()=>'luz2';return m;};
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
-  Promise.all([THREE.DRACOLoader?0:ld('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js'),Promise.allSettled(Object.values(typeof GLC==='object'?GLC:{}))]).then(()=>{
+  Promise.all([modelosProntos,THREE.DRACOLoader?0:ld('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js'),Promise.allSettled(Object.values(typeof GLC==='object'?GLC:{}))]).then(()=>{
    const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');const gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
-   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'.jpg?v=20261209e',r,undefined,j));
-   return Promise.all([gl.loadAsync('../luz/'+C+'.glb?v=20261209e'),tex]);}).then(([g,t])=>{t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
+   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'.jpg?v=mapas-compactos-1',r,undefined,j));
+   return Promise.all([gl.loadAsync('../luz/'+C+'.glb?v=mapas-compactos-1'),tex]);}).then(([g,t])=>{t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
    grp=g.scene;grp.visible=false;grp.userData.luz=1;grp.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.updateMatrix();o.userData.lmt=t;}});scene.add(grp);grp.updateMatrixWorld(true);sun0=sunDir();st=2;match();paint();},e=>{st=3;console.warn('luz',e);paint();});}
 
  // Agrupa somente as substitutas assadas do mesmo material e pai original.
@@ -1265,10 +1297,11 @@ const percurso = ["Jardim e entrada", "Sala de estar e jantar", "Cozinha", "Suí
  .map(nome => TOUR.find(s => s.n === nome)).filter(Boolean);
 let paradasVisiveis=TOUR;
 function goTo(s){
+ const focoNaBarra=document.activeElement?.closest('.dock');
  document.body.classList.remove('escolhendo-visita');
  manual=false;window.__curStop=s&&s.n!=='dbg'?s.n:null;PANO.pre(TOUR.indexOf(s));if(cutOn)setCut(false);curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
  tbar(false);moveTo(P(s.e,s.ez||160),P(s.l,s.lz||110),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{const seguinte=percurso[percurso.indexOf(s)+1];if(seguinte)goTo(seguinte);else pause();},6500);});
- $('#card').hidden=false;paradasVisiveis=auto?percurso:TOUR;
+ $('#card').hidden=false;if(focoNaBarra&&auto)$('#cplay').focus({preventScroll:true});paradasVisiveis=auto?percurso:TOUR;
  const atual=paradasVisiveis.indexOf(s);
  $('#rooms').setAttribute('aria-expanded','false');
  $('#cn').textContent=(auto?'Tour guiado · ':'Exploração · ')+(atual>=0?`${atual+1} de ${paradasVisiveis.length}`:'Cômodo');$('#ch').textContent=s.n;$('#ca').textContent=s.a?s.a+' m²':'';$('#ce').textContent=s.d;$('#tprog').innerHTML=paradasVisiveis.map((_,k)=>'<i data-k="'+k+'" class="'+(k<atual?'d':k===atual?'c':'')+'"></i>').join('');const cd=$('#card');cd.classList.remove('anim');void cd.offsetWidth;cd.classList.add('anim');
@@ -1291,6 +1324,7 @@ $('#bFree').onclick=()=>{
 
 $('#cinfo').onclick=()=>{const d=$('#ce');d.hidden=!d.hidden;$('#cinfo').classList.toggle('on',!d.hidden);$('#cinfo').setAttribute('aria-expanded',String(!d.hidden));};
 $('#cnx').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)+1)%paradasVisiveis.length]);};$('#cp').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)-1+paradasVisiveis.length)%paradasVisiveis.length]);};
+document.addEventListener('tour-foto',pause);
 $('#cplay').onclick=()=>{if(auto)pause();else{auto=true;goTo(percurso.includes(curS)?curS:percurso[0]);}};
 $('#bNames').onclick=()=>{const l=$('#labels'),on=l.classList.toggle('off');$('#bNames').classList.toggle('on',!on);};
 $('#bRoof').onclick=()=>{roofOn=!roofOn;$('#bRoof').classList.toggle('on',roofOn);setMode(mode);};
@@ -1387,23 +1421,38 @@ addEventListener('blur',()=>{for(const key of Object.keys(keys))delete keys[key]
 
 /* ---------- laço ---------- */
 let PP=null,SSAO=null,FX=null;
-let BL=null;if(!MOB&&THREE.EffectComposer&&THREE.SSAOPass&&THREE.FXAAShader&&THREE.GammaCorrectionShader){try{PP=new THREE.EffectComposer(R);SSAO=new THREE.SSAOPass(scene,cam,innerWidth,innerHeight);
+let BL=null;
+function prepararEfeitos(){if(!MOB&&THREE.EffectComposer&&THREE.SSAOPass&&THREE.FXAAShader&&THREE.GammaCorrectionShader){try{PP=new THREE.EffectComposer(R);SSAO=new THREE.SSAOPass(scene,cam,innerWidth,innerHeight);
  SSAO.kernelRadius=.45;SSAO.minDistance=.00002;SSAO.maxDistance=.0011;PP.addPass(SSAO);if(!MOB&&THREE.UnrealBloomPass){BL=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.22,.55,.9);PP.addPass(BL);}PP.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));FX=new THREE.ShaderPass(THREE.FXAAShader);PP.addPass(FX);
  if(R.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){SSAO.beautyRenderTarget.dispose();const mrt=new THREE.WebGLMultisampleRenderTarget(innerWidth,innerHeight,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat});mrt.samples=MOB?4:8;SSAO.beautyRenderTarget=mrt;FX.enabled=false;}
  const ro=SSAO.renderOverride.bind(SSAO);SSAO.renderOverride=function(r,m,t,c,a){const hid=[];scene.traverse(o=>{if((o.isMesh||o.isSprite)&&o.visible&&(o===sky||o.isSprite||o.material.transparent||o.material.alphaTest>0)){o.visible=false;hid.push(o);}});ro(r,m,t,c,a);hid.forEach(o=>o.visible=true);};
-}catch(e){PP=null;}}
+ size();
+}catch(e){PP=null;}}}
+if(!MOB){
+ carregarDetalhes.then(()=>Promise.all([
+  'shaders/CopyShader.js','shaders/SSAOShader.js','math/SimplexNoise.js',
+  'shaders/FXAAShader.js','shaders/GammaCorrectionShader.js','shaders/LuminosityHighPassShader.js'
+ ].map(complemento))).then(()=>complemento('postprocessing/EffectComposer.js'))
+ .then(()=>Promise.all([
+  'postprocessing/RenderPass.js','postprocessing/ShaderPass.js',
+  'postprocessing/SSAOPass.js','postprocessing/UnrealBloomPass.js'
+ ].map(complemento))).then(()=>{
+  if(!R.getContext().isContextLost())prepararEfeitos();
+ }).catch(()=>{});
+}
 
-let perfAverage=0,perfChanged=performance.now(),perfEffects=true,perfRetry=0;
+let perfQuadrosLentos=0,perfAverage=0,perfChanged=performance.now(),perfEffects=true,perfRetry=0;
 let perfRoof=roof.visible;
 function perfTick(t,elapsed){
  if(roof.visible!==perfRoof){perfRoof=roof.visible;R.shadowMap.needsUpdate=true;}
  if(elapsed<=0||elapsed>250)return;
  perfAverage=perfAverage?perfAverage*.95+elapsed*.05:elapsed;
+ perfQuadrosLentos=elapsed>26?perfQuadrosLentos+1:Math.max(0,perfQuadrosLentos-2);
  if(t-perfChanged<2000)return;
  const current=R.getPixelRatio(),cap=perfLimit();
  let ratio=Math.min(current,cap),effects=perfEffects;
  const canUseEffects=PP&&!MOB&&!cutOn&&!LUZ.baked;
- if(perfAverage>25){
+ if(perfAverage>25&&perfQuadrosLentos>=24){
   if(canUseEffects&&effects){effects=false;perfRetry=t+15000;}
   else ratio=Math.max(.75,ratio-.125);
  }else if(perfAverage<18.5){
@@ -1411,7 +1460,7 @@ function perfTick(t,elapsed){
   else if(canUseEffects&&!effects&&perfAverage<17&&t>=perfRetry)effects=true;
  }
  if(ratio===current&&effects===perfEffects)return;
- perfChanged=t;perfEffects=effects;
+ perfChanged=t;perfQuadrosLentos=0;perfEffects=effects;
  if(ratio!==current){R.setPixelRatio(ratio);size();}
 }
 
@@ -1475,10 +1524,10 @@ const walkStick=(()=>{
   if(!active){if(wasActive){reset();pad.hidden=true;}wasActive=false;return;}
   if(!wasActive||t>=nextLayout){layout();nextLayout=t+160;}
   wasActive=true;
-  if(pointer!==null){rotate(x*270*dt,0);walk(-y*1.75*dt);}
+  if(pointer!==null){rotate(-x*270*dt,0);walk(-y*1.75*dt);}
  };
 })();
-function loop(t){if(R.getContext().isContextLost())return;requestAnimationFrame(loop);const elapsed=t-last,dt=Math.min(.05,elapsed/1000);last=t;
+function loop(t){if(R.getContext().isContextLost()||window.entradaTour?.soFotos)return;requestAnimationFrame(loop);const elapsed=t-last,dt=Math.min(.05,elapsed/1000);last=t;
  walkStick(t,dt);doorTick(t);window.__tt&&window.__tt(dt);window.__luz&&window.__luz(dt);if(tween&&tween.path)walkTick(t);
  else if(tween){const k=Math.min(1,(t-tween.t0)/tween.ms),e=ease(k);pos.lerpVectors(tween.p0,tween.p1,e);pos.y+=Math.sin(e*Math.PI)*tween.arc;look.lerpVectors(tween.l0,tween.l1,e);if(k>=1){const d=tween.done;tween=null;d&&d();}}
  else if(mode==='eye'){roomCheck(t);mmDraw();const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
@@ -1524,14 +1573,17 @@ const dock=$('.dock');if(dock){const mk=(lb,els)=>{const w=document.createElemen
 /* dica some sozinha */
 const h=$('#hint');if(h){const g=()=>h.classList.add('gone');setTimeout(g,7000);$('#c').addEventListener('pointerdown',g,{once:true});}
 /* foto realista (render) do cômodo atual */
-const lbx=$('#lbx'),ok={},cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
+const lbx=$('#lbx'),cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
  const cur=()=>({"Fachada": "fachada", "Jardim e entrada": "jardim", "Garagem": "garagem", "Sala de estar e jantar": "sala", "Cozinha": "cozinha", "Serviço": "servico", "Banheiro": "banheiro", "Quarto 1": "quarto1", "Quarto 2": "quarto2", "Suíte": "suite", "Banheiro da suíte": "banho-suite", "Quintal": "quintal"})[$('#ch').textContent] || null;
  const src=i=>'../img/fotos/c1-'+i+'.jpg?v=fachadas-20261210';
- const chk=()=>{const i=cur();if(!i){b.hidden=true;return;}if(ok[i]!==undefined){b.hidden=!ok[i];return;}b.hidden=true;const im=new Image();im.onload=()=>{ok[i]=true;if(cur()===i)b.hidden=false;};im.onerror=()=>{ok[i]=false;};im.src=src(i);};
+ const chk=()=>{b.hidden=!cur();};
  new MutationObserver(chk).observe($('#ch'),{childList:true,characterData:true,subtree:true});
- const close=lbx.querySelector('button');
- b.addEventListener('click',()=>{const i=cur(),nome=$('#ch').textContent,img=lbx.querySelector('img');img.src=src(i);img.alt=nome;lbx.querySelector('.cap').innerHTML=nome+'<small>Imagem realista do projeto · ilustrativa</small>';lbx.classList.add('on');lbx.inert=false;lbx.removeAttribute('aria-hidden');close.focus();});
- const cl=()=>{if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');b.focus();lbx.inert=true;lbx.setAttribute('aria-hidden','true');};lbx.addEventListener('click',e=>{if(e.target===lbx||e.target===close)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();if(e.key==='Tab'&&lbx.classList.contains('on')){e.preventDefault();close.focus();}});}
+ const close=lbx.querySelector('button');let demais=[];
+ b.addEventListener('click',()=>{const i=cur(),nome=$('#ch').textContent,img=lbx.querySelector('img');img.src=src(i);img.alt=nome;lbx.querySelector('.cap').innerHTML=nome+'<small>Imagem realista do projeto · ilustrativa</small>';document.dispatchEvent(new Event('tour-foto'));
+   demais=[...lbx.parentElement.children].filter(el=>el!==lbx&&!el.inert);
+   demais.forEach(el=>el.inert=true);
+   lbx.classList.add('on');lbx.inert=false;lbx.removeAttribute('aria-hidden');close.focus();});
+ const cl=()=>{if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');demais.forEach(el=>el.inert=false);demais=[];b.focus();lbx.inert=true;lbx.setAttribute('aria-hidden','true');};lbx.addEventListener('click',e=>{if(e.target===lbx||e.target===close)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();if(e.key==='Tab'&&lbx.classList.contains('on')){e.preventDefault();close.focus();}});}
 })();
 </script>
 <script>
@@ -1621,8 +1673,8 @@ html,body,button,input,select{font-family:"Archivo",system-ui,sans-serif}
 #cred3d[open]{background:rgba(18,19,20,.92);border-radius:10px;padding:8px 10px;max-width:min(300px,calc(100vw - 20px));text-shadow:none}#cred3d p{margin:6px 0 0}#cred3d a{color:inherit}</style>
 <!--tour-skin-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link id="tour-skin" rel="stylesheet" href="../assets/marca/tour.css?v=visita-3">
-<script src="../assets/marca/tour.js?v=visita-3"></script>
+<link id="tour-skin" rel="stylesheet" href="../assets/marca/tour.css?v=visita-4">
+<script src="../assets/marca/tour.js?v=visita-4"></script>
 <!--/tour-skin-->
 <style>
 #walk-stick{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));z-index:7;

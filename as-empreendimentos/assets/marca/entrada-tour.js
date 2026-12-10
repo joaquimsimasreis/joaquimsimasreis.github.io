@@ -17,6 +17,9 @@
   }
 
   let pronto = false;
+  let somenteFotos = false;
+  const porFotos = document.getElementById('entrada-fotos');
+  const anuncio = document.getElementById('tour-anuncio');
   let verificando = false;
   let indisponivel = false;
   let ultimaAmostra = -Infinity;
@@ -31,7 +34,23 @@
     foto.alt = comodo.selectedOptions[0].text + ' da Casa ' + casa;
   }
 
+  function abrirFotos() {
+    somenteFotos = true;
+    document.dispatchEvent(new Event('tour-foto'));
+    const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
+    if (atual) selecionar(atual.value);
+    clearTimeout(limite);
+    document.getElementById('tour-conteudo')?.setAttribute('inert', '');
+    entrada.hidden = false;
+    status.textContent = 'Visita por fotos. Selecione um ambiente.';
+    porFotos.hidden = true;
+    repetir.textContent = 'Abrir tour 3D';
+    repetir.hidden = false;
+    comodo.focus();
+  }
+
   function falha() {
+    if (somenteFotos) return;
     if (indisponivel) return;
     const conteudo = document.getElementById('tour-conteudo');
     const moviaFoco = conteudo?.contains(document.activeElement);
@@ -45,13 +64,14 @@
     conteudo?.setAttribute('inert', '');
     entrada.hidden = false;
     status.textContent = 'Tour 3D indisponível no momento. Explore pelas imagens.';
+    porFotos.hidden = true;
     repetir.hidden = false;
     if (moviaFoco) comodo.focus();
   }
 
   function aguardar() {
     clearTimeout(limite);
-    if (!pronto && !indisponivel && !document.hidden) limite = setTimeout(falha, 12000);
+    if (!pronto && !indisponivel && !somenteFotos && !document.hidden) limite = setTimeout(falha, 12000);
   }
 
   function quadroTemCena(renderer) {
@@ -70,6 +90,7 @@
   }
 
   selecionar(url.searchParams.get('comodo'));
+  porFotos.addEventListener('click', abrirFotos);
   comodo.addEventListener('change', () => selecionar(comodo.value));
   repetir.addEventListener('click', () => {
     url.searchParams.delete('falha3d');
@@ -86,10 +107,12 @@
   window.entradaTour = {
     simular,
     falha,
+    abrirFotos,
+    get soFotos() { return somenteFotos; },
     get pronto() { return pronto; },
     quadro(renderer, abrirComodo) {
       const canvas = renderer.domElement;
-      if (simular || indisponivel || pronto || verificando || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+      if (simular || indisponivel || somenteFotos || pronto || verificando || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
       const agora = performance.now();
       if (agora - ultimaAmostra < 200) return;
       ultimaAmostra = agora;
@@ -105,8 +128,13 @@
         document.getElementById('tour-conteudo').removeAttribute('inert');
         const moviaFoco = entrada.contains(document.activeElement);
         entrada.hidden = true;
+        performance.mark('tour-visivel');
         window.dispatchEvent(new Event('tour-pronto'));
-        if (moviaFoco) (document.querySelector('#bTour:not([hidden])') || canvas).focus({preventScroll:true});
+        anuncio.textContent = 'Tour 3D disponível.';
+        if (moviaFoco) {
+          const iniciar = document.getElementById('bTour');
+          (iniciar?.getClientRects().length ? iniciar : canvas).focus({preventScroll:true});
+        }
       });
     },
   };
