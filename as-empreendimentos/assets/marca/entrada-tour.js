@@ -16,12 +16,15 @@
     if ([...comodo.options].some(opcao => opcao.value === valor)) comodo.value = valor;
     const casa = entrada.dataset.casa;
     const base = '../img/fotos/c' + casa + '-' + comodo.value;
-    foto.srcset = base + '-p.jpg 800w, ' + base + '.jpg 1600w';
-    foto.src = base + '.jpg';
+    foto.srcset = base + '-p.jpg?v=fachadas-20261210 800w, ' + base + '.jpg?v=fachadas-20261210 1600w';
+    foto.src = base + '.jpg?v=fachadas-20261210';
     foto.alt = comodo.selectedOptions[0].text + ' da Casa ' + casa;
   }
 
   function falha() {
+    if (indisponivel) return;
+    const conteudo = document.getElementById('tour-conteudo');
+    const moviaFoco = conteudo?.contains(document.activeElement);
     if (pronto) {
       const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
       if (atual) selecionar(atual.value);
@@ -29,10 +32,11 @@
     indisponivel = true;
     pronto = false;
     clearTimeout(limite);
-    document.getElementById('tour-conteudo')?.setAttribute('inert', '');
+    conteudo?.setAttribute('inert', '');
     entrada.hidden = false;
     status.textContent = 'Tour 3D indisponível no momento. Explore pelas imagens.';
     repetir.hidden = false;
+    if (moviaFoco) comodo.focus();
   }
 
   function aguardar() {
@@ -59,6 +63,7 @@
   comodo.addEventListener('change', () => selecionar(comodo.value));
   repetir.addEventListener('click', () => {
     url.searchParams.delete('falha3d');
+    url.searchParams.delete('modo');
     url.searchParams.set('comodo', comodo.value);
     location.assign(url);
   });
@@ -83,9 +88,7 @@
       requestAnimationFrame(() => {
         verificando = false;
         if (indisponivel || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
-        if (comodo.value !== 'fachada') {
-          abrirComodo(comodo.selectedOptions[0].text);
-        }
+        abrirComodo(comodo.value === 'fachada' ? null : comodo.selectedOptions[0].text);
         pronto = true;
         clearTimeout(limite);
         document.getElementById('tour-conteudo').removeAttribute('inert');

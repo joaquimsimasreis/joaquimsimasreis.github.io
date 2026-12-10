@@ -1,0 +1,51 @@
+﻿const links = [...document.querySelectorAll('[data-photo]')];
+const dialog = document.querySelector('#foto');
+if (dialog && typeof dialog.showModal === 'function') {
+  const photo = dialog.querySelector('img');
+  const caption = dialog.querySelector('p');
+  let index = 0;
+  let opener;
+
+  function show(position) {
+    index = (position + links.length) % links.length;
+    const link = links[index];
+    photo.src = link.href;
+    photo.alt = link.querySelector('img').alt;
+    caption.textContent = photo.alt + ' · ' + (index + 1) + ' de ' + links.length;
+  }
+
+  links.forEach((link, position) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    show(position);
+    dialog.showModal();
+    dialog.querySelector('[data-close]').focus();
+  }));
+  dialog.querySelector('[data-prev]').onclick = () => show(index - 1);
+  dialog.querySelector('[data-next]').onclick = () => show(index + 1);
+  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+}
+
+const visit = document.querySelector('#agendar');
+if (visit) {
+  const allUnits = visit.href;
+  const unit = document.querySelector('#unidade-visita');
+  const period = document.querySelector('#periodo-visita');
+  function updateVisit() {
+    const url = new URL(unit.selectedOptions[0].dataset.whatsapp || allUnits);
+    if (period.value) {
+      const message = url.searchParams.get('text');
+      url.searchParams.set('text', message + ' Para mim, é melhor ' + period.value.toLowerCase() + '.');
+    }
+    visit.href = url.href;
+  }
+  unit.addEventListener('change', updateVisit);
+  period.addEventListener('change', updateVisit);
+  updateVisit();
+}

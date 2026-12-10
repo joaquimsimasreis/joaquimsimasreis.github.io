@@ -4,9 +4,9 @@
    Mantém: minimapa #mmc sempre oculto (a planta nunca aparece), WhatsApp 4084 e "Agendar visita". */
 
 :root{
-  --noite:#10161d;--noite-2:#17202a;--marfim:#f3eee4;--champ:#c8a974;--champ-cl:#e2cda3;--champ-esc:#7b5f2c;--pedra:#b9b4aa;
+  --noite:#25241f;--noite-2:#312b25;--marfim:#f7f2e9;--champ:#c49d79;--champ-cl:#e5c9ac;--champ-esc:#813f29;--pedra:#b9b4aa;
   /* variáveis que o build do tour já usa: apontam para a paleta nova */
-  --gls:rgba(16,22,29,.92);--glb:rgba(200,169,116,.3);--tx:#f3eee4;--mu:rgba(243,238,228,.68);--lime:#e2cda3;--deep:#10161d;--acc:#c8a974;
+  --gls:rgba(37,36,31,.95);--glb:rgba(196,157,121,.42);--tx:#f7f2e9;--mu:#d9cdbd;--lime:#e5c9ac;--deep:#25241f;--acc:#c49d79;
   --t-corpo:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --t-titulo:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --t-sombra:0 22px 60px rgba(0,0,0,.4);

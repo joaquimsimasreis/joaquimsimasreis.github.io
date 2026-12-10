@@ -204,25 +204,26 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <meta property="og:image:alt" content="Fachada da Casa 2 do Residencial Casa Nobre">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/marca/simbolo.svg?v=20261209a">
-<link rel="stylesheet" href="../assets/marca/entrada-tour.css?v=2">
+<link rel="stylesheet" href="../assets/marca/entrada-tour.css?v=3">
 </head>
 <body>
 <main id="entrada-tour" data-casa="2">
-  <img id="entrada-foto" src="../img/fotos/c2-fachada.jpg" srcset="../img/fotos/c2-fachada-p.jpg 800w, ../img/fotos/c2-fachada.jpg 1600w" sizes="100vw" alt="Fachada da Casa 2" fetchpriority="high" width="1600" height="900">
+  <img id="entrada-foto" src="../img/fotos/c2-fachada.jpg?v=fachadas-20261210" srcset="../img/fotos/c2-fachada-p.jpg?v=fachadas-20261210 800w, ../img/fotos/c2-fachada.jpg?v=fachadas-20261210 1600w" sizes="100vw" alt="Fachada da Casa 2" fetchpriority="high" width="1600" height="900">
   <div class="entrada-painel">
-    <a href="../#casas">‹ Voltar</a>
+    <a href="../unidades/casa-2/">‹ Voltar à Casa 2</a>
     <h1>Casa 2 · 2 quartos</h1>
     <p>Imagem ilustrativa</p>
     <p id="entrada-status" role="status">Carregando o tour 3D…</p>
     <noscript><p>Ative o JavaScript para trocar de cômodo e abrir o tour.</p></noscript>
     <div class="entrada-acoes">
       <label>Cômodos <select id="entrada-comodo"><option value="fachada">Fachada</option><option value="jardim">Jardim e entrada</option><option value="garagem">Garagem</option><option value="sala">Sala de estar e jantar</option><option value="cozinha">Cozinha</option><option value="quarto">Quarto</option><option value="suite">Suíte</option><option value="banho-quarto">Banheiro do quarto</option><option value="banho-suite">Banheiro da suíte</option><option value="lavabo">Lavabo</option><option value="gourmet">Gourmet / Serviço</option></select></label>
+      <a href="../unidades/casa-2/#galeria">Abrir galeria</a>
       <a href="https://wa.me/5548999674084?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%202%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
       <button id="entrada-repetir" type="button" hidden>Tentar de novo</button>
     </div>
   </div>
 </main>
-<script src="../assets/marca/entrada-tour.js?v=2"></script>
+<script src="../assets/marca/entrada-tour.js?v=5"></script>
 <div id="tour-conteudo" inert>
 
 <div id="load">Montando a casa em 3D…</div>
@@ -232,7 +233,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <canvas id="c"></canvas>
 <div id="labels" class="off"></div>
 <header class="hd panel">
- <a class="back" href="../#casas">‹ Voltar</a>
+ <a class="back" href="../unidades/casa-2/">‹ Voltar à Casa 2</a>
  <p class="eyebrow">Residencial Casa Nobre · Canelinha/SC</p>
  <h1>Casa 2 · 2 quartos</h1>
  <p class="sub">85,77 m² úteis · 100,70 m² privativos · terreno de 185,75 m²</p>
@@ -457,15 +458,16 @@ wall(-7,1797,297,1797,HS,[{a:47,w:130,s:0,h:410,nm:1}]);
 const slat=MW('#8a4b28',.55);for(let x=200;x<292;x+=9)box(x,1805,x+5,1812,0,450,slat);
 /* acabamento externo */
 const ledM=M('#ffe9c4',{emissive:'#ffb866',emissiveIntensity:1.6,roughness:.5});
+const frisoM=M('#746d63',{roughness:.95});box(312,1960,712,1991,300,342,extM,world,false);box(312,1991,462,1992,302,342,extM,world,false);box(462,1991,712,1992,302,311,extM,world,false);box(462,1991,712,1992,312.5,329,extM,world,false);box(462,1991,712,1992,330.5,342,extM,world,false);box(462,1991,712,1991.3,311,312.5,frisoM,world,false);box(462,1991,712,1991.3,329,330.5,frisoM,world,false);box(-13,1807,-11,1812,12,427.5,ledM,world,false);box(312,1985,314,1990,342,407.5,ledM,world,false);box(688,1985,690,1990,342,407.5,ledM,world,false);box(688,1945,690,1985,0,287.5,ledM,world,false);
 clad('n',533.3,236,578.6,0,330,extM,1.5,[[325,490,80,200]]);clad('e',578.7,533.3,870,0,330,extM,1.5);
 clad('e',641.7,870,1206.6,0,330,extM,1.5,[[947,987,160,220],[1112,1152,160,220]]);clad('n',869.3,578.6,641.7,0,330,extM,1.5);clad('s',1206.7,578.6,641.7,0,330,extM,1.5);
 clad('e',578.7,1206.6,1517.6,0,330,extM,1.5);clad('s',1517.7,297.6,578.7,0,330,extM,1.5,[[364,504,80,200]]);
 clad('e',297.7,1517.6,1804.6,0,450,graphM,2.4,[[1690,1780,0,210]]);clad('n',-14.6,250,-7,0,330,extM,1.5);
 const wl=(x,y,f)=>{const m=M('#1d1f21',{roughness:.4,metalness:.5});box(x-6,y-6,x+6,y+6,195,215,m);const g=M('#fff2d6',{emissive:'#ffdca0',emissiveIntensity:.8});cyl(x,y,3,190,195,g,world,12);};
-wl(636,1580);wl(636,1700);wl(305,2492);wl(185,1812);
+wl(305,2492);wl(185,1812);
 /* garagem e pórtico */
 
-box(690,1940,712,1990,0,450,graphM);box(690,1517,712,1540,0,450,graphM);box(290,1940,712,1990,410,450,graphM);box(290,1940,312,1990,0,410,stoneM);box(312,1985,688,1990,287.5,290,ledM);box(312,1985,688,1990,407.5,410,ledM);box(688,1945,690,1985,0,410,ledM);box(690,1517,712,1990,410,450,graphM);box(290,1812,312,1990,410,450,graphM);box(290,1812,312,1990,H+25,410,graphM);
+box(690,1940,712,1990,0,410,graphM);box(690,1517,712,1540,0,410,graphM);box(290,1940,712,1990,410,450,graphM);box(290,1940,312,1990,0,410,stoneM);box(312,1985,688,1990,287.5,290,ledM);box(312,1985,688,1990,407.5,410,ledM);box(690,1517,712,1940,410,450,graphM);box(290,1812,312,1940,410,450,graphM);box(290,1812,312,1940,H+25,410,graphM);
 box(655,2405,735,2468,0,110,M('#5c5f62',{roughness:.5,metalness:.3}));
 /* vizinho (casa 1) */
 
@@ -931,7 +933,7 @@ const STOPS=[
  {n:'Jardim e entrada',c:[100,2150],e:[240,2440],ez:165,l:[80,1850],lz:130,d:'Gramado, palmeiras e canteiros, com deck de madeira em frente ao vidro da sala.'},
  {n:'Garagem',a:'15,64',c:[470,1750],e:[640,2200],ez:170,l:[380,1600],lz:110,d:'Coberta, 3,52 × 4,52 m. Portão deslizante P5 na frente e porta P4 (90 cm) direto para a sala.'},
  {n:'Sala de estar e jantar',a:'13,76',c:[140,1560],e:[250,1740],l:[110,1320],lz:95,d:'Pé-direito duplo (4,45 m). Vidro fixo de 1,30 m do chão ao alto e porta P4 para a garagem.'},
- {n:'Cozinha',a:'9,75',c:[120,1000],e:[200,1290],l:[20,760],lz:100,d:'Integrada à sala. Porta de correr P9 (90 cm) para o gourmet e passagem para os quartos.'},
+ {n:'Cozinha',a:'9,75',c:[120,1000],e:[215,1290],l:[20,760],lz:100,d:'Integrada à sala. Porta de correr P9 (90 cm) para o gourmet e passagem para os quartos.'},
  {n:'Corredor',a:'1,15',e:[300,1085],l:[300,880],lz:120,tour:false,d:'Liga a cozinha à suíte e ao quarto.'},
  {n:'Quarto',a:'9,64',c:[440,1360],e:[420,1300],ez:165,l:[520,1500],lz:75,d:'Porta P1 (80 cm), janela J2 (1,40 × 1,20 m).'},
  {n:'Banheiro do quarto',a:'3,84',c:[500,1120],e:[370,1052],l:[610,1185],lz:75,d:'Porta P2 (70 cm) e janela J3 (40 × 60 cm). Box de vidro.'},
@@ -977,7 +979,12 @@ function setCut(on){R.shadowMap.needsUpdate=true;cutOn=on;R.localClippingEnabled
 $('#bCut').onclick=()=>{if(cutOn){setCut(false);return;}overview();setCut(true);const a=cam.aspect,k=a<.7?1.6:a<1.1?1.3:1;fly(new V(3.4+4*k,12*k,10.2+8.5*k),new V(3.4,0,10.2),1800);};
 
 var NAV=null;const NX0=-60,NX1=800,NY0=-60,NY1=3100,NC=5,NW=(NX1-NX0)/NC,NH=(NY1-NY0)/NC,NRAD=12;
-function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,furn].forEach(G=>G&&G.visible&&G.traverse(o=>{if(!o.isMesh||!o.visible||o===sky||VEGX(o)||(typeof doorM!=='undefined'&&o.material===doorM)||(o.parent&&o.parent.userData.door))return;b.setFromObject(o);if(b.min.y>1.0||b.max.y<.3)return;
+function collisionVisible(o){
+ if(!o.visible&&!o.userData.lightmapCollision)return false;
+ for(let p=o.parent;p;p=p.parent)if(!p.visible||p.userData.door)return false;
+ return true;
+}
+function navBuild(){try{const g=new Uint8Array(NW*NH),b=new THREE.Box3();[world,furn].forEach(G=>G&&G.visible&&G.traverse(o=>{if(!o.isMesh||!collisionVisible(o)||o===sky||VEGX(o)||(typeof doorM!=='undefined'&&o.material===doorM))return;b.setFromObject(o);if(b.min.y>1.0||b.max.y<.3)return;
  const fx0=b.min.x/S-NRAD,fx1=b.max.x/S+NRAD,fy0=b.min.z/S-NRAD,fy1=b.max.z/S+NRAD;if((fx1-fx0)*(fy1-fy0)>300000)return;
  const i0=Math.max(0,Math.floor((fx0-NX0)/NC)),i1=Math.min(NW-1,Math.floor((fx1-NX0)/NC)),j0=Math.max(0,Math.floor((fy0-NY0)/NC)),j1=Math.min(NH-1,Math.floor((fy1-NY0)/NC));
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)g[j*NW+i]=1;}));NAV=g;}catch(e){NAV=null;}}
@@ -985,7 +992,7 @@ const nCell=(x,y)=>{const i=Math.floor((x-NX0)/NC),j=Math.floor((y-NY0)/NC);retu
 const nFree=(x,y)=>{const c=nCell(x,y);return c>=0&&!NAV[c];};
 function nNear(c,pt){if(c<0)return -1;if(!NAV[c])return c;const ok=n=>{if(!pt)return true;const i=n%NW,j=(n-i)/NW;return nClear(pt,[NX0+(i+.5)*NC,NY0+(j+.5)*NC]);};const seen=new Set([c]);let q=[c];for(let r=0;r<40&&q.length;r++){const nq=[];for(const k of q){const i=k%NW,j=(k-i)/NW;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=NW||jj>=NH)continue;const n=jj*NW+ii;if(seen.has(n))continue;seen.add(n);if(!NAV[n]&&ok(n))return n;nq.push(n);}}q=nq;}return -1;}
 function nLos(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/4);for(let k=1;k<n;k++){const t=k/n;if(!nFree(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false;}return true;}
-const nRC=new THREE.Raycaster();let nMs=null;function nClear(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*S;if(d<.01)return true;nRC.set(new V(a[0]*S,1.3,a[1]*S),new V((b[0]-a[0])*S/d,0,(b[1]-a[1])*S/d));nRC.far=d;if(!nMs){nMs=[];world.traverse(o=>{if(o.isMesh&&o!==sky&&!VEGX(o)&&!(o.parent&&o.parent.userData.door))nMs.push(o);});}return !nRC.intersectObjects(nMs,false).some(h=>h.object.visible&&h.object!==sky);}
+const nRC=new THREE.Raycaster();let nMs=null;function nClear(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1])*S;if(d<.01)return true;nRC.set(new V(a[0]*S,1.3,a[1]*S),new V((b[0]-a[0])*S/d,0,(b[1]-a[1])*S/d));nRC.far=d;if(!nMs){nMs=[];world.traverse(o=>{if(o.isMesh&&o!==sky&&!VEGX(o))nMs.push(o);});}return !nRC.intersectObjects(nMs,false).some(h=>collisionVisible(h.object));}
 function nPath(ax,ay,bx,by){if(!NAV)return null;const s=nNear(nCell(ax,ay),[ax,ay]);let e=nNear(nCell(bx,by),[bx,by]);if(s<0||e<0)return null;
  const N=NW*NH,gS=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),cl=new Uint8Array(N),h=[];const ei=e%NW,ej=(e-ei)/NW;
  const H=k=>{const i=k%NW,j=(k-i)/NW,dx=Math.abs(i-ei),dy=Math.abs(j-ej);return Math.max(dx,dy)+.414*Math.min(dx,dy);};
@@ -1146,7 +1153,7 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
    for(const [b] of members)b.visible=false;
   }
   for(const[m,o]of mats)if(m.clippingPlanes!==o.clippingPlanes){m.clippingPlanes=o.clippingPlanes;m.clipShadows=o.clipShadows;m.needsUpdate=true;}}
- function set(v){if(v===on)return;on=v;R.shadowMap.needsUpdate=true;if(v)match();for(const[b,r]of pairs){r.visible=!v;b.visible=v;}grp&&(grp.visible=v);if(window.__cloudM)window.__cloudM.visible=!v;if(v)sync();else R.toneMappingExposure=mode==='eye'?1.12:1;paint();}
+ function set(v){if(v===on)return;on=v;R.shadowMap.needsUpdate=true;if(v)match();for(const[b,r]of pairs){r.userData.lightmapCollision=v;r.visible=!v;b.visible=v;}grp&&(grp.visible=v);if(window.__cloudM)window.__cloudM.visible=!v;if(v)sync();else R.toneMappingExposure=mode==='eye'?1.12:1;paint();}
  return function tick(dt){if(!st&&performance.now()>2500&&!/noluz/.test(location.search))load();const ok=st===2&&want&&styleOk&&sunOk()&&roof.visible;set(ok);tick.baked=on;tk++;
   if(on){if(tk%10===0)sync();
    if(tk%6===0){ray.set(cam.position,UP);ray.far=9;const h=mode==='eye'?ray.intersectObject(grp,true):[];inK+=((h.length?1:0)-inK)*.35;}
@@ -1162,7 +1169,7 @@ const PANO=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navi
  const tl=new THREE.TextureLoader(),cache=new Map(),bad=new Set(),last=new THREE.Vector3();let on=true,want=-1,cur=-1,still=0,op=0,tp=performance.now();
  const eye=s=>new THREE.Vector3(s.e[0]*S,(s.ez||160)*S,s.e[1]*S);
  const get=i=>{if(i<0||bad.has(i))return null;if(cache.has(i))return cache.get(i);const o={t:null};cache.set(i,o);
-  tl.load(dir+C+'-'+String(i).padStart(2,'0')+'.jpg?v=20261209d',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
+  tl.load(dir+C+'-'+String(i).padStart(2,'0')+'.jpg?v=fachadas-20261210',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
   if(cache.size>4){const k=[...cache.keys()].find(k=>k!==i&&k!==cur);const v=cache.get(k);if(v&&v.t)v.t.dispose();cache.delete(k);}return o;};
  const at=()=>{let bi=-1,bd=.07;TOUR.forEach((s,i)=>{const d=eye(s).distanceTo(cam.position);if(d<bd){bd=d;bi=i;}});return bi;};
  const ui=document.createElement('div');ui.id='pv';ui.hidden=true;document.body.appendChild(ui);let uk='';
@@ -1202,6 +1209,7 @@ function goTo(s){manual=false;window.__curStop=s&&s.n!=='dbg'?s.n:null;PANO.pre(
 function pause(){tbar(false);if(auto){auto=false;clearTimeout(timer);$('#cplay').textContent='▶ Tocar';}}
 $('#tprog').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){const s=paradasVisiveis[+k];pause();goTo(s);}};
 $('#bTour').onclick=()=>{auto=true;goTo(percurso[0]);};
+ const modoInicial=new URLSearchParams(location.search).get('modo');
 $('#bOver').onclick=overview;$('#cx').onclick=overview;
 $('#cinfo').onclick=()=>{const d=$('#ce');d.hidden=!d.hidden;$('#cinfo').classList.toggle('on',!d.hidden);$('#cinfo').setAttribute('aria-expanded',String(!d.hidden));};
 $('#cnx').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)+1)%paradasVisiveis.length]);};$('#cp').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)-1+paradasVisiveis.length)%paradasVisiveis.length]);};
@@ -1353,6 +1361,8 @@ function loop(t){requestAnimationFrame(loop);const elapsed=t-last,dt=Math.min(.0
  else R.render(scene,cam);
  PANO.draw();REEL.tick();
  window.entradaTour?.quadro(R, nome => {
+   if (!nome && modoInicial==='guiado') { $('#bTour').click(); return; }
+   if (!nome && modoInicial==='livre') { $('#bList').click(); return; }
    const comodo = STOPS.find(s => s.n === nome);
    if (comodo) { pause(); goTo(comodo); }
  });
@@ -1381,10 +1391,10 @@ const dock=$('.dock');if(dock){const mk=(lb,els)=>{const w=document.createElemen
 const h=$('#hint');if(h){const g=()=>h.classList.add('gone');setTimeout(g,7000);$('#c').addEventListener('pointerdown',g,{once:true});}
 /* foto realista (render) do cômodo atual */
 const lbx=$('#lbx'),ok={},cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
- const cur=()=>{const m=($('#cn').textContent||'').match(/^(\d+)/);return m?+m[1]-1:-1;};
- const src=i=>'../img/render/'+C+'-'+String(i).padStart(2,'0')+'.jpg';
- const chk=()=>{const i=cur();if(i<0){b.hidden=true;return;}if(ok[i]!==undefined){b.hidden=!ok[i];return;}b.hidden=true;const im=new Image();im.onload=()=>{ok[i]=true;if(cur()===i)b.hidden=false;};im.onerror=()=>{ok[i]=false;};im.src=src(i);};
- new MutationObserver(chk).observe($('#cn'),{childList:true,characterData:true,subtree:true});
+ const cur=()=>({"Fachada": "fachada", "Jardim e entrada": "jardim", "Garagem": "garagem", "Sala de estar e jantar": "sala", "Cozinha": "cozinha", "Quarto": "quarto", "Suíte": "suite", "Banheiro do quarto": "banho-quarto", "Banheiro da suíte": "banho-suite", "Lavabo": "lavabo", "Gourmet / Serviço": "gourmet"})[$('#ch').textContent] || null;
+ const src=i=>'../img/fotos/c2-'+i+'.jpg?v=fachadas-20261210';
+ const chk=()=>{const i=cur();if(!i){b.hidden=true;return;}if(ok[i]!==undefined){b.hidden=!ok[i];return;}b.hidden=true;const im=new Image();im.onload=()=>{ok[i]=true;if(cur()===i)b.hidden=false;};im.onerror=()=>{ok[i]=false;};im.src=src(i);};
+ new MutationObserver(chk).observe($('#ch'),{childList:true,characterData:true,subtree:true});
  const close=lbx.querySelector('button');
  b.addEventListener('click',()=>{const i=cur(),nome=$('#ch').textContent,img=lbx.querySelector('img');img.src=src(i);img.alt=nome;lbx.querySelector('.cap').innerHTML=nome+'<small>Imagem realista do projeto · ilustrativa</small>';lbx.classList.add('on');lbx.inert=false;lbx.removeAttribute('aria-hidden');close.focus();});
  const cl=()=>{if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');b.focus();lbx.inert=true;lbx.setAttribute('aria-hidden','true');};lbx.addEventListener('click',e=>{if(e.target===lbx||e.target===close)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();});}
@@ -1477,8 +1487,8 @@ html,body,button,input,select{font-family:"Archivo",system-ui,sans-serif}
 #cred3d[open]{background:rgba(18,19,20,.92);border-radius:10px;padding:8px 10px;max-width:min(300px,calc(100vw - 20px));text-shadow:none}#cred3d p{margin:6px 0 0}#cred3d a{color:inherit}</style>
 <!--tour-skin-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link id="tour-skin" rel="stylesheet" href="../assets/marca/tour.css?v=20261210revisao">
-<script src="../assets/marca/tour.js?v=20261210revisao"></script>
+<link id="tour-skin" rel="stylesheet" href="../assets/marca/tour.css?v=casa-nobre-1">
+<script src="../assets/marca/tour.js?v=casa-nobre-1"></script>
 <!--/tour-skin-->
 <style>
 #walk-stick{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));z-index:7;
