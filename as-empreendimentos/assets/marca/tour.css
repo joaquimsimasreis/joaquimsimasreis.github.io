@@ -354,3 +354,67 @@ body :is(#list,#card) button:focus-visible { outline:2px solid #fff;outline-offs
 @media(prefers-reduced-motion:reduce){
   body #card,body #card *,body #list {animation:none!important;transition:none!important}
 }
+
+/* A visita começa no jardim. Os modos ficam em uma barra curta e o restante em Opções. */
+body #pin { display:none!important }
+body.touring.escolhendo-visita .dock { display:flex }
+body .dock { justify-content:center; gap:6px; width:max-content; max-width:calc(100vw - 20px);
+  bottom:calc(13px + env(safe-area-inset-bottom,0px)); padding:6px; z-index:9 }
+body .dock > .sep, body .dock > .dd, body .dock > .sun { display:none }
+body .dock #bTour, body .dock #bList, body .dock #bFree {
+  min-height:44px; min-width:44px; padding:6px 12px; margin:0;
+  font-size:12px; letter-spacing:0; text-transform:none;
+}
+body .dock #bFree { border:1px solid var(--glb); color:var(--marfim) }
+body .dock #bList .ic, body .dock #bTour .ic { display:none }
+body #card:has(#ce:not([hidden])) { max-height:48dvh }
+body #card .ttitle b { font-size:clamp(19px,5vw,25px); white-space:normal }
+body #card .tmeta { min-height:44px }
+body #c { touch-action:none }
+body #c:focus-visible { outline:2px solid var(--champ-cl); outline-offset:-3px }
+body #ajb, body:not(.touring) #ajb, body.touring #ajb {
+  top:calc(66px + env(safe-area-inset-top,0px)); right:12px; left:auto; bottom:auto;
+  width:auto; min-width:44px; max-width:calc(100% - 24px); height:44px;
+  padding:0 12px; gap:8px; font-size:12px; letter-spacing:.07em;
+}
+body #ajb span { display:inline }
+body:not(.touring) #cta { top:calc(10px + env(safe-area-inset-top,0px)); right:12px; bottom:auto }
+body:not(.touring) .hd { top:calc(10px + env(safe-area-inset-top,0px)); left:12px; max-width:calc(100vw - 174px) }
+body:not(.touring) .hd :is(.eyebrow,.chips) { display:none }
+body:not(.touring) .hd h1 { font-size:clamp(18px,4vw,23px); margin:0 }
+body #ajp:not([hidden]), body:not(.touring) #ajp:not([hidden]), body.touring #ajp:not([hidden]) {
+  top:calc(116px + env(safe-area-inset-top,0px)); right:12px; left:auto; bottom:auto;
+  width:min(345px,calc(100% - 24px)); max-height:min(60dvh,calc(100dvh - 150px)); z-index:45;
+  padding:10px 14px 16px; overscroll-behavior:contain;
+}
+body #ajp .tour-opcoes-secao { border-top:1px solid var(--glb); margin-top:8px; padding-top:8px }
+body #ajp .tour-opcoes-secao:first-of-type { border:0; margin-top:0; padding-top:0 }
+body #ajp h2 { margin:0 0 5px; color:var(--marfim); font:600 14px/1.3 var(--t-corpo) }
+body #ajp button { min-height:44px }
+body #ajp :is(#bOver,#bCut,#bRoof,#bNames,#styles button,.tour-fechar-opcoes) {
+  border:1px solid var(--glb); background:transparent; color:var(--marfim);
+  padding:6px 8px; margin:0 4px 4px 0; font-size:12px;
+}
+body #ajp :is(#bOver,#bCut,#bRoof,#bNames,#styles button).on { border-color:var(--champ-cl); color:var(--champ-cl) }
+body #ajp .tour-fechar-opcoes { float:right; min-width:44px; margin-right:0 }
+body.touring #ajp #bRoof { display:none }
+body #ajp #styles { display:flex; flex-wrap:wrap }
+body #ajp #pv:not([hidden]) { display:flex; margin-top:6px }
+body #ajp #pv { position:static; transform:none; width:auto; height:auto; gap:6px;
+  flex-wrap:wrap; padding:0; border:0; box-shadow:none; background:none; text-transform:none; letter-spacing:0 }
+body #ajp #pv small, body #ajp #pv .dot { display:none }
+body #ajp #pv button { margin-left:auto }
+body #ajp :is(.osm,#cred3d), body.touring #ajp #cred3d,body:not(.touring) #ajp #cred3d {
+  position:static; font-size:11px; margin:4px 0; text-align:left; text-shadow:none; white-space:normal;
+}
+body #ajp #cred3d summary { min-height:44px }
+body.vista-360 #ajb::after { content:"360°"; color:var(--champ-cl); letter-spacing:0 }
+body :is(#ajp,#ajb,.dock) :is(a,button,summary,input):focus-visible,
+body #ajb:focus-visible { outline:2px solid white; outline-offset:-3px }
+@media(max-width:370px){
+  body .dock #bTour,body .dock #bFree,body .dock #bList {padding-inline:8px;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  body #card.tour { width:min(360px,55vw); left:auto; right:12px; transform:none; max-height:48dvh }
+  body #ajp:not([hidden]) { max-height:calc(100dvh - 130px) }
+}

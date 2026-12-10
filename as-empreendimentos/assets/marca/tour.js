@@ -34,6 +34,37 @@
   conteudo.appendChild(btn);
   conteudo.appendChild(pn);
 
+
+  btn.innerHTML = SOL + '<span>Opções</span>';
+  btn.setAttribute('aria-label', 'Opções do tour');
+  pn.setAttribute('aria-label', 'Opções do tour');
+
+  function secao(titulo, elementos) {
+    const section = document.createElement('section');
+    section.className = 'tour-opcoes-secao';
+    const heading = document.createElement('h2');
+    heading.textContent = titulo;
+    section.append(heading, ...elementos.filter(Boolean));
+    return section;
+  }
+
+  const fechar = document.createElement('button');
+  fechar.type = 'button';
+  fechar.className = 'tour-fechar-opcoes';
+  fechar.setAttribute('aria-label', 'Fechar opções');
+  fechar.textContent = '×';
+  fechar.addEventListener('click', () => { abrir(false); btn.focus(); });
+  const modo = $('#pv');
+  const visual = secao('Visualização', [$('#bOver'), $('#bCut'), $('#bRoof'), $('#bNames'), modo]);
+  const estilo = secao('Estilo', [$('#styles')]);
+  const luz = secao('Sol e luz', [...pn.children]);
+  const creditos = secao('Créditos', [$('.osm'), $('#cred3d')]);
+  pn.replaceChildren(fechar, visual, estilo, luz, creditos);
+  for (const comando of [$('#bOver'), $('#bCut')]) {
+    comando?.addEventListener('click', () => { abrir(false); btn.focus({preventScroll:true}); });
+  }
+
+
   var r = $('#ajr', pn), h = $('#ajh', pn);
   var lz = $('#lz'), mm = $('#mm');
   if (lz) pn.appendChild(lz);   // são os mesmos botões, só mudam de lugar
@@ -61,15 +92,13 @@
     btn.classList.toggle('on', sim);
     if (sim) sync();
   }
-  btn.addEventListener('click', function () { abrir(pn.hidden); });
+  btn.addEventListener('click', function () { const mostrar=pn.hidden; abrir(mostrar); if(mostrar)fechar.focus(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !pn.hidden) { abrir(false); btn.focus(); }
   });
   document.addEventListener('pointerdown', function (e) {
     if (!pn.hidden && !pn.contains(e.target) && !btn.contains(e.target)) abrir(false);
   });
-  /* ao sair/entrar na casa o painel começa fechado */
-  new MutationObserver(function () { abrir(false); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   /* se a hora mudar pela barra da visão geral, o painel acompanha */
   hr.addEventListener('input', function () { if (!pn.hidden) sync(); });
   sync();

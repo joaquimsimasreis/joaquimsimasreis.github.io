@@ -85,6 +85,8 @@
 
   window.entradaTour = {
     simular,
+    falha,
+    get pronto() { return pronto; },
     quadro(renderer, abrirComodo) {
       const canvas = renderer.domElement;
       if (simular || indisponivel || pronto || verificando || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
@@ -103,7 +105,8 @@
         document.getElementById('tour-conteudo').removeAttribute('inert');
         const moviaFoco = entrada.contains(document.activeElement);
         entrada.hidden = true;
-        if (moviaFoco) document.querySelector('.hd .back')?.focus();
+        window.dispatchEvent(new Event('tour-pronto'));
+        if (moviaFoco) (document.querySelector('#bTour:not([hidden])') || canvas).focus({preventScroll:true});
       });
     },
   };
