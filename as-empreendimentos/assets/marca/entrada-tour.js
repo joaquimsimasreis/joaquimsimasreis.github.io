@@ -6,6 +6,16 @@
   const status = document.getElementById('entrada-status');
   const url = new URL(location.href);
   const simular = url.searchParams.get('falha3d') === '1';
+  if (url.searchParams.get('origem') === 'capa') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const ficha = '../unidades/casa-' + entrada.dataset.casa + '/';
+      document.querySelectorAll('a[href="' + ficha + '"]').forEach(link => {
+        link.href = '../#casas';
+        link.textContent = '‹ Voltar às casas';
+      });
+    }, { once: true });
+  }
+
   let pronto = false;
   let verificando = false;
   let indisponivel = false;
