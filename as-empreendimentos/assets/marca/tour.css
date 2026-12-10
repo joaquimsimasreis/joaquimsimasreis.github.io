@@ -97,6 +97,9 @@ body #lz.on i{background:var(--champ);box-shadow:0 0 0 4px rgba(200,169,116,.22)
 
 /* ---------- painel "Sol e luz" (tour.js): um botão no lugar de três controles soltos ---------- */
 body #ajb,body #ajp{display:none}
+body:has(#ajb) .dock .sun{display:none}
+body:not(.touring) #ajb{display:inline-flex;top:auto;bottom:90px;left:20px;right:auto}
+body:not(.touring) #ajp:not([hidden]){display:block;top:auto;bottom:138px;left:20px;right:auto}
 body.touring #ajb{display:inline-flex}
 body.touring #ajp:not([hidden]){display:block}
 body #ajb{position:fixed;z-index:9;top:78px;right:20px;align-items:center;justify-content:center;gap:10px;width:156px;height:40px;padding:0 12px;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.86);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s,border-color .2s,color .2s}
@@ -292,3 +295,21 @@ body #cred3d[open] summary{min-height:28px}
   body.touring #cred3d{left:auto;right:12px}
 }
 body:not(.touring) #ajb{z-index:7}   /* a lista de cômodos (9) abre por cima do botão de sol */
+
+/* Compact tour controls, shared by both houses. */
+body #card.tour{width:min(400px,calc(100% - 20px));padding:10px 12px 12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body #card .tprog{margin-bottom:8px}
+body #card .tmeta{display:none}
+body #card .ttitle{margin:0;min-height:36px;padding-right:47px}
+body #card .ttitle b{font-size:clamp(20px,4.7vw,24px)}
+body #card .ttitle .area{padding:3px 5px;font-size:10px}
+body #card .cb{grid-template-columns:44px minmax(0,1fr) repeat(3,44px);gap:4px;margin-top:6px}
+body #card .cb .play{grid-column:2;grid-row:1}
+body #card .cb #cnx{grid-column:3;grid-row:1}
+body #card .cb .ph{grid-column:4;grid-row:1;font-size:0;gap:0;padding:0}
+body #card .cb #cinfo{grid-column:5;grid-row:1;font-size:0;padding:0}
+body #card .cb #cinfo::before{content:"i";font:italic 600 22px/1 var(--t-titulo);letter-spacing:0;text-transform:none}
+body #card .cb .ph[hidden]+#cinfo{grid-column:4 / 6}
+body #card .cb .wa{display:none}
+body #card .cb .x2{top:12px;right:8px;width:44px;height:44px}
+@media (max-width:360px){body #card .ttitle .area{display:none}body #card .cb .play{font-size:10px;letter-spacing:0}}

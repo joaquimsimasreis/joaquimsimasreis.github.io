@@ -30,8 +30,9 @@
   pn.setAttribute('role', 'group'); pn.setAttribute('aria-label', 'Sol e luz');
   pn.innerHTML = '<div class="aj-sol"><div class="aj-lin"><label for="ajr">Posição do sol</label><b id="ajh" aria-live="off">10:00</b></div>' +
     '<input id="ajr" type="range" aria-label="Hora do dia"><div class="aj-esc"><span>Amanhecer</span><span>Entardecer</span></div></div>';
-  document.body.appendChild(btn);
-  document.body.appendChild(pn);
+  var conteudo = $('#tour-conteudo') || document.body;
+  conteudo.appendChild(btn);
+  conteudo.appendChild(pn);
 
   var r = $('#ajr', pn), h = $('#ajh', pn);
   var lz = $('#lz'), mm = $('#mm');

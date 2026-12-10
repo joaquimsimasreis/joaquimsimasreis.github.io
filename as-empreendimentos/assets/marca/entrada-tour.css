@@ -1,0 +1,30 @@
+#entrada-tour[hidden], #entrada-tour [hidden] { display: none; }
+#tour-conteudo #intro { display: none; }
+#entrada-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-rows: minmax(160px, 1fr) auto;
+  overflow: auto;
+  background: #141719;
+  color: #f4eee3;
+  font: 500 1rem/1.45 system-ui, sans-serif;
+}
+#entrada-foto { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.entrada-painel { padding: 16px clamp(16px, 5vw, 64px) max(16px, env(safe-area-inset-bottom)); }
+.entrada-painel h1 { margin: 4px 0; font: 500 clamp(1.6rem, 4vw, 2.6rem) Georgia, serif; }
+.entrada-painel p { margin: 4px 0; }
+.entrada-acoes { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.entrada-acoes label { display: grid; gap: 3px; }
+.entrada-painel a, .entrada-painel button, .entrada-painel select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #202427;
+  color: #f5dfb8;
+  border: 1px solid #a18c67;
+  font: inherit;
+}
+.entrada-painel :focus-visible { outline: 2px solid #f5dfb8; outline-offset: 3px; }

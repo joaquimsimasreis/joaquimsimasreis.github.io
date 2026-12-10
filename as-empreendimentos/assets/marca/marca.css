@@ -126,7 +126,7 @@ p{margin:0;text-wrap:pretty}
 .quadro::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,228,.5);pointer-events:none}
 .casa-corpo{display:flex;flex-direction:column;gap:22px;flex:1;padding-top:30px}
 .casa h3 span{display:block;margin-top:12px;font:700 .72rem/1.5 var(--corpo);letter-spacing:.22em;text-transform:uppercase;color:var(--champanhe-esc)}
-.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--linha-c)}
+.numeros{margin:0;border-block:1px solid var(--linha-c)}
 .numeros div{padding:16px 0 14px}
 .numeros div+div{padding-left:22px;border-left:1px solid var(--linha-c)}
 .numeros dt{font:700 .64rem/1.4 var(--corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
@@ -248,7 +248,7 @@ details p{padding-bottom:22px;color:var(--pedra);max-width:52ch}
 }
 @media (max-width:1000px){
   .capa-rodape{margin-bottom:104px}
-  .nota{bottom:80px}
+  .nota{bottom:22px}
   .veu{background:
     linear-gradient(90deg,var(--noite) 0,var(--noite) 14%,rgba(11,16,22,.86) 38%,rgba(11,16,22,.14) 62%,rgba(11,16,22,0) 78%),
     linear-gradient(0deg,rgba(11,16,22,.97) 0,rgba(11,16,22,.72) 18%,rgba(11,16,22,0) 40%),
@@ -262,7 +262,6 @@ details p{padding-bottom:22px;color:var(--pedra);max-width:52ch}
   .barra .btn{min-height:50px;padding:0 12px;font-size:.7rem}
   .barra.some{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
   @media (max-height:520px){.barra{display:none}}
-  .rodape{padding-bottom:120px}
 }
 @media (max-width:900px){
   .duas{grid-template-columns:minmax(0,1fr)}
@@ -271,10 +270,10 @@ details p{padding-bottom:22px;color:var(--pedra);max-width:52ch}
 @media (max-width:820px){
   :root{--topo:72px}
   .capa{display:block;min-height:0;padding-bottom:36px}
-  .palco{position:relative;inset:auto;left:0;height:clamp(320px,52svh,470px)}
+  .palco{position:relative;inset:auto;left:0;height:clamp(230px,42svh,400px)}
   .palco img[data-casa="1"]{object-position:44% 40%}
   .palco img[data-casa="2"]{object-position:56% 40%}
-  .veu{bottom:auto;height:clamp(320px,52svh,470px);background:linear-gradient(180deg,rgba(11,16,22,.88) 0,rgba(11,16,22,0) 24%,rgba(11,16,22,0) 40%,rgba(11,16,22,.78) 78%,var(--noite) 100%)}
+  .veu{bottom:auto;height:clamp(230px,42svh,400px);background:linear-gradient(180deg,rgba(11,16,22,.88) 0,rgba(11,16,22,0) 24%,rgba(11,16,22,0) 40%,rgba(11,16,22,.78) 78%,var(--noite) 100%)}
   .moldura{inset:9px}
   .capa-miolo{display:block;margin-top:-44px;padding:0 var(--borda)}
   .capa-texto{padding-bottom:28px}
