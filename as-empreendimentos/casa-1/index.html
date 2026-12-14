@@ -369,9 +369,9 @@ function conferirProgramas() {
   else setTimeout(conferir, 80);
 }
 
-const qPixels=MOB?1800000:3600000;
+const qPixels=MOB?2300000:3600000;
 const perfLimit=()=>{
- const qMax=MOB?Math.min(2,devicePixelRatio||1):1.75;
+ const qMax=MOB?Math.min(2.5,devicePixelRatio||1):1.75;
  return Math.max(.75,Math.min(qMax,Math.sqrt(qPixels/(innerWidth*innerHeight))));
 };
 R.setPixelRatio(perfLimit());
