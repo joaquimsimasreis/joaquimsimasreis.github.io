@@ -115,6 +115,7 @@
     falha,
     abrirFotos,
     get soFotos() { return somenteFotos; },
+    get podeIniciar() { return !somenteFotos && !indisponivel; },
     get pronto() { return pronto; },
     quadro(renderer, abrirComodo) {
       const canvas = renderer.domElement;
@@ -127,7 +128,7 @@
       // O quadro recém-desenhado tem uma oportunidade de chegar à tela.
       requestAnimationFrame(() => {
         verificando = false;
-        if (indisponivel || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+        if (indisponivel || somenteFotos || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
         abrirComodo(comodo.value === 'fachada' ? null : comodo.selectedOptions[0].text);
         pronto = true;
         clearTimeout(limite);
