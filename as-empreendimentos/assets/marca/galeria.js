@@ -10,6 +10,8 @@ if (house) document.querySelectorAll('a[href$="#casas"]').forEach(link => {
 if (dialog && typeof dialog.showModal === 'function') {
   const photo = dialog.querySelector('img');
   const caption = dialog.querySelector('p');
+  caption.setAttribute('role', 'status');
+  caption.setAttribute('aria-atomic', 'true');
   let index = 0;
   let opener;
 
@@ -37,8 +39,16 @@ if (dialog && typeof dialog.showModal === 'function') {
   const selected = links.find(link => link.dataset.photo === initialPhoto);
   if (selected) selected.click();
   dialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') show(index - 1);
-    if (event.key === 'ArrowRight') show(index + 1);
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const destino = {
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      Home: 0,
+      End: links.length - 1
+    }[event.key];
+    if (typeof destino !== 'number') return;
+    event.preventDefault();
+    show(destino);
   });
 }
 

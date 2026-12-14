@@ -23,6 +23,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/marca/marca.css?v=visita-8824">
+<style>
+.tour-atalho {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+.tour-atalho:focus {
+  z-index:12; width:auto; height:auto; clip-path:none; inset:auto auto 3.5rem 1rem;
+  padding:12px 16px; background:#171c21; color:#fff2cf; outline:2px solid #fff2cf;
+}
+</style>
 </head>
 <body>
 <a class="pular" href="#inicio">Pular para o conteúdo</a>
@@ -58,6 +68,7 @@
     </div>
     <div class="capa-rodape">
       <div class="troca" data-troca role="group" aria-label="Escolha a casa"><button type="button" value="1" aria-pressed="true">Casa 1</button><button type="button" value="2" aria-pressed="false">Casa 2</button></div>
+      <a class="tour-atalho" data-abrir href="casa-1/?origem=capa">Abrir tour da casa escolhida</a>
       <ul class="fatos" data-casa="1"><li><b>3 quartos</b><span>sendo 1 suíte</span></li><li><b>97,50 m²</b><span>área privativa</span></li><li><b>185,75 m²</b><span>de terreno</span></li><li><b>Garagem</b><span>coberta</span></li></ul>
       <ul class="fatos" data-casa="2" hidden><li><b>2 quartos</b></li><li><b>100,70 m²</b><span>área privativa</span></li><li><b>185,75 m²</b><span>de terreno</span></li><li><b>Garagem</b><span>coberta</span></li></ul>
     </div>

@@ -89,6 +89,7 @@
         gl.readPixels(Math.floor(gl.drawingBufferWidth * x), Math.floor(gl.drawingBufferHeight * y),
           1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
         cores.add((pixel[0] >> 4) * 256 + (pixel[1] >> 4) * 16 + (pixel[2] >> 4));
+        if (cores.size > 1) return true;
       }
     }
     return cores.size > 1;
