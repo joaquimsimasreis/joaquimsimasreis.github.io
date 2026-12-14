@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   /* Dados da obra: é o que muda de um empreendimento para outro. */
-  var V = '?v=fachadas-20261210';
+  var V = '?v=render-8824';
   var OBRA = {
     nome: 'Residencial Casa Nobre',
     whats: '5548999674084',
@@ -21,14 +21,35 @@
     var c = OBRA.casas[n];
     mosaico.innerHTML = c.fotos.map(function (f, i) {
       return '<button type="button" class="foto" data-i="' + i + '" aria-label="Ampliar: ' + f[1] + ' da ' + c.nome + '">' +
-        '<img src="img/fotos/' + f[0] + '-p.jpg' + V + '" alt="' + f[1] + ' da ' + c.nome + '" width="800" height="450" loading="lazy" decoding="async"><span>' + f[1] + '</span></button>';
+        '<img src="img/fotos/' + f[0] + (/-(fachada|jardim|garagem)$/.test(f[0]) ? '.jpg' : '-p.jpg') + V + '" alt="' + f[1] + ' da ' + c.nome + '" width="800" height="450" loading="lazy" decoding="async"><span>' + f[1] + '</span></button>';
     }).join('');
   }
 
   /* ---------- escolha da casa: vale para capa, fotos, vídeo e mensagens ---------- */
   var video = $('#video'), tocar = $('#tocar'), aviso = $('#aviso');
+  var pertoDoVideo = !('IntersectionObserver' in window);
+  function mostrarPoster() {
+    video.poster = 'img/fotos/c' + atual + (atual === 1 ? '-video.jpg' : '-fachada.jpg') + V;
+  }
+  if (!pertoDoVideo) {
+    var poster = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      pertoDoVideo = true;
+      mostrarPoster();
+      poster.disconnect();
+    }, {rootMargin:'350px'});
+    poster.observe(video);
+  }
   function escolher(n, daPessoa) {
     atual = n;
+    $$('[data-abrir]').forEach(function (link) {
+      link.href = 'casa-' + n + '/?origem=capa';
+      link.setAttribute('aria-label', 'Abrir tour 3D da Casa ' + n);
+    });
+    $$('.barra a[data-wa], .capa a[data-wa]').forEach(function (link) {
+      link.href = zap('Olá! Quero agendar uma visita à Casa ' + n + ' do ' + OBRA.nome + '.');
+      link.setAttribute('aria-label', 'Agendar visita à Casa ' + n);
+    });
     $$('[data-troca] button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.value === n)); });
     $$('.palco img').forEach(function (i) {
       var fora = +i.dataset.casa !== n;
@@ -41,14 +62,17 @@
       video.pause();
       video.dataset.casa = n;
       video.controls = false;
-      video.poster = 'img/fotos/c' + n + (n === 1 ? '-video.jpg' : '-fachada-p.jpg') + V;
+      if (pertoDoVideo) mostrarPoster();
       video.removeAttribute('src');
       video.load();
       video.setAttribute('aria-label', 'Vídeo do passeio pela Casa ' + n);
       tocar.hidden = n !== 1;
       aviso.hidden = n === 1;
-      aviso.textContent = n === 1 ? 'O vídeo não carregou. Você pode conhecer a casa pelo tour 3D.' :
-        'Conheça a Casa 2 pelo tour 3D.';
+      aviso.textContent = n === 1 ? 'O vídeo não carregou.' : '';
+      var alternativa = document.createElement('a');
+      alternativa.href = 'casa-' + n + '/?origem=capa';
+      alternativa.textContent = 'Abrir tour 3D da Casa ' + n;
+      aviso.appendChild(alternativa);
     }
     if (daPessoa) {
       $$('a[data-wa="livre"]').forEach(function (a) {
@@ -122,7 +146,12 @@
     $('#recado').textContent = texto;
     $('#enviar').href = zap(texto);
   }
-  form.addEventListener('change', recado);
+  form.addEventListener('change', function (event) {
+    if (event.target.name === 'casa' && event.target.dataset.n) {
+      escolher(Number(event.target.dataset.n), true);
+    }
+    recado();
+  });
   recado();
 
   /* ---------- menu, topo e barra ---------- */
@@ -134,7 +163,15 @@
   }
   botao.addEventListener('click', function () { abrir(!menu.classList.contains('aberto')); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('aberto')) {
+      abrir(false);
+      botao.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('focusin', function (e) {
+    if (menu.classList.contains('aberto') && !e.target.closest('#menu,.menu-btn')) abrir(false);
+  });
   document.addEventListener('click', function (e) { if (!e.target.closest('#menu, .menu-btn')) abrir(false); });
   window.addEventListener('resize', function () { abrir(false); });
   var rolagem = function () { topo.classList.toggle('rolou', window.scrollY > 8); };
@@ -158,5 +195,11 @@
     }, { threshold: 0.2 }).observe($('#visita'));
   }
 
-  escolher(1, false);
+  var retorno;
+  try {
+    retorno = Number(sessionStorage.getItem('cn-volta'));
+    sessionStorage.removeItem('cn-volta');
+  } catch (_) {}
+  if (location.hash === '#casas' && (retorno === 1 || retorno === 2)) escolher(retorno, true);
+  else escolher(1, false);
 })();

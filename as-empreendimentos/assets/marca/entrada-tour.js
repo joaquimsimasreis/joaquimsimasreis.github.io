@@ -11,6 +11,10 @@
       const ficha = '../unidades/casa-' + entrada.dataset.casa + '/';
       document.querySelectorAll('a[href="' + ficha + '"]').forEach(link => {
         link.href = '../#casas';
+        link.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          try { sessionStorage.setItem('cn-volta', entrada.dataset.casa); } catch (_) {}
+        });
         link.textContent = '‹ Voltar às casas';
       });
     }, { once: true });
@@ -29,8 +33,9 @@
     if ([...comodo.options].some(opcao => opcao.value === valor)) comodo.value = valor;
     const casa = entrada.dataset.casa;
     const base = '../img/fotos/c' + casa + '-' + comodo.value;
-    foto.srcset = base + '-p.jpg?v=fachadas-20261210 800w, ' + base + '.jpg?v=fachadas-20261210 1600w';
-    foto.src = base + '.jpg?v=fachadas-20261210';
+    if (/^(fachada|garagem|jardim)$/.test(comodo.value)) foto.removeAttribute("srcset");
+    else foto.srcset = base + '-p.jpg?v=render-8824 800w, ' + base + '.jpg?v=render-8824 1600w';
+    foto.src = base + '.jpg?v=render-8824';
     foto.alt = comodo.selectedOptions[0].text + ' da Casa ' + casa;
   }
 

@@ -82,6 +82,10 @@ p{margin:0;text-wrap:pretty}
 .palco img[data-casa="1"]{object-position:50% 38%}
 .palco img[data-casa="2"]{object-position:50% 38%}
 .palco img.fora{opacity:0}
+@media screen and (min-width:821px) {
+  .capa .palco {left:auto;width:min(86%,123svh);background:var(--noite)}
+  .capa .palco img {mask-image:linear-gradient(to right,transparent,#000 21%)}
+}
 .veu{position:absolute;inset:0;z-index:-2;background:
   linear-gradient(90deg,var(--noite) 0,var(--noite) 14%,rgba(11,16,22,.82) 30%,rgba(11,16,22,.1) 46%,rgba(11,16,22,0) 60%),
   linear-gradient(0deg,rgba(11,16,22,.97) 0,rgba(11,16,22,.72) 18%,rgba(11,16,22,0) 40%),
@@ -135,6 +139,10 @@ p{margin:0;text-wrap:pretty}
 .lista li{position:relative;padding-left:26px}
 .lista li::before{content:"";position:absolute;left:0;top:.9em;width:14px;height:1px;background:var(--champanhe-esc)}
 .casa .botoes{margin-top:auto;padding-top:6px}
+.unidade-titulo{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.unidade-titulo .elo{white-space:nowrap;letter-spacing:.1em}
+.video .aviso a{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+.video .aviso a:focus-visible{outline-color:var(--noite)}
 
 /* passeio */
 .passeio{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(40px,7vw,112px);align-items:center}
@@ -150,6 +158,9 @@ p{margin:0;text-wrap:pretty}
 .video .troca{padding:0 0 4px;justify-content:center}
 .tela{position:relative;aspect-ratio:9/16;margin-top:20px;background:var(--noite-3);outline:1px solid var(--linha-e);outline-offset:9px}
 .tela video{width:100%;height:100%;object-fit:cover}
+.tela:has(video[data-casa="2"]){aspect-ratio:570/426;padding-bottom:78px;box-sizing:content-box}
+.tela video[data-casa="2"]{object-fit:contain}
+.tela:has(video[data-casa="2"]) .aviso{padding:4px}
 .tocar{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(11,16,22,.22);cursor:pointer}
 .tocar span{display:grid;place-items:center;width:76px;height:76px;border:1px solid var(--champanhe);border-radius:50%;background:rgba(11,16,22,.6);color:var(--champanhe-cl);transition:background .25s,color .25s}
 .tocar:hover span{background:var(--champanhe);color:var(--noite)}
@@ -317,4 +328,58 @@ details p{padding-bottom:22px;color:var(--pedra);max-width:52ch}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
+}
+
+/* As ações ficam fora da imagem e acompanham a casa selecionada. */
+@media screen and (max-width:1000px) {
+  .barra {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+  }
+  .barra .btn {font-size:.77rem;letter-spacing:.055em;padding:0 5px;min-height:48px}
+  .capa .botoes {display:none}
+  .barra .btn:focus-visible {outline-offset:2px;outline-color:white}
+  .capa-rodape .troca button {min-width:74px;min-height:46px;font-size:.76rem}
+  .capa-rodape .troca button[aria-pressed="false"] {color:#cdc9c3}
+  html {scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:820px) and (orientation:portrait) {
+  .capa .palco,.capa .veu {height:clamp(210px,66vw,460px)}
+  .capa {display:flex;padding-top:var(--topo)}
+  .capa .palco {overflow:hidden}
+  .capa .palco img {animation:none;object-position:50% 42%}
+  .capa .veu {top:var(--topo)}
+  .capa .olho {font-size:.68rem;letter-spacing:.14em}
+  .capa-rodape {display:contents}
+  .capa .troca {margin:0 var(--borda);padding-top:0;order:1;gap:20px}
+  .capa .fatos {margin:16px var(--borda) 30px;order:3}
+  .capa-miolo {margin-top:14px;order:2}
+  .capa-texto {padding-bottom:0}
+  .capa h1 {margin:10px 0 12px;font-size:clamp(42px,13vw,68px)}
+  .capa .nota {position:static;margin:0 var(--borda);order:4}
+  .capa .veu {background:linear-gradient(180deg,transparent 88%,#10161d66)}
+}
+@media screen and (max-width:820px) and (orientation:portrait) and (max-height:700px) {
+  .capa .palco,.capa .veu {height:clamp(200px,60vw,36svh)}
+  .capa-miolo {margin-top:7px}
+  .capa-texto>p:not(.olho) {font-size:1rem;line-height:1.4}
+}
+@media screen and (max-width:1000px) and (orientation:landscape) and (max-height:520px) {
+  :root {--topo:56px}
+  .capa {display:grid;min-height:100svh;grid-template-columns:42% 58%;
+    grid-template-rows:auto auto 1fr;padding:var(--topo) 0 calc(72px + env(safe-area-inset-bottom))}
+  .capa .palco {position:relative;inset:auto;grid-area:1/2/4/3;height:auto;min-height:180px}
+  .capa .veu {display:none}
+  .capa-miolo {grid-area:1/1;margin:0;padding:12px 18px}
+  .capa-texto {padding:0}
+  .capa-texto>p:not(.olho),.capa .nota,.capa .fatos {display:none}
+  .capa .olho {letter-spacing:.09em;font-size:.62rem}
+  .capa h1 {font-size:clamp(30px,10svh,44px);margin:10px 0 0}
+  .capa-rodape {display:block;margin:0 16px;grid-area:2/1}
+  .capa .troca {gap:8px;padding:0}
+  .capa .troca button {letter-spacing:.1em}
+  .barra {padding-block:6px calc(6px + env(safe-area-inset-bottom))}
+  .barra .btn {min-height:44px}
 }

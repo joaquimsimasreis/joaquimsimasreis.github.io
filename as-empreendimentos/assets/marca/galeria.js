@@ -1,5 +1,12 @@
 const links = [...document.querySelectorAll('[data-photo]')];
 const dialog = document.querySelector('#foto');
+const house = location.pathname.match(/\/unidades\/casa-([12])\/(?:index\.html)?$/);
+if (house) document.querySelectorAll('a[href$="#casas"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    try { sessionStorage.setItem('cn-volta', house[1]); } catch (_) {}
+  });
+});
 if (dialog && typeof dialog.showModal === 'function') {
   const photo = dialog.querySelector('img');
   const caption = dialog.querySelector('p');

@@ -106,6 +106,10 @@ dialog p { margin-top: .5rem; }
 }
 
 .unit-hero .actions { align-items:center }
+.unit-hero .architecture img[src*="-fachada.jpg"] {aspect-ratio:570/426}
+@media (max-width:820px) and (orientation:portrait) {
+  .unit-hero .architecture img[src*="-fachada.jpg"] {max-height:33svh;object-fit:contain;object-position:center}
+}
 .unit-hero .arrow { display:inline-flex; align-items:center; min-height:44px }
 .unit-hero .actions .arrow { color:var(--paper); text-decoration:underline }
 .unit-grid:has(> :only-child) {grid-template-columns:1fr}
@@ -121,4 +125,17 @@ dialog p { margin-top: .5rem; }
 }
 @media(max-width:420px){
   .unit-hero .actions:has(#visita-unidade) .gallery-link { justify-self:end }
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:500px) {
+  .head-inner {min-height:48px}
+  .unit-hero .hero-grid {grid-template-columns:1.18fr 1fr; gap:1rem; min-height:calc(100svh - 49px); padding-block:.65rem}
+  .unit-hero .architecture {grid-column:2; grid-row:1}
+  .unit-hero .architecture img {aspect-ratio:16/9}
+  .unit-hero .hero-text {gap:.25rem; line-height:1.35}
+  .unit-hero .hero-text h1 {font-size:2.2rem;line-height:1}
+  .unit-hero .hero-text .intro {font-size:1rem;margin:0}
+  .unit-hero .actions {display:grid;grid-template-columns:auto 1fr;width:100%;gap:.35rem;margin:0}
+  .unit-hero .actions .button {font-size:.92rem;padding:.45rem;min-height:46px}
+  .unit-hero .gallery-link {justify-self:end}
+  #foto img {max-height:calc(94svh - 8rem)}
 }
