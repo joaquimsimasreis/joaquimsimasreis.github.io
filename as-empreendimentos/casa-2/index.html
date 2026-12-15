@@ -2837,11 +2837,11 @@ function perfTick(t,elapsed){
  const canUseEffects=PP&&!MOB&&!cutOn&&!LUZ.baked;
  if(perfAverage>25&&perfQuadrosLentos>=24){
   if(canUseEffects&&effects){effects=false;perfRetry=t+15000;}
-  else ratio=Math.max(.75,ratio-(MOB?.25:.125));
- }else if(perfAverage<(MOB?18.5:18)&&(MOB||t-perfChanged>6500)){
+  else ratio=Math.max(Math.min(cap,MOB?1.5:1.25),ratio-.125);
+ }else if(perfAverage<(MOB?20:19)&&t-perfChanged>(MOB?2600:3500)){
   if(ratio<cap){
    // Dobra o passo de recuperação móvel se já houver folga para 60 Hz.
-   const passo=MOB&&perfAverage<17.6?.25:.125;
+   const passo=.25;
    ratio=Math.min(cap,ratio+passo);
   }
   else if(canUseEffects&&!effects&&perfAverage<17&&t>=perfRetry)effects=true;
