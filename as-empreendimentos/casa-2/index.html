@@ -204,7 +204,152 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <meta property="og:image:alt" content="Fachada da Casa 2 do Residencial Casa Nobre">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/marca/simbolo.svg?v=20261209a">
-<link rel="stylesheet" href="../assets/marca/entrada-tour.css?v=4">
+<style id="entrada-estilo">
+#entrada-tour[hidden], #entrada-tour [hidden] { display: none; }
+#tour-conteudo #intro { display: none; }
+#entrada-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(254px, 408px);
+  align-items: center;
+  align-content: safe center;
+  justify-content: center;
+  gap: clamp(22px, 4vw, 60px);
+  padding: max(18px, env(safe-area-inset-top, 0px))
+           max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px))
+           max(18px, env(safe-area-inset-bottom, 0px))
+           max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  overflow: auto;
+  background: radial-gradient(ellipse at 18% 12%, #394843, transparent 72%),
+              linear-gradient(150deg, #2a3532, #1c2424 76%);
+  color: #f5eee2;
+  font: 500 14px/1.45 Manrope, system-ui, sans-serif;
+}
+#entrada-tour .entrada-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 570 / 426;
+  max-height: 76vh;
+  max-height: 76svh;
+  overflow: hidden;
+  border: 1px solid #bda48965;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 22% 21%, #64746a 0, #465a51 43%, #293b35 100%);
+}
+#entrada-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  object-fit: contain;
+}
+.entrada-visual[data-estado="ok"] #entrada-foto { visibility: visible; }
+.entrada-visual figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  background: #17201eee;
+  color: #f5eee2;
+  font-size: 12px;
+}
+.entrada-visual .entrada-foto-indisponivel {
+  z-index: 1;
+  margin: 18px;
+  text-align: center;
+  color: #fff7e9;
+}
+.entrada-painel { min-width: 0; padding: 2px 0; }
+.entrada-painel h1 {
+  margin: 3px 0 4px;
+  font: 600 clamp(1.65rem, 3vw, 2.9rem)/1.08 var(--t-titulo, Georgia, serif);
+}
+.entrada-painel p { margin: 0 0 7px; }
+.entrada-painel .entrada-marca {
+  margin-top: 5px;
+  color: #dac3a7;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+#entrada-status { color: #eee2d2; }
+.entrada-acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.entrada-acoes label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 4px;
+  color: #eee2d2;
+  font-size: 13px;
+}
+#entrada-fotos, #entrada-repetir { grid-column: 1 / -1; }
+.entrada-painel a, .entrada-painel button, .entrada-painel select {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 10px;
+  background: #2c3835;
+  color: #f7eadd;
+  border: 1px solid #bda48999;
+  border-radius: 3px;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.entrada-painel select { display: block; width: 100%; text-align: start; }
+.entrada-painel .entrada-voltar {
+  justify-content: flex-start;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.entrada-painel .entrada-primaria {
+  background: #d5ae86;
+  border-color: #d9b692;
+  color: #1d2522;
+  font-weight: 800;
+}
+.entrada-painel button { cursor: pointer; }
+.entrada-painel :focus-visible { outline: 2px solid #fbe6c7; outline-offset: 2px; }
+.tour-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 620px) {
+  #entrada-tour { grid-template-columns: minmax(0, 540px); gap: 12px; }
+  #entrada-tour .entrada-visual { max-height: 40vh; max-height: 40svh; }
+  .entrada-acoes { margin-top: 10px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #entrada-tour { gap: 16px; }
+  #entrada-tour .entrada-visual { max-height: 80vh; max-height: 80svh; }
+  .entrada-painel h1 { font-size: clamp(1.45rem, 3vw, 2rem); }
+  .entrada-acoes { gap: 6px; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #entrada-tour { scroll-behavior: auto; }
+}
+
+</style>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="../assets/vendor/three-r128.min.js" as="script">
@@ -251,24 +396,220 @@ body #card #reabrir-painel:hover {background:#ffffff18}
 </head>
 <body>
 <main id="entrada-tour" data-casa="2">
-  <img id="entrada-foto" src="../img/fotos/c2-fachada.jpg?v=render-8824" alt="Fachada da Casa 2" fetchpriority="high" width="570" height="426">
+  <figure class="entrada-visual">
+    <img id="entrada-foto" src="../img/fotos/c2-fachada-p.jpg?v=entrada-8847"
+      srcset="../img/fotos/c2-fachada-p.jpg?v=entrada-8847 570w, ../img/fotos/c2-fachada-entrada.jpg?v=entrada-8847 960w"
+      sizes="(max-width: 620px) 92vw, (max-width: 1100px) 52vw, 760px"
+      alt="Fachada da Casa 2" fetchpriority="high" width="570" height="426">
+    <p id="entrada-foto-indisponivel" class="entrada-foto-indisponivel" hidden>Foto indisponível no momento.</p>
+    <figcaption>Imagem ilustrativa</figcaption>
+  </figure>
   <div class="entrada-painel">
-    <a href="../unidades/casa-2/">‹ Voltar à Casa 2</a>
+    <a class="entrada-voltar" href="../unidades/casa-2/">‹ Voltar à Casa 2</a>
+    <p class="entrada-marca">Residencial Casa Nobre</p>
     <h1>Casa 2 · 2 suítes</h1>
-    <p>Imagem ilustrativa</p>
-    <p id="entrada-status" role="status">Carregando o tour 3D…</p>
+    <p id="entrada-status" role="status">Preparando o tour 3D…</p>
     <noscript><p>Ative o JavaScript para trocar de cômodo e abrir o tour.</p></noscript>
     <div class="entrada-acoes">
+      <button id="entrada-fotos" class="entrada-primaria" type="button">Explorar por fotos</button>
       <label>Cômodos <select id="entrada-comodo"><option value="fachada">Fachada</option><option value="jardim">Jardim e entrada</option><option value="garagem">Garagem</option><option value="sala">Sala de estar e jantar</option><option value="cozinha">Cozinha</option><option value="quarto">Quarto</option><option value="suite">Suíte</option><option value="banho-quarto">Banheiro do quarto</option><option value="banho-suite">Banheiro da suíte</option><option value="lavabo">Lavabo</option><option value="gourmet">Gourmet / Serviço</option></select></label>
       <a href="../unidades/casa-2/#galeria">Abrir galeria</a>
-      <button id="entrada-fotos" type="button">Explorar por fotos</button>
       <a href="https://wa.me/5548999674084?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%202%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
       <button id="entrada-repetir" type="button" hidden>Tentar de novo</button>
     </div>
   </div>
 </main>
 <p class="tour-sr" id="tour-anuncio" role="status" aria-live="polite"></p>
-<script src="../assets/marca/entrada-tour.js?v=8845"></script>
+<script id="entrada-controles">
+(() => {
+  const entrada = document.getElementById('entrada-tour');
+  const foto = document.getElementById('entrada-foto');
+  const comodo = document.getElementById('entrada-comodo');
+  const repetir = document.getElementById('entrada-repetir');
+  const status = document.getElementById('entrada-status');
+  const url = new URL(location.href);
+  const simular = url.searchParams.get('falha3d') === '1';
+  if (url.searchParams.get('origem') === 'capa') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const ficha = '../unidades/casa-' + entrada.dataset.casa + '/';
+      document.querySelectorAll('a[href="' + ficha + '"]').forEach(link => {
+        link.href = '../#casas';
+        link.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          try { sessionStorage.setItem('cn-volta', entrada.dataset.casa); } catch (_) {}
+        });
+        link.textContent = '‹ Voltar às casas';
+      });
+    }, { once: true });
+  }
+
+  let pronto = false;
+  let somenteFotos = false;
+  const porFotos = document.getElementById('entrada-fotos');
+  const anuncio = document.getElementById('tour-anuncio');
+  let verificando = false;
+  let indisponivel = false;
+  let ultimaAmostra = -Infinity;
+  let limite;
+
+  const moldura = foto.closest('.entrada-visual');
+  const avisoFoto = document.getElementById('entrada-foto-indisponivel');
+  const fachada = {
+    src: foto.getAttribute('src'),
+    srcset: foto.getAttribute('srcset'),
+    sizes: foto.getAttribute('sizes'),
+  };
+  let ambienteDaFoto = 'fachada';
+
+  function estadoFoto() {
+    if (!foto.complete) return;
+    const ok = foto.naturalWidth > 0;
+    moldura.dataset.estado = ok ? 'ok' : 'falha';
+    avisoFoto.hidden = ok;
+  }
+
+  function selecionar(valor, retentar = false) {
+    if ([...comodo.options].some(opcao => opcao.value === valor)) comodo.value = valor;
+    const ambiente = comodo.value;
+    if (!retentar && ambienteDaFoto === ambiente) return;
+    ambienteDaFoto = ambiente;
+    const casa = entrada.dataset.casa;
+    const base = '../img/fotos/c' + casa + '-' + ambiente;
+    const vista = ambiente === 'fachada' ? fachada : {
+      src: base + '.jpg?v=render-8824',
+      srcset: /^(garagem|jardim)$/.test(ambiente) ? null : base + '-p.jpg?v=render-8824 800w, ' + base + '.jpg?v=render-8824 1600w',
+      sizes: '(max-width: 620px) 92vw, (max-width: 1100px) 52vw, 760px',
+    };
+    if (retentar) {
+      const nonce = '&conexao=' + Date.now();
+      foto.src = vista.src + nonce;
+      if (vista.srcset) foto.srcset = vista.srcset.replace(/(?= [0-9]+w)/g, nonce);
+    } else {
+      if (vista.srcset) foto.srcset = vista.srcset;
+      foto.src = vista.src;
+    }
+    if (!vista.srcset) foto.removeAttribute('srcset');
+    foto.sizes = vista.sizes;
+    foto.alt = comodo.selectedOptions[0].text + ' da Casa ' + casa;
+    moldura.dataset.estado = 'carregando';
+    avisoFoto.hidden = true;
+  }
+
+  foto.addEventListener('load', estadoFoto);
+  foto.addEventListener('error', estadoFoto);
+  estadoFoto();
+  window.addEventListener('online', () => {
+    if (!entrada.hidden && moldura.dataset.estado === 'falha') selecionar(comodo.value, true);
+  });
+
+  function abrirFotos() {
+    somenteFotos = true;
+    document.dispatchEvent(new Event('tour-foto'));
+    const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
+    if (atual) selecionar(atual.value);
+    clearTimeout(limite);
+    document.getElementById('tour-conteudo')?.setAttribute('inert', '');
+    entrada.hidden = false;
+    status.textContent = 'Visita por fotos. Selecione um ambiente.';
+    porFotos.hidden = true;
+    repetir.textContent = 'Abrir tour 3D';
+    repetir.hidden = false;
+    comodo.focus();
+  }
+
+  function falha() {
+    if (somenteFotos) return;
+    if (indisponivel) return;
+    const conteudo = document.getElementById('tour-conteudo');
+    const moviaFoco = conteudo?.contains(document.activeElement);
+    if (pronto) {
+      const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
+      if (atual) selecionar(atual.value);
+    }
+    indisponivel = true;
+    pronto = false;
+    clearTimeout(limite);
+    conteudo?.setAttribute('inert', '');
+    entrada.hidden = false;
+    status.textContent = 'Tour 3D indisponível no momento. Explore pelas imagens.';
+    porFotos.hidden = true;
+    repetir.hidden = false;
+    if (moviaFoco) comodo.focus();
+  }
+
+  function aguardar() {
+    clearTimeout(limite);
+    if (!pronto && !indisponivel && !somenteFotos && !document.hidden) limite = setTimeout(falha, 12000);
+  }
+
+  function quadroTemCena(renderer) {
+    const gl = renderer.getContext();
+    if (gl.isContextLost()) return false;
+    const pixel = new Uint8Array(4);
+    const cores = new Set();
+    for (const x of [0.2, 0.5, 0.8]) {
+      for (const y of [0.2, 0.5, 0.8]) {
+        gl.readPixels(Math.floor(gl.drawingBufferWidth * x), Math.floor(gl.drawingBufferHeight * y),
+          1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        cores.add((pixel[0] >> 4) * 256 + (pixel[1] >> 4) * 16 + (pixel[2] >> 4));
+        if (cores.size > 1) return true;
+      }
+    }
+    return cores.size > 1;
+  }
+
+  selecionar(url.searchParams.get('comodo'));
+  porFotos.addEventListener('click', abrirFotos);
+  comodo.addEventListener('change', () => selecionar(comodo.value));
+  repetir.addEventListener('click', () => {
+    url.searchParams.delete('falha3d');
+    url.searchParams.set('comodo', comodo.value);
+    location.assign(url);
+  });
+  document.addEventListener('visibilitychange', aguardar);
+  document.addEventListener('webglcontextlost', falha, true);
+  window.addEventListener('error', evento => {
+    if (!pronto && evento instanceof ErrorEvent) falha();
+  }, true);
+  aguardar();
+
+  window.entradaTour = {
+    simular,
+    falha,
+    abrirFotos,
+    get soFotos() { return somenteFotos; },
+    get podeIniciar() { return !somenteFotos && !indisponivel; },
+    get pronto() { return pronto; },
+    quadro(renderer, abrirComodo) {
+      const canvas = renderer.domElement;
+      if (simular || indisponivel || somenteFotos || pronto || verificando || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+      const agora = performance.now();
+      if (agora - ultimaAmostra < 200) return;
+      ultimaAmostra = agora;
+      if (!quadroTemCena(renderer)) return;
+      verificando = true;
+      // O quadro recém-desenhado tem uma oportunidade de chegar à tela.
+      requestAnimationFrame(() => {
+        verificando = false;
+        if (indisponivel || somenteFotos || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+        abrirComodo(comodo.value === 'fachada' ? null : comodo.selectedOptions[0].text);
+        pronto = true;
+        clearTimeout(limite);
+        document.getElementById('tour-conteudo').removeAttribute('inert');
+        const moviaFoco = entrada.contains(document.activeElement);
+        entrada.hidden = true;
+        performance.mark('tour-visivel');
+        window.dispatchEvent(new Event('tour-pronto'));
+        anuncio.textContent = 'Tour 3D disponível.';
+        if (moviaFoco) {
+          const iniciar = document.getElementById('bTour');
+          (iniciar?.getClientRects().length ? iniciar : canvas).focus({preventScroll:true});
+        }
+      });
+    },
+  };
+})();
+</script>
 <div id="tour-conteudo" inert>
 
 <div id="load">Montando a casa em 3D…</div>
@@ -968,7 +1309,37 @@ wall(243,1095,358,1095,H,[{a:17,w:80,h:210,k:'door',side:1}]);
 wall(358,877,358,1199,H,[{a:18,w:70,h:210,k:'door',side:1},{a:233,w:70,h:210,k:'door',side:1}]);
 wall(358,1038,634,1038,H);
 wall(634,877,634,1199,H,[{a:70,w:40,s:160,h:60},{a:235,w:40,s:160,h:60}]);
-wall(358,1199,641,1199,H);wall(243,1095,243,1300,H);wall(243,1300,290,1300,HS);box(-7,1293,243,1307,H,HS,wallM);
+wall(358,1199,641,1199,H);wall(243,1095,243,1300,H);const chaveEncontroJantar = 'lm_267_215_1300_24_';
+
+function recortarFaceEncontroJantar(malha){
+ if(malha.userData.faceDoJantarRecortada)return;
+ const geometria = malha.geometry.clone();
+ const {position,normal,uv,uv2} = geometria.attributes;
+ const oeste = [];
+ for(let i=0;i<position.count;i++)if(normal.getX(i)<-.99)oeste.push(i);
+ if(oeste.length!==4)return;
+
+ // A parede da cozinha já ocupa esta face até o seu próprio forro.
+ // Acima do forro, o retorno alto continua visível e conserva os UVs.
+ const altura = (H*S-malha.position.y)/malha.scale.y;
+ const baixos = oeste.filter(i=>position.getY(i)<altura);
+ for(const i of baixos){
+  const j = oeste.find(k=>Math.abs(position.getZ(i)-position.getZ(k))<.001 && position.getY(k)>altura);
+  if(j===undefined)return;
+  const t = (altura-position.getY(i))/(position.getY(j)-position.getY(i));
+  for(const mapa of [uv,uv2].filter(Boolean)){
+   mapa.setXY(i,THREE.MathUtils.lerp(mapa.getX(i),mapa.getX(j),t),
+                THREE.MathUtils.lerp(mapa.getY(i),mapa.getY(j),t));
+  }
+  position.setY(i,altura);
+ }
+ malha.geometry=geometria;
+ malha.userData.faceDoJantarRecortada=true;
+}
+
+const primeiroDaEmendaJantar=world.children.length;
+wall(243,1300,290,1300,HS);
+recortarFaceEncontroJantar(world.children[primeiroDaEmendaJantar]);box(-7,1293,243,1307,H,HS,wallM);
 wall(571,1199,571,1510,H);wall(290,1510,578,1510,H,[{a:74,w:140,s:80,h:120}]);
 /* sala */
 wall(290,1300,290,1804,HS,[{a:390,w:90,h:210,k:'door',side:1}]);
@@ -1449,6 +1820,36 @@ function montarCuba(par){
  cyl(x,y,2.17,75.45,75.53,M('#31373b',{roughness:.58,metalness:.45}),par,24).userData.luzDinamica=true;
 }
 
+// O batente começa em 1690 cm no eixo do corredor. A última ripa termina antes dele.
+const fimPainelTV = 1689;
+const chaveLuzPainelTV = 'lm_282_150_1595_4_';
+function recortarLuzPainelTV(painel){
+ const geometria = painel.geometry.clone();
+ const vertices = geometria.getAttribute('position');
+ const coordenadas = ['uv','uv2'].map(nome => geometria.getAttribute(nome));
+ // O eixo X local do quadro aponta para o eixo Z da cena.
+ const limite = fimPainelTV*S - painel.position.z;
+ if(vertices.count!==4 || coordenadas.some(uv => !uv))return false;
+ for(let i=0;i<vertices.count;i++){
+  const x = vertices.getX(i);
+  if(x<=limite)continue;
+  let oposto = -1;
+  for(let j=0;j<vertices.count;j++){
+   if(vertices.getX(j)<limite && Math.abs(vertices.getY(i)-vertices.getY(j))<.001)oposto=j;
+  }
+  if(oposto<0)return false;
+  const t = (x-limite)/(x-vertices.getX(oposto));
+  for(const uv of coordenadas){
+   uv.setXY(i,THREE.MathUtils.lerp(uv.getX(i),uv.getX(oposto),t),
+              THREE.MathUtils.lerp(uv.getY(i),uv.getY(oposto),t));
+  }
+  vertices.setX(i,limite);
+ }
+ geometria.computeBoundingBox();
+ geometria.computeBoundingSphere();
+ painel.geometry=geometria;
+ return true;
+}
 function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(true),0);
  if(furn)scene.remove(furn);furn=new THREE.Group();furn.visible=!vazia;scene.add(furn);const F=furn;
  const mm=c=>typeof c==='string'?M(c):c;
@@ -1538,7 +1939,8 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
  r(.6,1552,2.6,1668,122,202,lg,.6);box(2.6,1558,3.2,1662,128,196,MT(artTex(st.art),.8,.3),F,false);
  cy(30,1482,13,0,2,lg,24);cy(30,1482,1.1,2,150,lg,8);cy(30,1482,17,146,176,shadeM,28,13);
 
- const accW=M(st.wallA,{map:tintaInterior,normalMap:PLN,normalScale:new THREE.Vector2(.13,.13),roughness:.97,envMapIntensity:.18});accW.userData.uvParede=true;vplane(.9,1307,.9,1789,0,428,accW,1,'e',F);vplane(282.1,1480,282.1,1710,0,300,MW(st.wood,.55),1,'w',F);for(let y=1482;y<1708;y+=7)b(280,y,282,y+4,56,300,wd);
+ const accW=M(st.wallA,{map:tintaInterior,normalMap:PLN,normalScale:new THREE.Vector2(.13,.13),roughness:.97,envMapIntensity:.18});accW.userData.uvParede=true;vplane(.9,1307,.9,1789,0,428,accW,1,'e',F);vplane(282.1,1480,282.1,fimPainelTV,0,300,MW(st.wood,.55),1,'w',F).userData.chaveLuz=chaveLuzPainelTV;
+ for(let y=1482;y+4<=fimPainelTV;y+=7)b(280,y,282,y+4,56,300,wd);
  vplane(250.9,548.5,250.9,869.5,0,288,accW,1,'e',F);vplane(563.1,1206.5,563.1,1502.5,0,288,accW,1,'w',F);
  GLM('ceramic_vase_02',258,1550,0,56,F);b(250,1620,274,1640,56,59.5,'#7a3b2e');b(251,1621,273,1639,59.5,63,'#2f4a5c');b(250,1620,274,1640,63,66.5,'#d8cbb3');
  GLM('ceramic_vase_04',112,1376,0,77,F);
@@ -2057,6 +2459,7 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
    if(sala){sala.flipY=false;sala.encoding=THREE.LinearEncoding;
     sala.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());}
    grp=g.scene;grp.visible=false;grp.userData.luz=1;grp.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.updateMatrix();o.userData.lmt=t;
+    if(o.name===chaveLuzPainelTV && !recortarLuzPainelTV(o))o.name='';
     if(sala&&o.name===recorteLuzSala.chave){
      const uv=o.geometry.getAttribute('uv2');
      if(uv){
@@ -2114,8 +2517,9 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
    grp.add(mesh);batches.push({mesh,members,parent:members[0][1].parent});
   }
  }
- function match(){if(!grp)return;clearBatches();scene.remove(grp);scene.updateMatrixWorld(true);const rt=new Map();scene.traverse(o=>{if(lmSel(o))rt.set(lmKey(o),o);});scene.add(grp);
+ function match(){if(!grp)return;clearBatches();scene.remove(grp);scene.updateMatrixWorld(true);const rt=new Map();scene.traverse(o=>{if(lmSel(o))rt.set(o.userData.chaveLuz || lmKey(o),o);});scene.add(grp);
   const mc=new Map();pairs=[];mats=[];grp.traverse(o=>{if(!o.isMesh)return;const k=(o.name.match(/lm_(?:n?\d+_){4}/)||[])[0];const r=k&&rt.get(k);o.visible=!!r;if(!r)return;corrigirEncontroCozinha(o,k);
+   if(k===chaveEncontroJantar)recortarFaceEncontroJantar(o);
    const verga=k==='lm_118_360_1300_24_';
    if(verga||k==='lm_267_215_1300_24_')corrigirVerga(o,!verga);
    const tetoGaragem=k==='lm_490_290_1754_24_';const altoSala=k==='lm_142_430_1549_24_';
@@ -2622,14 +3026,8 @@ applyStyle(0);setSun(10);setMode('eye');
  const pin=$('#pin');if(pin)pin.hidden=true;
 requestAnimationFrame(loop);
  };
- // Give a decoded fallback photo a paint before the synchronous scene build.
- const fotoInicial=document.getElementById('entrada-foto');
- const aposFoto=()=>requestAnimationFrame(()=>setTimeout(iniciarCena,0));
- if(fotoInicial?.complete && fotoInicial.naturalWidth && typeof fotoInicial.decode==="function") {
-  Promise.race([fotoInicial.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,100))]).then(aposFoto);
- } else {
-  aposFoto();
- }
+ // A tela de entrada pode pintar antes da montagem síncrona do 3D.
+ requestAnimationFrame(()=>setTimeout(iniciarCena,0));
 }
 }
 </script>
