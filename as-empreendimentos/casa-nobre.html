@@ -23,7 +23,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/marca/marca.css?v=visita-8824">
+<script>
+(() => {
+  try {
+    if (location.hash) return;
+    const chave = 'as:entrada:casa-nobre';
+    const inicio = Number(sessionStorage.getItem(chave));
+    sessionStorage.removeItem(chave);
+    const intervalo = Date.now() - inicio;
+    if (inicio && intervalo >= 0 && intervalo < 15000 &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('entrada-casa-nobre');
+    }
+  } catch {}
+})();
+</script>
 <style>
+/* A fachada aparece sob um véu curto na cor do portal, sem atrasar a navegação. */
+@media (prefers-reduced-motion: no-preference) {
+  html.entrada-casa-nobre::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background: linear-gradient(150deg, #122018, #0b140f);
+    animation: entrada-casa-nobre 420ms cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes entrada-casa-nobre {
+    from { opacity: .90; }
+    to { opacity: 0; visibility: hidden; }
+  }
+}
+
 .tour-atalho {
   position:absolute; width:1px; height:1px; overflow:hidden;
   clip-path:inset(50%); white-space:nowrap;

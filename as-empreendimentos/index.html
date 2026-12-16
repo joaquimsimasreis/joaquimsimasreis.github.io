@@ -176,7 +176,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
     <div><dt>Casa 2</dt><dd>2 suítes · 100,70 m²</dd></div>
     <div><dt>Terreno</dt><dd>185,75 m² cada</dd></div>
    </dl>
-   <div class="acoes"><a class="btn" href="casa-nobre.html">Conhecer o residencial</a><a class="btn fio" href="casa-nobre.html#passeio">Abrir tour 3D</a></div>
+   <div class="acoes"><a class="btn" data-entrada-casa-nobre href="casa-nobre.html">Conhecer o residencial</a><a class="btn fio" href="casa-nobre.html#passeio">Abrir tour 3D</a></div>
   </div>
  </article>
  <div class="galeria">
@@ -219,6 +219,13 @@ const msg={'':'Olá! Vim pelo site da AS Empreendimentos e quero agendar uma vis
 document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/5548999674084?text='+encodeURIComponent(msg[a.dataset.wa]||msg['']));
 const topo=document.querySelector('header'),rolar=()=>topo.classList.toggle('rolou',scrollY>30);
 addEventListener('scroll',rolar,{passive:true});rolar();
+
+// Marca somente a navegação normal deste botão; o link continua nativo.
+document.querySelector('[data-entrada-casa-nobre]').addEventListener('click', (evt) => {
+  if (evt.defaultPrevented || evt.button !== 0 || evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { sessionStorage.setItem('as:entrada:casa-nobre', String(Date.now())); } catch {}
+});
 </script>
 </body>
 </html>
