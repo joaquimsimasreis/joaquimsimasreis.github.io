@@ -992,7 +992,7 @@ ${garagem?'vec2 d=pontoTeto-vec2(4.70,pontoTeto.y<17.5?16.50:18.50);':`    vec2 
       vec2 v=eixosTeto.zw*.35;
       vec3 viz=texture2D(lightMap,centro+u).rgb+texture2D(lightMap,centro-u).rgb
               +texture2D(lightMap,centro+v).rgb+texture2D(lightMap,centro-v).rgb;
-      vec3 luzLocal=viz*.25+vec3(.022,.018,.012)*exp(-raio*13.);
+      vec3 luzLocal=viz*.25+vec3(.022,.018,.012)*exp(-raio*13.)*luzAcesa;
       lms=mix(luzLocal,lms,smoothstep(.245,.33,raio));
     }
     ${garagem?`
@@ -2330,24 +2330,32 @@ const LUZ=(()=>{const C='c1',mob=matchMedia('(max-width:820px)').matches||(navig
  let st=0,grp=null,pairs=[],mats=[],want=true,on=false,styleOk=true,expo=1,inK=0,tk=0,sun0=null;const ray=new THREE.Raycaster(),UP=new THREE.Vector3(0,1,0);
  const sunDir=()=>sun.position.clone().sub(sun.target.position).normalize();const sunOk=()=>!sun0||sunDir().dot(sun0)>.995;
  const ui=document.createElement('button');ui.type='button';ui.id='lz';ui.hidden=true;document.body.appendChild(ui);
- const paint=()=>{ui.hidden=st<1||st===3||!styleOk||!roof.visible;if(ui.hidden)return;ui.classList.toggle('on',on);ui.classList.toggle('ld',st===1);
+ const paint=()=>{sw.hidden=!on||!roof.visible;ui.hidden=st<1||st===3||!styleOk||!roof.visible;if(ui.hidden)return;ui.classList.toggle('on',on);ui.classList.toggle('ld',st===1);
   ui.innerHTML=st===1?'<i></i>Carregando luz realista':on?'<i></i>Luz realista':!sunOk()?'<i></i>Luz realista no horário padrão':'<i></i>Luz realista desligada';};
  ui.onclick=()=>{if(st===2){want=!want;paint();}};
  document.getElementById('styles').addEventListener('estilo-pronto',e=>{styleOk=e.detail===0;});
  const TINT={value:new THREE.Color(1,1,1)};window.__lmtint=TINT.value;
+ // interruptor das lâmpadas: a luz do dia e a das lâmpadas são mapas separados, somados no desenho
+ const LAMP={value:null},ACESA={value:1},vidros=[];let luzes=true;
+ const sw=document.createElement('button');sw.type='button';sw.id='lzl';sw.hidden=true;document.body.appendChild(sw);
+ const rotulo=()=>{sw.classList.toggle('on',luzes);sw.setAttribute('aria-pressed',luzes);sw.innerHTML='<i></i>'+(luzes?'Luzes acesas':'Luzes apagadas');};rotulo();
+ const vidro=()=>{if(!vidros.length)scene.traverse(o=>{for(const m of [].concat(o.material||[])){const h=m.emissive&&m.emissive.getHexString();if((h==='fff1d6'||h==='ffd9a0'||m.name==='modern_ceiling_globe')&&!vidros.some(v=>v.m===m))vidros.push({m,i:m.emissiveIntensity});}});
+  for(const v of vidros){if(!luzes){if(v.m.emissiveIntensity>.05){v.i=v.m.emissiveIntensity;v.m.emissiveIntensity=.04;}}else if(v.m.emissiveIntensity===.04)v.m.emissiveIntensity=v.i;}};
+ sw.onclick=()=>{luzes=!luzes;ACESA.value=luzes?1:.14;rotulo();vidro();};
  const patch=m=>{m.onBeforeCompile=sh=>{let b=THREE.ShaderChunk.lights_fragment_begin;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
    if(i>0&&j>i)b=b.slice(0,i)+'IncidentLight directLight;\n'+b.slice(j);b=b.replace(/vec3 irradiance = getAmbientLightIrradiance\( ambientLightColor \);[\s\S]*?#endif\s*#endif/,'vec3 irradiance = vec3( 0.0 );\n#endif');
    let f=THREE.ShaderChunk.lights_fragment_maps;const k=f.indexOf('#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )');
-   f='#if defined( RE_IndirectDiffuse )\n vec3 lms = texture2D( lightMap, vUv2 ).rgb;\n float lmw = smoothstep( 0.05, 0.11, max( lms.r, max( lms.g, lms.b ) ) );\n vec3 lmv = min( pow( mix( vec3( 0.52 ), lms, lmw ), vec3( 2.2 ) ), vec3( 0.996 ) );\n irradiance += lmv / ( 1.0 - lmv ) * lightMapIntensity * PI * lmTint;\n#endif\n'+(k>=0?f.slice(k):'');
-   sh.uniforms.lmTint=TINT;sh.fragmentShader='uniform vec3 lmTint;\n'+sh.fragmentShader.replace('#include <lights_fragment_begin>',b).replace('#include <lights_fragment_maps>',f);};
-  m.customProgramCacheKey=()=>'luz2';return m;};
+   f='#if defined( RE_IndirectDiffuse )\n vec3 lms = texture2D( lightMap, vUv2 ).rgb;\n vec3 lpc = texture2D( lampMap, vUv2 ).rgb;\n float lmw = smoothstep( 0.05, 0.11, max( max( lms.r, max( lms.g, lms.b ) ), max( lpc.r, max( lpc.g, lpc.b ) ) ) );\n vec3 lmv = min( pow( lms, vec3( 2.2 ) ), vec3( 0.996 ) );\n vec3 lpv = min( pow( lpc, vec3( 2.2 ) ), vec3( 0.996 ) );\n vec3 lmt = lmv / ( 1.0 - lmv ) + luzAcesa * vec3( 1.33, 1.43, 1.57 ) * lpv / ( 1.0 - lpv );\n irradiance += mix( vec3( 0.31 ), lmt, lmw ) * lightMapIntensity * PI * lmTint;\n#endif\n'+(k>=0?f.slice(k):'');
+   sh.uniforms.lmTint=TINT;sh.uniforms.lampMap=LAMP;sh.uniforms.luzAcesa=ACESA;sh.fragmentShader='uniform vec3 lmTint;\nuniform sampler2D lampMap;\nuniform float luzAcesa;\n'+sh.fragmentShader.replace('#include <lights_fragment_begin>',b).replace('#include <lights_fragment_maps>',f);};
+  m.customProgramCacheKey=()=>'luz3';return m;};
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
   Promise.all([modelosProntos,THREE.DRACOLoader?0:ld('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js'),Promise.allSettled(Object.values(typeof GLC==='object'?GLC:{}))]).then(()=>{
    const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');const gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
-   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'-v2.webp?v=1',r,undefined,j));
+   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'-v3.webp?v=1',r,undefined,j));
+   const lampada=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lamp'+(mob?'-m':'')+'-v3.webp?v=1',r,undefined,j));
    const a=mob?recorteLuzSala.movel:recorteLuzSala.desktop;
-   const recorte=new Promise(resolve=>new THREE.TextureLoader().load('../luz/'+a.arquivo,resolve,undefined,()=>resolve(null)));
-   return Promise.all([carregarGlb(gl,'../luz/'+C+'.glb?v=mapas-compactos-1'),tex,recorte]);}).then(([g,t,sala])=>{t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());
+   const recorte=null;
+   return Promise.all([carregarGlb(gl,'../luz/'+C+'.glb?v=mapas-compactos-1'),tex,recorte,lampada]);}).then(([g,t,sala,lp])=>{lp.flipY=false;lp.encoding=THREE.LinearEncoding;lp.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());LAMP.value=lp;t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());
    if(sala){sala.flipY=false;sala.encoding=THREE.LinearEncoding;
     sala.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());}
    grp=g.scene;grp.visible=false;grp.userData.luz=1;grp.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.updateMatrix();o.userData.lmt=t;
@@ -2460,7 +2468,7 @@ function separarFaces(lista){
    if(tk%6===0){ray.set(cam.position,UP);ray.far=9;const h=mode==='eye'?ray.intersectObject(grp,true):[];inK+=((h.length?1:0)-inK)*.35;}
    let f=1;if(mode==='eye'){f=exposicaoVizinha(cam.position.x/S,cam.position.z/S,window.__expr||EXPR);}
    const tg=(window.__lmex||.95)*(1+inK*(f*(window.__lmin||1)-1));expo+=(tg-expo)*(1-Math.exp(-2.5*Math.min(.05,dt)));R.toneMappingExposure=expo;}
-  if(tk%20===0)paint();};})();
+  if(tk%20===0){paint();if(!luzes)vidro();}};})();
 window.__luz=LUZ;
 /* vista realista 360° (render do Blender) em cada parada do tour — 08/12 */
 const PANO=(()=>{const C='c1',mob=matchMedia('(max-width:820px)').matches||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);
@@ -3043,6 +3051,8 @@ html,body,button,input,select{font-family:"Archivo",system-ui,sans-serif}
 <style id="luz">
 #lz{position:fixed;right:14px;bottom:86px;z-index:7;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(244,241,235,.18);
  background:rgba(23,32,26,.84);color:#f4f1eb;font:500 13px/1 "Archivo",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+#lzl{position:fixed;right:14px;bottom:134px;z-index:7;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(244,241,235,.18);background:rgba(27,31,32,.86);color:#f4f1eb;font:inherit;font-size:13px;cursor:pointer}#lzl[hidden]{display:none}#lzl i{width:8px;height:8px;border-radius:50%;background:rgba(244,241,235,.35)}#lzl.on i{background:#ffd9a0;box-shadow:0 0 0 4px rgba(255,217,160,.22)}@media (max-width:620px){#lzl{bottom:auto;top:112px;right:10px;font-size:12px;padding:8px 12px}}
+html body #lzl{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:156px;height:40px;padding:0 12px;right:20px;top:176px;bottom:auto;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.86);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(12px)}html body #lzl[hidden]{display:none}@media (max-width:620px){html body #lzl{width:150px;height:44px;right:10px;top:166px}}
 #lz[hidden]{display:none}#lz i{width:8px;height:8px;border-radius:50%;background:rgba(244,241,235,.35)}#lz.on i{background:#c2d68f;box-shadow:0 0 0 4px rgba(194,214,143,.2)}
 #lz.ld i{animation:lzp 1s ease-in-out infinite alternate}@keyframes lzp{to{opacity:.2}}
 @media (max-width:620px){#lz{bottom:auto;top:62px;right:10px;font-size:12px;padding:8px 12px}}
