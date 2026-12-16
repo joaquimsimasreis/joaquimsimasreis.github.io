@@ -412,7 +412,7 @@ body #card #reabrir-painel:hover {background:#ffffff18}
     <noscript><p>Ative o JavaScript para trocar de cômodo e abrir o tour.</p></noscript>
     <div class="entrada-acoes">
       <button id="entrada-fotos" class="entrada-primaria" type="button">Explorar por fotos</button>
-      <label>Cômodos <select id="entrada-comodo"><option value="fachada">Fachada</option><option value="jardim">Jardim e entrada</option><option value="garagem">Garagem</option><option value="sala">Sala de estar e jantar</option><option value="cozinha">Cozinha</option><option value="quarto">Quarto</option><option value="suite">Suíte</option><option value="banho-quarto">Banheiro do quarto</option><option value="banho-suite">Banheiro da suíte</option><option value="lavabo">Lavabo</option><option value="gourmet">Gourmet / Serviço</option></select></label>
+      <label>Cômodos <select id="entrada-comodo"><option value="fachada">Fachada</option><option value="jardim">Jardim e entrada</option><option value="garagem">Garagem</option><option value="sala">Sala de estar e jantar</option><option value="cozinha">Cozinha</option><option value="quarto">Suíte 2</option><option value="suite">Suíte 1</option><option value="banho-quarto">Banheiro da suíte 2</option><option value="banho-suite">Banheiro da suíte 1</option><option value="lavabo">Lavabo</option><option value="gourmet">Gourmet / Serviço</option></select></label>
       <a href="../unidades/casa-2/#galeria">Abrir galeria</a>
       <a href="https://wa.me/5548999674084?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%202%20do%20Residencial%20Casa%20Nobre.">Agendar visita</a>
       <button id="entrada-repetir" type="button" hidden>Tentar de novo</button>
@@ -2220,11 +2220,11 @@ const STOPS=[
  {n:'Garagem',a:'15,64',c:[470,1750],e:[640,2200],ez:170,l:[380,1600],lz:110,d:'Coberta, 3,52 × 4,52 m. Portão deslizante na frente e porta (90 cm) direto para a sala.'},
  {n:'Sala de estar e jantar',a:'13,76',c:[140,1560],e:[250,1740],l:[110,1320],lz:95,d:'Pé-direito duplo (4,45 m). Vidro fixo de 1,30 m do chão ao alto e porta para a garagem.'},
  {n:'Cozinha',a:'9,75',c:[120,1000],e:[215,1290],l:[20,760],lz:100,d:'Integrada à sala. Porta de correr (90 cm) para o gourmet e passagem para os quartos.'},
- {n:'Corredor',a:'1,15',e:[300,1085],l:[300,880],lz:120,tour:false,d:'Liga a cozinha à suíte e ao quarto.'},
- {n:'Quarto',a:'9,64',c:[440,1360],e:[420,1300],ez:165,l:[520,1500],lz:75,d:'Porta (80 cm), janela (1,40 × 1,20 m).'},
- {n:'Banheiro do quarto',a:'3,84',c:[500,1120],e:[370,1052],l:[610,1185],lz:75,d:'Porta (70 cm) e janela (40 × 60 cm). Box de vidro.'},
- {n:'Suíte',a:'11,24',c:[400,700],e:[345,578],ez:160,l:[455,800],lz:60,d:'Porta (80 cm) e janela (1,65 × 1,20 m) voltada para o quintal.'},
- {n:'Banheiro da suíte',a:'3,84',c:[500,958],e:[372,1025],l:[627,890],lz:90,d:'Porta (70 cm) e janela (40 × 60 cm). Box de vidro.'},
+ {n:'Corredor',a:'1,15',e:[300,1085],l:[300,880],lz:120,tour:false,d:'Liga a cozinha às duas suítes.'},
+ {n:'Suíte 2',a:'9,64',c:[440,1360],e:[420,1300],ez:165,l:[520,1500],lz:75,d:'Porta (80 cm), janela (1,40 × 1,20 m).'},
+ {n:'Banheiro da suíte 2',a:'3,84',c:[500,1120],e:[370,1052],l:[610,1185],lz:75,d:'Porta (70 cm) e janela (40 × 60 cm). Box de vidro.'},
+ {n:'Suíte 1',a:'11,24',c:[400,700],e:[345,578],ez:160,l:[455,800],lz:60,d:'Porta (80 cm) e janela (1,65 × 1,20 m) voltada para o quintal.'},
+ {n:'Banheiro da suíte 1',a:'3,84',c:[500,958],e:[372,1025],l:[627,890],lz:90,d:'Porta (70 cm) e janela (40 × 60 cm). Box de vidro.'},
  {n:'Lavabo',a:'1,80',c:[62,624],e:[110,692],l:[20,575],lz:100,d:'Porta (70 cm) e janela (60 × 60 cm).'},
  {n:'Gourmet / Serviço',a:'15,10',c:[125,300],e:[240,525],l:[30,50],lz:100,d:'Churrasqueira, pia, cooktop e tanque, aberto para o quintal.'},
  {n:'Quintal',c:[530,295],e:[720,520],ez:165,l:[420,180],lz:40,d:'Área externa nos fundos da casa.'}
@@ -2623,7 +2623,7 @@ const REEL=(()=>{let G=null,top=null,t0=performance.now(),k=0;const pin=()=>docu
   const vis=on&&v.z<1&&Math.abs(v.x)<.95&&v.y<.95&&v.y>-.6;P.classList.toggle('on',vis);
   if(vis){P.style.left=(r.left+(v.x+1)/2*r.width)+'px';P.style.top=(r.top+(1-v.y)/2*r.height)+'px';}}
  return{tick};})();
-const percurso = ["Jardim e entrada", "Sala de estar e jantar", "Cozinha", "Suíte"]
+const percurso = ["Jardim e entrada", "Sala de estar e jantar", "Cozinha", "Suíte 1"]
  .map(nome => TOUR.find(s => s.n === nome)).filter(Boolean);
 let paradasVisiveis=TOUR;
 let guiadoPorEtapas=false;
@@ -3081,7 +3081,7 @@ const dock=$('.dock');if(dock){const mk=(lb,els)=>{const w=document.createElemen
 const h=$('#hint');if(h){const g=()=>h.classList.add('gone');setTimeout(g,7000);$('#c').addEventListener('pointerdown',g,{once:true});}
 /* foto realista (render) do cômodo atual */
 const lbx=$('#lbx'),cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
- const cur=()=>({"Fachada": "fachada", "Jardim e entrada": "jardim", "Garagem": "garagem", "Sala de estar e jantar": "sala", "Cozinha": "cozinha", "Quarto": "quarto", "Suíte": "suite", "Banheiro do quarto": "banho-quarto", "Banheiro da suíte": "banho-suite", "Lavabo": "lavabo", "Gourmet / Serviço": "gourmet"})[$('#ch').textContent] || null;
+ const cur=()=>({"Fachada": "fachada", "Jardim e entrada": "jardim", "Garagem": "garagem", "Sala de estar e jantar": "sala", "Cozinha": "cozinha", "Suíte 2": "quarto", "Suíte 1": "suite", "Banheiro da suíte 2": "banho-quarto", "Banheiro da suíte 1": "banho-suite", "Lavabo": "lavabo", "Gourmet / Serviço": "gourmet"})[$('#ch').textContent] || null;
  const src=i=>'../img/fotos/c2-'+i+'.jpg?v=render-8824';
  const chk=()=>{b.hidden=!cur();};
  new MutationObserver(chk).observe($('#ch'),{childList:true,characterData:true,subtree:true});

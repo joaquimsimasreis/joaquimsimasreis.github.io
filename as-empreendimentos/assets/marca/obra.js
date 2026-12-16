@@ -7,7 +7,7 @@
     whats: '5548999674084',
     casas: {
       1: { nome: 'Casa 1', fotos: [['c1-fachada', 'Fachada'], ['c1-jardim', 'Entrada e jardim'], ['c1-garagem', 'Garagem coberta'], ['c1-sala', 'Sala'], ['c1-cozinha', 'Cozinha'], ['c1-suite', 'Suíte'], ['c1-quarto1', 'Quarto'], ['c1-quarto2', 'Quarto'], ['c1-banheiro', 'Banheiro']] },
-      2: { nome: 'Casa 2', fotos: [['c2-fachada', 'Fachada'], ['c2-jardim', 'Entrada e jardim'], ['c2-gourmet', 'Espaço gourmet'], ['c2-sala', 'Sala'], ['c2-cozinha', 'Cozinha'], ['c2-suite', 'Suíte'], ['c2-quarto', 'Quarto'], ['c2-banho-suite', 'Banheiro da suíte'], ['c2-garagem', 'Garagem coberta']] }
+      2: { nome: 'Casa 2', fotos: [['c2-fachada', 'Fachada'], ['c2-jardim', 'Entrada e jardim'], ['c2-gourmet', 'Espaço gourmet'], ['c2-sala', 'Sala'], ['c2-cozinha', 'Cozinha'], ['c2-suite', 'Suíte 1'], ['c2-quarto', 'Suíte 2'], ['c2-banho-suite', 'Banheiro da suíte 1'], ['c2-garagem', 'Garagem coberta']] }
     }
   };
 
