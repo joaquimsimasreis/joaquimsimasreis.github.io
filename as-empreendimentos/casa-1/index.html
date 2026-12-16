@@ -433,7 +433,7 @@ body #card #reabrir-painel:hover {background:#ffffff18}
     document.addEventListener('DOMContentLoaded', () => {
       const ficha = '../unidades/casa-' + entrada.dataset.casa + '/';
       document.querySelectorAll('a[href="' + ficha + '"]').forEach(link => {
-        link.href = '../#casas';
+        link.href = '../casa-nobre.html#casas';
         link.addEventListener('click', e => {
           if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
           try { sessionStorage.setItem('cn-volta', entrada.dataset.casa); } catch (_) {}
