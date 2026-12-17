@@ -2339,9 +2339,9 @@ const LUZ=(()=>{const C='c1',mob=matchMedia('(max-width:820px)').matches||(navig
  const LAMP={value:null},ACESA={value:1},vidros=[];let luzes=true;
  const sw=document.createElement('button');sw.type='button';sw.id='lzl';sw.hidden=true;document.body.appendChild(sw);
  const rotulo=()=>{sw.classList.toggle('on',luzes);sw.setAttribute('aria-pressed',luzes);sw.innerHTML='<i></i>'+(luzes?'Luzes acesas':'Luzes apagadas');};rotulo();
- const vidro=()=>{if(!vidros.length)scene.traverse(o=>{for(const m of [].concat(o.material||[])){const h=m.emissive&&m.emissive.getHexString();if((h==='fff1d6'||h==='ffd9a0'||m.name==='modern_ceiling_globe')&&!vidros.some(v=>v.m===m))vidros.push({m,i:m.emissiveIntensity});}});
-  for(const v of vidros){if(!luzes){if(v.m.emissiveIntensity>.05){v.i=v.m.emissiveIntensity;v.m.emissiveIntensity=.04;}}else if(v.m.emissiveIntensity===.04)v.m.emissiveIntensity=v.i;}};
- sw.onclick=()=>{luzes=!luzes;ACESA.value=luzes?1:.14;rotulo();vidro();};
+ const vidro=()=>{if(!vidros.length)scene.traverse(o=>{for(const m of [].concat(o.material||[])){const h=m.emissive&&m.emissive.getHexString();if((['fff1d6','ffd9a0','ffac4a','ffce8a','ffdca0','fff0c8'].includes(h)||m.name==='modern_ceiling_globe')&&!vidros.some(v=>v.m===m))vidros.push({m,i:m.emissiveIntensity});}});
+  for(const v of vidros){if(!luzes){if(v.m.emissiveIntensity>0){v.i=v.m.emissiveIntensity;v.m.emissiveIntensity=0;}}else if(v.m.emissiveIntensity===0)v.m.emissiveIntensity=v.i;}};
+ sw.onclick=()=>{luzes=!luzes;ACESA.value=luzes?1:0;rotulo();vidro();};
  const patch=m=>{m.onBeforeCompile=sh=>{let b=THREE.ShaderChunk.lights_fragment_begin;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
    if(i>0&&j>i)b=b.slice(0,i)+'IncidentLight directLight;\n'+b.slice(j);b=b.replace(/vec3 irradiance = getAmbientLightIrradiance\( ambientLightColor \);[\s\S]*?#endif\s*#endif/,'vec3 irradiance = vec3( 0.0 );\n#endif');
    let f=THREE.ShaderChunk.lights_fragment_maps;const k=f.indexOf('#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )');
