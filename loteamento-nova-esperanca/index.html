@@ -31,7 +31,7 @@ button.btn{display:flex;align-items:center;justify-content:center;min-height:44p
 .card[hidden]{display:none}.card h2{font-size:18px}.card p{font-size:14px;color:#cfdac4;margin:4px 0 10px}
 .card>button{position:absolute;right:6px;top:6px;width:40px;height:40px;background:none;border:0;color:#eef3e8;font-size:22px}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:#a9c878;color:#10170f;font-weight:700;text-decoration:none;padding:0 14px}
-.acoes{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:380px;margin:auto;padding:6px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.acoes{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:380px;margin:auto;padding:6px;border-radius:12px;display:grid;grid-template-columns:1fr;gap:6px}
 .acoes a{font-size:14px;padding:0 6px;text-align:center}.acoes a.fio{background:none;color:#eef3e8;border:1px solid #a9c878}
 canvas{transition:transform 9s cubic-bezier(.1,.7,.3,1)}
 body.indo canvas{pointer-events:none}body.indo header,body.indo .acoes{opacity:0;pointer-events:none;transition:opacity .5s}
@@ -50,8 +50,6 @@ body.mergulho #veu{opacity:1;transition:opacity .65s ease-in}
 <div id="veu" aria-hidden="true"></div>
 <div id="aviso" hidden role="status">Entrando na casa…</div>
 <nav class="acoes">
-<a class="btn fio" href="#" id="ex">Exclusive</a>
-<a class="btn fio" href="#" id="cn">Casa Nobre</a>
 <button type="button" class="btn" id="contato">Corretores</button>
 </nav>
 <script src="../as-empreendimentos/assets/vendor/three-r128.min.js"></script>
@@ -94,7 +92,7 @@ const PLANILHA='https://docs.google.com/spreadsheets/d/e/2PACX-1vSGyVaOgioepQhtq
 let DADOS=window.DADOS||{lotes:{},corretores:[{nome:'AS Empreendimentos',fone:'5548999674084',mostra:'(48) 99967-4084'}]};
 const CORES={'Disponível':'#8fd11f','Reservado':'#e8a33d','Vendido':'#8f948c','Com casa':'#b3c48a'};
 const AREAS={"L01":"456,27","L02":"371,50","L03":"371,50","L04":"371,50","L05":"371,88","L06":"371,25","L07":"371,25","L08":"360,53","L09":"377,50","L10":"377,50","01":"464,45","02":"371,54","03":"371,54","04":"371,54","05":"371,90","06":"371,25","07":"371,25","08":"360,53","09":"376,74","O01":"520,10","O02":"360,51","O03":"364,44","O04":"361,14","O05":"362,85","O06":"360,68","O07":"360,00","O08":"362,34","O09":"360,01","O10":"438,54"};
-const COM_CASA=['L03','L04'];  // Exclusive e Casa Nobre
+const COM_CASA=[];  // nenhum lote tem obra pronta no mapa: todos seguem a planilha
 const LOTES={};
 // linhas de lotes, da esquerda para a direita no mapa e de cima para baixo: A (outro lado da Rua Projetada), B (Quadra A), C (frente da Rua Etelvino)
 const NOME={};for(let i=1;i<=10;i++){const d=String(i).padStart(2,'0');NOME['O'+d]='A'+i;NOME['L'+d]='C'+i;if(i<=8)NOME[d]='B'+i;}NOME['09']='C11';
@@ -196,37 +194,6 @@ function marca(nome,[x,z],alt,info,tours){obra.updateMatrixWorld();
  obra.traverse(o=>{if(o.isMesh){o.userData=o.position.x===0&&o.position.z===0?{piso:dados}:dados[o.position.z>0?0:1];picks.push(o);}});
  [3.7,-3.7].forEach((lz,i)=>{const v=obra.localToWorld(new THREE.Vector3(3,0,lz)),s=texto('Casa '+(i+1)+'  ›',v.x,7.5,v.z,2.3,'rgba(14,22,18,.92)');s.userData={...dados[i]};picks.push(s);perto.push(s);});const s=texto(nome+'  ›',x,alt,z,4.2,'rgba(70,104,34,.96)');s.userData={...info};picks.push(s);return {x,z,info};}
 
-const pe=encaixa('L03');bloco(0,0,0,26,.4,14.8,'#d9d5cc');
-[[3.7,'#4a4c50','#8d8c88','#35363a'],[-3.7,'#e8e4da','#f2efe8','#b79a78']].forEach(([z,corpo,marquise,alto])=>{
- bloco(-4,.4,z,13,3.2,6.6,'#eeebe3');                 // casa
- bloco(-4,3.6,z,13.4,.35,7,corpo);                    // platibanda
- bloco(3,.4,z+1.6,2,5.2,3,alto);                      // volume alto da entrada
- bloco(4.05,1,z+1.6,.1,4,1.6,'#86a9bd');              // vidro
- bloco(5.4,3.1,z-.9,5.6,.55,4.6,marquise);            // cobertura da garagem
- bloco(7.9,.4,z-2.9,.25,2.7,.25,corpo);
- carro(z-.9,'#2c3e52');
- bloco(9.6,.4,z+1.8,4,.15,2.4,'#7fa35c');             // jardim
- for(let k=-3;k<=3;k+=.75)bloco(12.8,.4,z+k,.15,1.7,.22,'#2f3134');  // portão
-});
-const exclusive=marca('Residencial Exclusive',pe,12,{t:'Residencial Exclusive',d:'Duas casas prontas: Casa 01 com 2 quartos + 1 suíte e Casa 02 com 1 quarto + 1 suíte.',url:'../as-empreendimentos/exclusive.html'},['exclusive/casa-01','exclusive/casa-02']);
-
-const pn=encaixa('L04');bloco(0,0,0,26,.4,14.8,'#dcd9d2');
-// Casa 1 à esquerda, Casa 2 (ripado de madeira) à direita, como nas fachadas
-[[3.7,0],[-3.7,1]].forEach(([z,dois])=>{
- bloco(-4,.4,z,13,3.4,6.6,'#e9e7e2');                  // casa
- bloco(-4,3.8,z,13.4,.5,7,'#cfccc6');                  // platibanda
- bloco(3,.4,z+1.7,1.8,5.6,2.8,'#f4f2ee');              // pórtico alto
- bloco(3.95,.6,z+1.7,.1,4.6,1.5,dois?'#9a6238':'#7f9db0'); // ripado ou vidro
- [-1,1].forEach(k=>bloco(4,.6,z+1.7+k*1.15,.12,4.8,.14,'#ffd27a')); // fitas de LED
- bloco(6,3.2,z-1,6.4,.7,4.6,'#f4f2ee');                // marquise da garagem
- bloco(9.25,3.45,z-1,.08,.14,4.4,'#ffd27a');
- carro(z-1,dois?'#eeeeee':'#23262b');
- bloco(10,.4,z+1.9,4.6,.15,2.4,'#6f9a4c');             // jardim
- [8.6,10,11.4].forEach(x=>bloco(x,.55,z+1.9,1,.08,1.1,'#d6d3cc')); // passos
- bloco(12.8,.4,z+3.55,.3,1.9,.2,'#e2e0da');
-});
-const nobre=marca('Residencial Casa Nobre',pn,20,{t:'Residencial Casa Nobre',d:'Duas casas: Casa 1 com 2 quartos + 1 suíte e Casa 2 com 2 suítes.',url:'../as-empreendimentos/casa-nobre.html'},['casa-1','casa-2']);
-
 // cartão
 const card=document.getElementById('card'),h=card.querySelector('h2'),p=card.querySelector('p'),a=card.querySelector('a.btn');
 const lista=document.getElementById('corretores');
@@ -272,9 +239,6 @@ function entra(u){if(dentro)return;card.hidden=true;pinta(null);
 function sai(){const d=dentro;if(!d)return;dentro=null;clearInterval(d.timer);d.f.remove();document.getElementById('aviso').hidden=true;
  dentro=null;document.body.classList.remove('indo','mergulho');el0.style.transform='';({dist,el,az}=d.de);alvo.set(d.de.x,0,d.de.z);draw();}
 addEventListener('popstate',sai);
-const vai=o=>e=>{e.preventDefault();pinta(null);alvo.set(o.x,0,o.z);dist=70;el=.62;az=1.25;mostra(o.info);draw();};
-document.getElementById('ex').onclick=vai(exclusive);document.getElementById('cn').onclick=vai(nobre);
-
 // câmera: arrastar gira, dois dedos ou rolagem aproximam
 const alvo=new THREE.Vector3(0,0,0);let az=.55,el=.85,dist=0;const el0=R.domElement,ptr=new Map();let ini=null,d0=0;
 function draw(){cam.position.set(alvo.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),alvo.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(alvo);const k=Math.min(1,Math.max(.38,dist/240));scene.children.forEach(s=>{if(s.isSprite){const b=s.userData.b||(s.userData.b=s.scale.clone());s.scale.set(b.x*k,b.y*k,1);}});scene.children.forEach(s=>{if(s.isSprite)s.visible=!dentro&&(!perto.includes(s)||dist<130);});R.render(scene,cam);}
