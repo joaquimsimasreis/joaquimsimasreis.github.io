@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mapa 3D (teste) · Loteamento Nova Esperança</title>
+<meta name="description" content="Mapa 3D em teste do Loteamento Nova Esperança, em Canelinha, SC, com o Residencial Exclusive.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfe3ee;font:15px/1.4 system-ui,sans-serif;color:#eef3e8}
+canvas{display:block;touch-action:none}
+header,.card,.acoes{position:fixed;background:rgba(14,22,18,.92);border:1px solid rgba(194,214,143,.28)}
+header{left:12px;top:calc(12px + env(safe-area-inset-top));padding:10px 14px;border-radius:10px;max-width:min(330px,calc(100% - 24px))}
+header b{display:block;font-size:16px}header span{font-size:13px;color:#b9c6ae}
+.card{left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:380px;margin:auto;padding:14px;border-radius:12px}
+.card[hidden]{display:none}.card h2{font-size:18px}.card p{font-size:14px;color:#cfdac4;margin:4px 0 10px}
+.card button{position:absolute;right:6px;top:6px;width:40px;height:40px;background:none;border:0;color:#eef3e8;font-size:22px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:#a9c878;color:#10170f;font-weight:700;text-decoration:none;padding:0 14px}
+.acoes{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:380px;margin:auto;padding:6px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.acoes a{font-size:14px}.acoes a.fio{background:none;color:#eef3e8;border:1px solid #a9c878}
+</style>
+</head>
+<body>
+<header><b>Loteamento Nova Esperança</b><span>Centro, Canelinha/SC · mapa 3D em teste, ilustrativo. Toque na obra ou em um lote.</span></header>
+<div class="card" id="card" hidden><button type="button" aria-label="Fechar">×</button><h2></h2><p></p><a class="btn"></a></div>
+<nav class="acoes">
+<a class="btn fio" href="#" id="obra">Ver a obra</a>
+<a class="btn" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Vi%20o%20mapa%20do%20Loteamento%20Nova%20Esperan%C3%A7a%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<script src="../as-empreendimentos/assets/vendor/three-r128.min.js"></script>
+<script>
+// coordenadas em pixels da planta (9,5 px = 1 m); norte para cima
+const S=9.5,CX=520,CY=950,P=([x,y])=>new THREE.Vector2((x-CX)/S,(CY-y)/S);
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;
+document.body.appendChild(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#cfe3ee');scene.fog=new THREE.Fog('#cfe3ee',320,620);
+const cam=new THREE.PerspectiveCamera(40,1,1,900);
+scene.add(new THREE.HemisphereLight('#ffffff','#7c8a63',.75));
+const sun=new THREE.DirectionalLight('#fff0d6',.85);sun.position.set(60,110,40);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:120,bottom:-120,near:10,far:300});sun.shadow.bias=-.0006;scene.add(sun);
+const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.9}));
+const picks=[];
+function chapa(pts,cor,h,y=0){const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(P)),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);
+ const m=new THREE.Mesh(g,M(cor));m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function linha(pts,cor,y){const g=new THREE.BufferGeometry().setFromPoints([...pts,pts[0]].map(p=>{const v=P(p);return new THREE.Vector3(v.x,y,-v.y);}));scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:cor})));}
+function texto(t,x,y,z,alt=3,fundo='rgba(14,22,18,.85)'){const c=document.createElement('canvas'),k=c.getContext('2d');k.font='700 56px system-ui';
+ c.width=Math.ceil(k.measureText(t).width)+48;c.height=84;k.font='700 56px system-ui';k.fillStyle=fundo;k.fillRect(0,0,c.width,c.height);k.fillStyle='#fff';k.textBaseline='middle';k.fillText(t,24,45);
+ const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,fog:false}));
+ s.scale.set(alt*c.width/c.height,alt,1);s.position.set(x,y,z);s.renderOrder=9;scene.add(s);return s;}
+const em=([x,y])=>[(x-CX)/S,(y-CY)/S];
+function rotulo(t,px,h,alt,fundo){const [x,z]=em(px);return texto(t,x,h,z,alt,fundo);}
+
+// terreno e ruas
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(900,900),M('#93a672'));chao.rotation.x=-Math.PI/2;chao.position.y=-.05;chao.receiveShadow=true;scene.add(chao);
+chapa([[152,75],[1090,205],[1072,285],[140,150]],'#5d6063',.12);                       // Rua Antônio Valle
+chapa([[975,205],[1080,65],[860,1920],[765,1920]],'#5d6063',.14);                      // Rua Etelvino Leal Nunes
+const via=[[318,128],[500,155],[482,175],[456,328],[296,1530],[338,1580],[338,1645],[300,1700],[231,1728],[176,1700],[148,1630],[342,159]];
+chapa(via,'#cfc9bc',.16);
+chapa([[370,135],[470,150],[266,1575],[300,1610],[298,1655],[262,1690],[220,1692],[190,1665],[182,1625],[196,1590]],'#5d6063',.2); // pista da rua nova
+rotulo('Rua Antônio Valle',[840,190],4,3.4);rotulo('Rua Etelvino Leal Nunes',[935,900],4,3.4);rotulo('Rua Projetada A',[290,900],4,3.4);
+
+// lotes
+const O=[[456,328],[437,468],[418,608],[399,749],[381,889],[362,1029],[343,1169],[325,1305],[308,1441]];
+const E=[[691,360],[672,500],[653,640],[635,780],[616,920],[598,1060],[579,1200],[561,1336],[542,1478]];
+const lotes=[[[[482,153],[545,160],[714,185],E[0],O[0]],'464,45']];
+['371,54','371,54','371,54','371,90','371,25','371,25','360,53'].forEach((a,i)=>lotes.push([[O[i],E[i],E[i+1],O[i+1]],a]));
+lotes.push([[[523,1620],[759,1652],[740,1795],[505,1762]],'376,74']);
+lotes.forEach(([pts,area],i)=>{const m=chapa(pts,i%2?'#b9c98f':'#c6d49c',.3);linha(pts,'#ffffff',.34);
+ m.userData={t:'Lote '+(i+1)+' · Indisponível',d:'Quadra A · '+area+' m² no projeto urbanístico.',livre:1};picks.push(m);
+ const c=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);rotulo(String(i+1),c,2.2,3.2);});
+const inst=chapa([O[7],E[7],E[8],O[8]],'#e2bd8d',.3);inst.userData={t:'Área institucional',d:'360,00 m² reservados no projeto.'};picks.push(inst);
+const verde=chapa([O[8],E[8],[523,1620],[505,1762],[457,1756],[335,1739],[231,1728],[300,1700],[338,1645],[338,1580],[296,1530]],'#6f9a52',.3);
+verde.userData={t:'Área verde',d:'689,64 m² no projeto.'};picks.push(verde);
+rotulo('Área verde',[400,1620],3,2.6,'rgba(52,90,40,.9)');
+
+// frentes para a Rua Etelvino (terrenos vizinhos aos lotes)
+const rua=y=>975-(y-235)*.124;
+const F=[[714,185],...E,[523,1620]];
+for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1],am=[rua(a[1]+32),a[1]+32],bm=[rua(b[1]+32),b[1]+32];const pts=[a,am,bm,b];const m=chapa(pts,'#a9b78a',.22);linha(pts,'#e9eddf',.26);if(i!==2){m.userData={t:'Terreno · Indisponível',d:'Frente para a Rua Etelvino Leal Nunes, sem obra no mapa.',livre:1};picks.push(m);}}
+
+// vegetação
+const tronco=new THREE.CylinderGeometry(.25,.35,2,6),copa=new THREE.IcosahedronGeometry(1.8,1);
+function arvore(px,k=1){const [x,z]=em(px),g=new THREE.Group(),t=new THREE.Mesh(tronco,M('#6d4c33')),c=new THREE.Mesh(copa,M(k>1?'#3f6b34':'#4f8040'));t.position.y=1;c.position.y=3.2;t.castShadow=c.castShadow=true;g.add(t,c);g.position.set(x,0,z);g.scale.setScalar(k);scene.add(g);}
+[[360,1560],[430,1545],[490,1570],[370,1700],[440,1690],[480,1640],[300,1735],[410,1630],[455,1720]].forEach((p,i)=>arvore(p,i%3?1:1.3));
+for(let y=250;y<1500;y+=190)arvore([352-(y-159)*.132,y],.7);
+
+// Residencial Exclusive, no terreno da frente entre V05 e V06 (localização informada)
+const obra=new THREE.Group();
+function bloco(x,y,z,w,h,d,cor){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(cor));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;obra.add(m);return m;}
+// local: +x = frente (rua), z negativo = Casa 02
+bloco(0,0,0,26,.4,14.8,'#d9d5cc');
+[[3.7,'#4a4c50','#8d8c88','#35363a'],[-3.7,'#e8e4da','#f2efe8','#b79a78']].forEach(([z,corpo,marquise,alto])=>{
+ bloco(-4,.4,z,13,3.2,6.6,'#eeebe3');                 // casa
+ bloco(-4,3.6,z,13.4,.35,7,corpo);                    // platibanda
+ bloco(3,.4,z+1.6,2,5.2,3,alto);                      // volume alto da entrada
+ bloco(4.05,1,z+1.6,.1,4,1.6,'#86a9bd');              // vidro
+ bloco(5.4,3.1,z-.9,5.6,.55,4.6,marquise);            // cobertura da garagem
+ bloco(7.9,.4,z-2.9,.25,2.7,.25,corpo);
+ bloco(6,.4,z-.9,4.4,.9,2,'#2c3e52');bloco(5.6,1.3,z-.9,2.4,.7,1.9,'#22303f'); // carro
+ bloco(9.6,.4,z+1.8,4,.15,2.4,'#7fa35c');             // jardim
+ for(let k=-3;k<=3;k+=.75)bloco(12.8,.4,z+k,.15,1.7,.22,'#2f3134');  // portão
+});
+const [ox,oz]=em([(672+rua(540))/2+12,572]);obra.position.set(ox,.2,oz);obra.rotation.y=-.13;scene.add(obra);
+const INFO={t:'Residencial Exclusive',d:'Duas casas prontas: Casa 01 com 2 quartos + 1 suíte e Casa 02 com 1 quarto + 1 suíte.',url:'../as-empreendimentos/exclusive.html'};
+obra.traverse(o=>{if(o.isMesh){o.userData=INFO;picks.push(o);}});
+const pino=texto('Residencial Exclusive  ›',ox,13,oz,4.6,'rgba(70,104,34,.96)');pino.userData={...INFO};picks.push(pino);
+
+// cartão
+const card=document.getElementById('card'),[h,p,a]=card.querySelectorAll('h2,p,a');
+function mostra(u){card.hidden=false;h.textContent=u.t;p.textContent=u.d;a.hidden=!u.url&&!u.wa;a.style.display=a.hidden?'none':'';
+ if(u.url){a.href=u.url;a.textContent='Abrir a obra';a.removeAttribute('target');}
+ else if(u.wa){a.href='https://wa.me/5548999674084?text='+encodeURIComponent('Olá! Quero saber sobre o '+u.t+' do Loteamento Nova Esperança.');a.textContent='Perguntar no WhatsApp';a.target='_blank';}}
+// lote sem obra fica vermelho ao passar o mouse (no celular, ao tocar)
+let aceso=null;
+function pinta(o){o=o&&o.userData.livre?o:null;if(o===aceso)return;if(aceso)aceso.material=aceso.userData.base;aceso=o;if(o){o.userData.base=o.material;o.material=M('#c4382f');}draw();}
+function alvoEm(e){const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);const hit=ray.intersectObjects(picks)[0];return hit?hit.object:null;}
+card.querySelector('button').onclick=()=>{card.hidden=true;pinta(null);};
+document.getElementById('obra').onclick=e=>{e.preventDefault();alvo.set(ox,0,oz);dist=70;el=.62;az=1.25;mostra(INFO);draw();};
+
+// câmera: arrastar gira, dois dedos ou rolagem aproximam
+const alvo=new THREE.Vector3(0,0,0);let az=.55,el=.85,dist=0;const el0=R.domElement,ptr=new Map();let ini=null,d0=0;
+function draw(){cam.position.set(alvo.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),alvo.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(alvo);const k=Math.min(1,Math.max(.38,dist/240));scene.children.forEach(s=>{if(s.isSprite){const b=s.userData.b||(s.userData.b=s.scale.clone());s.scale.set(b.x*k,b.y*k,1);}});R.render(scene,cam);}
+function ajusta(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!dist){const em_pe=cam.aspect<1;dist=em_pe?330:230;if(em_pe)az=.14;}draw();}
+const zoom=f=>{dist=Math.min(420,Math.max(35,dist*f));draw();};
+el0.addEventListener('pointerdown',e=>{el0.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);ini=ptr.size===1?[e.clientX,e.clientY]:null;
+ if(ptr.size===2){const [q,w]=[...ptr.values()];d0=Math.hypot(q[0]-w[0],q[1]-w[1]);}});
+el0.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];ptr.set(e.pointerId,n);
+ if(ptr.size===1){az-=(n[0]-o[0])*.006;el=Math.min(1.45,Math.max(.25,el+(n[1]-o[1])*.004));draw();}
+ else if(ptr.size===2){const [q,w]=[...ptr.values()],d=Math.hypot(q[0]-w[0],q[1]-w[1]);if(d0&&d)zoom(d0/d);d0=d;}});
+const solta=e=>{ptr.delete(e.pointerId);};
+el0.addEventListener('pointerup',e=>{solta(e);if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8)return;ini=null;
+ const o=alvoEm(e);pinta(o);if(o)mostra(o.userData);else card.hidden=true;});
+el0.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||ptr.size)return;const o=alvoEm(e);pinta(o);el0.style.cursor=o?'pointer':'';el0.title=o?o.userData.t:'';});
+el0.addEventListener('pointercancel',solta);
+el0.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9);},{passive:false});
+addEventListener('resize',ajusta);R.shadowMap.needsUpdate=true;ajusta();
+</script>
+</body>
+</html>
