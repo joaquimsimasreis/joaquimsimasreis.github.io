@@ -45,7 +45,7 @@ body.mergulho #veu{opacity:1;transition:opacity .65s ease-in}
 </style>
 </head>
 <body>
-<header><b>Loteamento Nova Esperança</b><span>Centro, Canelinha/SC · 29 lotes. Toque em um lote para falar com um corretor. Mapa ilustrativo.</span></header>
+<header><b>Loteamento Nova Esperança</b><span>Centro, Canelinha/SC · 29 lotes em 3 linhas (A, B e C). Toque em um lote para falar com um corretor. Mapa ilustrativo.</span></header>
 <div class="card" id="card" role="dialog" aria-labelledby="ct" hidden><button type="button" aria-label="Fechar">×</button><h2 id="ct"></h2><p></p><a class="btn"></a><div class="corretores" id="corretores"><h3>Fale com um corretor</h3></div></div>
 <div id="veu" aria-hidden="true"></div>
 <div id="aviso" hidden role="status">Entrando na casa…</div>
@@ -96,12 +96,15 @@ const CORES={'Disponível':'#8fd11f','Reservado':'#e8a33d','Vendido':'#8f948c'};
 const AREAS={"L01":"456,27","L02":"371,50","L03":"371,50","L04":"371,50","L05":"371,88","L06":"371,25","L07":"371,25","L08":"360,53","L09":"377,50","L10":"377,50","01":"464,45","02":"371,54","03":"371,54","04":"371,54","05":"371,90","06":"371,25","07":"371,25","08":"360,53","09":"376,74","O01":"520,10","O02":"360,51","O03":"364,44","O04":"361,14","O05":"362,85","O06":"360,68","O07":"360,00","O08":"362,34","O09":"360,01","O10":"438,54"};
 const COM_CASA=['L03','L04'];  // Exclusive e Casa Nobre
 const LOTES={};
+// linhas de lotes, da esquerda para a direita no mapa e de cima para baixo: A (outro lado da Rua Projetada), B (Quadra A), C (frente da Rua Etelvino)
+const NOME={};for(let i=1;i<=10;i++){const d=String(i).padStart(2,'0');NOME['O'+d]='A'+i;NOME['L'+d]='C'+i;if(i<=8)NOME[d]='B'+i;}NOME['09']='C11';
+const ONDE={A:'Do outro lado da Rua Projetada A.',B:'Quadra A.',C:'Frente para a Rua Etelvino Leal Nunes.'};
 function aplica(m){const u=m.userData,info=DADOS.lotes[u.nome]||{},sit=info.situacao||'Indisponível';
  u.t='Lote '+u.nome+' · '+sit;u.d=(info.area||AREAS[u.k])+' m². '+u.onde;u.quem=info.corretor;
  m.material=M(CORES[sit]||(u.n%2?'#c6d49c':'#b9c98f'));if(u.base)u.base=m.material;}
 Object.keys(AREAS).forEach(k=>{if(COM_CASA.includes(k))return;
- const f=forma(G[k]),n=+k.replace(/\D/g,''),nome=k[0]==='L'?'E'+n:k[0]==='O'?'O'+n:String(n),info=DADOS.lotes[nome]||{},sit=info.situacao||'Indisponível';
- const onde=k[0]==='L'?'Frente para a Rua Etelvino Leal Nunes.':k[0]==='O'?'Do outro lado da Rua Projetada A.':'Quadra A.';
+ const f=forma(G[k]),n=+k.replace(/\D/g,''),nome=NOME[k],info=DADOS.lotes[nome]||{},sit=info.situacao||'Indisponível';
+ const onde=ONDE[nome[0]];
  const m=chapa(f,CORES[sit]||(n%2?'#c6d49c':'#b9c98f'),.3);linha(f,'#ffffff',.34);
  m.userData={lote:'lote '+nome,livre:1,nome,n,onde,k};picks.push(m);LOTES[nome]=m;aplica(m);
  rotulo(nome,meio(f),2.2,3);});
