@@ -127,7 +127,7 @@ document.getElementById('obra').onclick=e=>{e.preventDefault();alvo.set(ox,0,oz)
 // câmera: arrastar gira, dois dedos ou rolagem aproximam
 const alvo=new THREE.Vector3(0,0,0);let az=.55,el=.85,dist=0;const el0=R.domElement,ptr=new Map();let ini=null,d0=0;
 function draw(){cam.position.set(alvo.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),alvo.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(alvo);const k=Math.min(1,Math.max(.38,dist/240));scene.children.forEach(s=>{if(s.isSprite){const b=s.userData.b||(s.userData.b=s.scale.clone());s.scale.set(b.x*k,b.y*k,1);}});R.render(scene,cam);}
-function ajusta(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!dist){const em_pe=cam.aspect<1;dist=em_pe?330:230;if(em_pe)az=.14;}draw();}
+function ajusta(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!dist){const em_pe=cam.aspect<1;dist=em_pe?330:285;if(em_pe)az=.14;}draw();}
 const zoom=f=>{dist=Math.min(420,Math.max(35,dist*f));draw();};
 el0.addEventListener('pointerdown',e=>{el0.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);ini=ptr.size===1?[e.clientX,e.clientY]:null;
  if(ptr.size===2){const [q,w]=[...ptr.values()];d0=Math.hypot(q[0]-w[0],q[1]-w[1]);}});
