@@ -89,16 +89,21 @@ chapa(forma([[-30,-1],[192,-1],[192,-10],[-30,-10]]),'#5d6063',.14);     // Rua 
 chapa(forma(G.rua),'#5d6063',.2);                                        // Rua Projetada A
 rotulo('Rua Antônio Valle',Q([-9,62]),4,3.4);rotulo('Rua Etelvino Leal Nunes',Q([100,-6]),4,3.4);rotulo('Rua Projetada A',Q([75,55.6]),4,3.4);
 
-// lotes: situação, área e corretor vêm de dados.js, gerado pela planilha (planilha-lotes/)
-const DADOS=window.DADOS||{lotes:{},corretores:[{nome:'AS Empreendimentos',fone:'5548999674084',mostra:'(48) 99967-4084'}]};
+// lotes: situação e corretor vêm da Planilha Google (publicada em CSV); dados.js é só a cópia de reserva
+const PLANILHA='https://docs.google.com/spreadsheets/d/e/2PACX-1vSGyVaOgioepQhtqlDGpuNFmLyHEENe4MMF2v5421uU2h2Dv_FCZBtCwOcnlttc47q6uz0QS4Kcwvqd/pub?output=csv';
+let DADOS=window.DADOS||{lotes:{},corretores:[{nome:'AS Empreendimentos',fone:'5548999674084',mostra:'(48) 99967-4084'}]};
 const CORES={'Disponível':'#8fd11f','Reservado':'#e8a33d','Vendido':'#8f948c'};
 const AREAS={"L01":"456,27","L02":"371,50","L03":"371,50","L04":"371,50","L05":"371,88","L06":"371,25","L07":"371,25","L08":"360,53","L09":"377,50","L10":"377,50","01":"464,45","02":"371,54","03":"371,54","04":"371,54","05":"371,90","06":"371,25","07":"371,25","08":"360,53","09":"376,74","O01":"520,10","O02":"360,51","O03":"364,44","O04":"361,14","O05":"362,85","O06":"360,68","O07":"360,00","O08":"362,34","O09":"360,01","O10":"438,54"};
 const COM_CASA=['L03','L04'];  // Exclusive e Casa Nobre
+const LOTES={};
+function aplica(m){const u=m.userData,info=DADOS.lotes[u.nome]||{},sit=info.situacao||'Indisponível';
+ u.t='Lote '+u.nome+' · '+sit;u.d=(info.area||AREAS[u.k])+' m². '+u.onde;u.quem=info.corretor;
+ m.material=M(CORES[sit]||(u.n%2?'#c6d49c':'#b9c98f'));if(u.base)u.base=m.material;}
 Object.keys(AREAS).forEach(k=>{if(COM_CASA.includes(k))return;
  const f=forma(G[k]),n=+k.replace(/\D/g,''),nome=k[0]==='L'?'E'+n:k[0]==='O'?'O'+n:String(n),info=DADOS.lotes[nome]||{},sit=info.situacao||'Indisponível';
  const onde=k[0]==='L'?'Frente para a Rua Etelvino Leal Nunes.':k[0]==='O'?'Do outro lado da Rua Projetada A.':'Quadra A.';
  const m=chapa(f,CORES[sit]||(n%2?'#c6d49c':'#b9c98f'),.3);linha(f,'#ffffff',.34);
- m.userData={t:'Lote '+nome+' · '+sit,d:(info.area||AREAS[k])+' m². '+onde,lote:'lote '+nome,quem:info.corretor,livre:1};picks.push(m);
+ m.userData={lote:'lote '+nome,livre:1,nome,n,onde,k};picks.push(m);LOTES[nome]=m;aplica(m);
  rotulo(nome,meio(f),2.2,3);});
 const inst=chapa(forma(G.institucional),'#e2bd8d',.3);inst.userData={t:'Área institucional',d:'360,00 m² reservados no projeto.'};picks.push(inst);
 const verde=chapa(forma(G.verde),'#6f9a52',.3);verde.userData={t:'Área verde',d:'689,64 m² no projeto.'};picks.push(verde);
@@ -224,9 +229,24 @@ el0.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||ptr.size)retu
 el0.addEventListener('pointercancel',solta);
 el0.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9);},{passive:false});
 addEventListener('resize',ajusta);
-// no computador, o mapa se recarrega sozinho quando a planilha muda
-if(location.protocol==='file:'||location.hostname==='127.0.0.1')setInterval(()=>{const e=document.createElement('script');e.src='dados.js?t='+Date.now();
- e.onload=()=>{e.remove();if(JSON.stringify(window.DADOS)!==JSON.stringify(DADOS))location.reload();};e.onerror=()=>e.remove();document.head.appendChild(e);},2000);
+// lê a Planilha Google ao abrir e a cada minuto; se falhar, fica com a cópia de reserva (dados.js)
+function csv(t){const L=[];let l=[],c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];
+ if(q){if(h==='"'&&t[i+1]==='"'){c+='"';i++;}else if(h==='"')q=false;else c+=h;}
+ else if(h==='"')q=true;else if(h===','){l.push(c);c='';}else if(h==='\n'||h==='\r'){if(h==='\r'&&t[i+1]==='\n')i++;l.push(c);L.push(l);l=[];c='';}else c+=h;}
+ if(c||l.length){l.push(c);L.push(l);}return L;}
+const SIT=['Disponível','Reservado','Vendido','Indisponível'];
+function daPlanilha(t){const L=csv(t).slice(1),corretores=[],lotes={};
+ L.forEach(l=>{const nome=(l[4]||'').trim();let f=(l[5]||'').replace(/\D/g,'');if(f.length===10||f.length===11)f='55'+f;
+  if(nome&&/^55\d{10,11}$/.test(f)){const n=f.slice(4);corretores.push({nome,fone:f,mostra:'('+f.slice(2,4)+') '+n.slice(0,-4)+'-'+n.slice(-4)});}
+  const lote=(l[0]||'').trim(),sit=(l[1]||'').trim();
+  if(lote&&sit!=='Com casa')lotes[lote]={situacao:SIT.includes(sit)?sit:'Indisponível',corretor:(l[2]||'').trim()};});
+ return {corretores:corretores.length?corretores:DADOS.corretores,lotes};}
+async function sincroniza(){try{const r=await fetch(PLANILHA+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+ const d=daPlanilha(await r.text());if(JSON.stringify(d)===JSON.stringify(DADOS))return;
+ DADOS=d;pinta(null);Object.values(LOTES).forEach(aplica);
+ if(!card.hidden){const o=picks.find(x=>x.userData.t===h.textContent);if(o)mostra(o.userData);}
+ draw();}catch(_){}}
+sincroniza();setInterval(sincroniza,60000);
 R.shadowMap.needsUpdate=true;ajusta();
 </script>
 </body>
