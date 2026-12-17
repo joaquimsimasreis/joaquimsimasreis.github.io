@@ -31,7 +31,7 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;bor
 <script src="../as-empreendimentos/assets/vendor/three-r128.min.js"></script>
 <script>
 // coordenadas em pixels da planta (9,5 px = 1 m); norte para cima
-const S=9.5,CX=520,CY=950,P=([x,y])=>new THREE.Vector2((x-CX)/S,(CY-y)/S);
+const S=9.5,CX=445,CY=950,P=([x,y])=>new THREE.Vector2((x-CX)/S,(CY-y)/S);
 const R=new THREE.WebGLRenderer({antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;
 document.body.appendChild(R.domElement);
@@ -75,10 +75,15 @@ const verde=chapa([O[8],E[8],[523,1620],[505,1762],[457,1756],[335,1739],[231,17
 verde.userData={t:'Área verde',d:'689,64 m² no projeto.'};picks.push(verde);
 rotulo('Área verde',[400,1620],3,2.6,'rgba(52,90,40,.9)');
 
+// lotes do outro lado da Rua Projetada A (mapa completo do loteamento)
+[[[[218, 105], [361, 129], [385, 154], [347, 405], [182, 377]], '520,10'], [[[119, 366], [347, 405], [325, 541], [97, 505]], '360,51'], [[[97, 505], [325, 541], [302, 680], [76, 645]], '364,44'], [[[76, 645], [302, 680], [281, 819], [54, 784]], '361,14'], [[[54, 784], [281, 819], [259, 958], [35, 923]], '362,85'], [[[35, 923], [259, 958], [236, 1100], [14, 1066]], '360,68'], [[[14, 1066], [236, 1100], [216, 1241], [-5, 1206]], '360,00'], [[[-5, 1206], [216, 1241], [193, 1384], [-24, 1351]], '362,34'], [[[-24, 1351], [193, 1384], [170, 1528], [-47, 1495]], '360,01'], [[[-47, 1495], [170, 1528], [156, 1607], [172, 1665], [237, 1717], [-70, 1664]], '438,54']].forEach(([pts,area],i)=>{const n=String(i+1).padStart(2,'0'),m=chapa(pts,i%2?'#b9c98f':'#c6d49c',.3);linha(pts,'#ffffff',.34);
+ m.userData={t:'Área '+n+' (outro lado da rua) · Indisponível',d:area+' m² no mapa do loteamento.',livre:1};picks.push(m);
+ const c=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);rotulo('A'+(i+1),c,2.2,3);});
+
 // frentes para a Rua Etelvino (terrenos vizinhos aos lotes)
 const rua=y=>975-(y-235)*.124;
 const F=[[714,185],...E,[523,1620]];
-for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1],am=[rua(a[1]+32),a[1]+32],bm=[rua(b[1]+32),b[1]+32];const pts=[a,am,bm,b];const m=chapa(pts,'#a9b78a',.22);linha(pts,'#e9eddf',.26);if(i!==2){m.userData={t:'Terreno · Indisponível',d:'Frente para a Rua Etelvino Leal Nunes, sem obra no mapa.',livre:1};picks.push(m);}}
+for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1],am=[rua(a[1]+32),a[1]+32],bm=[rua(b[1]+32),b[1]+32];const pts=[a,am,bm,b];const m=chapa(pts,'#a9b78a',.22);linha(pts,'#e9eddf',.26);if(i!==2){m.userData={t:'Terreno · Indisponível',d:['456,27','371,50','371,50','371,50','371,88','371,25','371,25','360,53','377,50','377,50'][i]+' m², frente para a Rua Etelvino Leal Nunes.',livre:1};picks.push(m);}}
 
 // vegetação
 const tronco=new THREE.CylinderGeometry(.25,.35,2,6),copa=new THREE.IcosahedronGeometry(1.8,1);
