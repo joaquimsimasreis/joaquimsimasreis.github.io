@@ -1,0 +1,24 @@
+Residencial Exclusive · Créditos 3D
+
+Modelos reaproveitados da cópia local do Casa Nobre. A versão do tour
+simplifica as malhas, ajusta dimensões e aplica acabamentos do Exclusive.
+
+Creative Commons Atribuição 4.0 — https://creativecommons.org/licenses/by/4.0/
+Couch Complete Set — Studio 23
+https://sketchfab.com/3d-models/7806c2e5146f471c98a561fc245f07c6
+Mid-Century Modern Chair — rcaicedo
+https://sketchfab.com/3d-models/afc4b601ed2d434982959be87526909f
+Refrigerator — Tesnime Ben Salah
+https://sketchfab.com/3d-models/9ff8d1e498fa46598eb22647ae594e34
+Torneira de Granite sink single — Jan Orel
+https://sketchfab.com/3d-models/bad956f2f67a4cd5995fb1a46f5b94da
+Generic passenger car pack — comrade1280
+https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
+
+Poly Haven · CC0 — https://polyhaven.com/license
+Modern Ceiling Lamp 01, Modern Coffee Table 01, Ceramic Vase 02, Potted Plant 04
+e texturas PBR identificadas pelo nome no diretório tex.
+Céu e demais variantes de acabamento — recortes e adaptações da equipe Casa Nobre
+presentes no acervo local que serviu à montagem.
+Textura da copa e distribuição dos ramos adaptadas de folTex e bigTree
+da Casa 1 do Residencial Casa Nobre, com geração local a partir da referência.

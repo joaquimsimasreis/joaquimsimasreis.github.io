@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa 01 · Residencial Exclusive 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--panel:light-dark(rgba(255,253,250,.9),rgba(26,25,24,.88));--ink:light-dark(#1d1b19,#f3efe9);--mute:light-dark(#6b645c,#b3aba1);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.14));--acc:#4f7a14;--acc-ink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#b9d4ea}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.panel{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.hd{position:fixed;left:14px;top:14px;padding:12px 16px;max-width:min(420px,calc(100% - 28px))}
+.hd p{margin:0}.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.hd h1{margin:2px 0 2px;font-size:22px;font-weight:800;line-height:1.15}
+.sub{font-size:13px;color:var(--mute)}
+.back{display:inline-block;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--acc);text-decoration:none}.back:hover{text-decoration:underline}
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px;width:max-content;max-width:calc(100% - 20px)}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.seg{display:flex;gap:4px}
+.sun{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:14px}
+.sun input{width:130px;accent-color:var(--acc)}
+.sun b{min-width:44px;font-variant-numeric:tabular-nums}
+.sep{width:1px;height:26px;background:var(--line)}
+.osm{position:fixed;right:8px;top:4px;margin:0;font-size:10px;color:rgba(0,0,0,.5);pointer-events:none}body.touring .osm{display:none}
+#labels.off{display:none!important}.lb span{display:none}
+#labels{position:fixed;inset:0;pointer-events:none;transition:opacity .3s}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lb span{font-weight:600;color:var(--mute);margin-left:4px}
+.card{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 16px));padding:8px 10px}
+.r1{display:flex;align-items:baseline;gap:8px;min-width:0;padding:0 2px 6px}
+.r1 #cn{font-size:12px;color:var(--mute);font-weight:700;flex:none}
+.r1 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.r1 .area{font-size:14px;font-weight:700;color:var(--acc);flex:none;margin-left:auto}
+.card .desc{margin:0 2px 8px;font-size:13px;color:var(--mute);line-height:1.35}
+.x{border:0;font-size:22px;line-height:1;padding:2px 6px}
+.cb{display:flex;gap:5px}.cb button{flex:1;padding:6px 4px;font-size:13px}.cb .ar{flex:.6;font-size:18px;line-height:1}
+body.touring .hd,body.touring .dock,body.touring .hint{display:none}
+.tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(470px,calc(100% - 20px));color:#f4f1ea;background:linear-gradient(180deg,rgba(20,32,23,.74),rgba(10,16,12,.86));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.38);padding:12px 14px 14px;overflow:hidden}
+.tprog{display:flex;gap:4px;margin-bottom:10px}.tprog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2);cursor:pointer}.tprog i.d{background:rgba(181,224,74,.5)}.tprog i.c{background:#b5e04a}
+.tmeta{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,241,234,.62);font-weight:700}
+.ttitle{display:flex;align-items:center;gap:10px;margin:3px 0 2px}.ttitle b{font-size:22px;font-weight:800;line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.ttitle .area{flex:none;font-size:13px;font-weight:800;color:#0f2a19;background:#b5e04a;padding:4px 10px;border-radius:999px}.ttitle .area:empty{display:none}
+.tour .desc{margin:6px 0 2px;font-size:13.5px;line-height:1.45;color:rgba(244,241,234,.8)}
+.tour .cb{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tour .cb button{color:#f4f1ea;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.07);border-radius:999px;height:38px;padding:0 14px;font-size:13px;font-weight:700}
+.tour .cb button:hover{border-color:#b5e04a}
+.tour .cb .ar{width:38px;padding:0;font-size:22px;line-height:1;flex:none}
+.tour .cb .play{background:#b5e04a;color:#0f2a19;border-color:#b5e04a;min-width:106px}
+.tour .cb .txt{margin-left:auto}.tour .cb .txt.on{background:rgba(181,224,74,.18);border-color:#b5e04a}
+.tour .cb .x2{width:38px;padding:0;font-size:21px;line-height:1;flex:none}
+.ttimer{position:absolute;left:0;right:0;bottom:0;height:3px}.ttimer i{display:block;height:100%;width:0;background:linear-gradient(90deg,#689818,#b5e04a)}
+.tour.anim .ttitle,.tour.anim .tmeta{animation:tu .55s ease both}@keyframes tu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.home{position:fixed;left:14px;top:14px;z-index:6;display:none;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:999px;background:#b5e04a;border:2px solid #fff;color:#0f2a19;font:800 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.35)}.home span{font-size:24px;line-height:.6}.home:hover{background:#c8ef5e}body.touring .home{display:inline-flex}
+.mm{position:fixed;right:14px;top:14px;z-index:6;display:none;flex-direction:column;gap:6px;padding:7px;border-radius:16px;background:rgba(15,26,18,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 26px rgba(0,0,0,.3)}body.touring .mm{display:flex}.mm canvas{width:230px;height:92px;border-radius:10px;background:#e9e6df;cursor:pointer}.mm button{height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f4f1ea;font:800 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.mm button:hover{border-color:#b5e04a}
+@media (max-width:700px){.mm{top:auto;bottom:178px;right:10px;padding:5px;border-radius:13px}.mm canvas{width:170px;height:68px}.mm button{height:28px;font-size:12px}}
+.pov{position:fixed;inset:0;z-index:30;background:rgba(8,16,11,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:16px;gap:10px}.pov[hidden]{display:none}.pvh{display:flex;align-items:center;gap:12px;color:#f4f1ea;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.pvh b{font-size:17px}.pvh span{opacity:.6;font-size:13px}.pvh button{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:24px;cursor:pointer}.pvb{flex:1;overflow:auto;background:#fff;border-radius:14px;display:flex;justify-content:center;align-items:flex-start;cursor:zoom-in}.pvb img{max-width:100%;max-height:100%;object-fit:contain;margin:auto}.pvb.z{cursor:zoom-out}.pvb.z img{max-width:none;max-height:none;width:min(1500px,200vw)}
+body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.28) 100%)}
+@media (max-width:700px){.tour{bottom:10px;padding:10px 12px 12px;border-radius:16px}.ttitle b{font-size:19px}.tour .cb{gap:6px}.tour .cb button{height:36px;padding:0 11px}.tour .cb .ar,.tour .cb .x2{width:36px}.tour .cb .play{min-width:92px}}
+
+.list{position:fixed;right:14px;top:14px;bottom:86px;width:330px;padding:14px 16px;overflow:auto}
+.lh{display:flex;justify-content:space-between;align-items:center}.lh h2{margin:0;font-size:18px}
+.list ol{list-style:none;margin:10px 0 0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 2px;white-space:normal}
+.list li b{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.list li b i{font-style:normal;color:var(--acc)}
+.list li small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.35}
+.tot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.hint{position:fixed;right:14px;top:14px;margin:0;padding:6px 10px;font-size:12px;color:var(--mute)}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;font-weight:600;background:#b9d4ea;color:#1d1b19}
+[hidden]{display:none!important}
+@media (max-width:1000px){.hint{display:none}}
+@media (max-width:700px){
+ .hd{padding:9px 12px}.hd h1{font-size:18px}.sub{font-size:12px}
+ .dock{bottom:8px;gap:6px;padding:6px}
+ button{font-size:13px;padding:7px 9px}
+ .sep{display:none}
+ .sun input{width:110px}
+ .card{bottom:8px}
+ .list{left:8px;right:8px;width:auto;top:auto;bottom:128px;max-height:52vh}
+}
+</style>
+<meta name="description" content="Tour 3D da Casa 01 do Residencial Exclusive, no Centro de Canelinha. 97,50 m² de área privativa. Sugestão de decoração.">
+<meta property="og:title" content="Casa 01 · 2 quartos e 1 suíte · Residencial Exclusive">
+<meta property="og:description" content="Tour 3D da Casa 01 do Residencial Exclusive, no Centro de Canelinha. 97,50 m² de área privativa. Sugestão de decoração.">
+<meta property="og:image" content="https://joaquimsimasreis.github.io/as-empreendimentos/exclusive/assets/fotos/casa-01.jpg">
+<style id="pro">
+:root{--gls:rgba(13,19,15,.68);--glb:rgba(255,255,255,.12);--tx:#f4f1ea;--mu:rgba(244,241,234,.64);--lime:#b5e04a;--deep:#0f2a19}
+#c{filter:saturate(1.06) contrast(1.03)}
+.panel{background:var(--gls);color:var(--tx);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--glb);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.26)}
+.hd{left:18px;top:18px;padding:15px 20px 16px}
+.hd .back{color:var(--mu);font-weight:700;font-size:12.5px;margin-bottom:8px}
+.hd .back:hover{color:var(--tx);text-decoration:none}
+.hd .eyebrow{color:var(--lime);letter-spacing:.16em;font-size:10.5px;font-weight:800}
+.hd h1{font-size:25px;letter-spacing:-.02em;color:#fff;margin:4px 0 10px}
+.hd .sub{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;font-weight:700;color:var(--tx);background:rgba(255,255,255,.08);border:1px solid var(--glb);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chips b{color:var(--lime);font-weight:800}
+.dock{bottom:18px;padding:6px;gap:2px;border-radius:999px;flex-wrap:nowrap}
+.dock button{color:var(--tx);border:0;border-radius:999px;padding:10px 15px;font-weight:700;font-size:13.5px;background:transparent;transition:background .2s}
+.dock button:hover{background:rgba(255,255,255,.09)}
+.dock button.on{background:rgba(255,255,255,.15);color:#fff}
+.dock #bTour{background:var(--lime);color:var(--deep);margin:0 4px}
+.dock #bTour:hover{background:#c8ef5e}
+.dock .sep{background:var(--glb);margin:0 4px}
+.dock .sun{color:var(--tx);padding:0 10px 0 6px}
+.dock .sun b{font-weight:800}
+.dd{position:relative}
+.ddb .car{font-size:10px;opacity:.7;margin-left:2px}
+.dd .pop{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(6px);display:flex;flex-direction:column;gap:2px;padding:6px;min-width:170px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.dd.open .pop{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.dd .pop button,.dd .pop .seg button{text-align:left;width:100%;border-radius:12px}
+.dd .pop .seg{flex-direction:column;gap:2px}
+.dd .pop button.on{background:rgba(181,224,74,.18);color:#fff;box-shadow:inset 3px 0 0 var(--lime)}
+.hint{color:var(--mu);font-size:11.5px;padding:8px 12px;border-radius:999px;top:18px;right:18px;transition:opacity .8s}
+.hint.gone{opacity:0;pointer-events:none}
+.osm{color:rgba(255,255,255,.6);text-shadow:0 1px 2px rgba(0,0,0,.5);top:auto;bottom:4px;right:10px}
+.lb{background:rgba(13,19,15,.78);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.lb span{color:var(--lime)}
+.list{color:var(--tx)}
+.list li{border-color:var(--glb)}
+.list li button{color:var(--tx)}
+.list li button:hover{background:rgba(255,255,255,.06)}
+.list li b i{color:var(--lime)}
+.list li small,.list .tot{color:var(--mu)}
+.list .tot{border-color:var(--glb)}
+.list .x{color:var(--tx)}
+.mm canvas{display:none}
+.mm{padding:6px;border-radius:999px}
+#cta{position:fixed;right:18px;bottom:18px;z-index:7;display:inline-flex;align-items:center;gap:9px;padding:12px 18px 12px 14px;border-radius:999px;background:#1f8f4e;color:#fff;font:800 14px/1 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);transition:transform .2s,background .2s}
+#cta:hover{background:#23a85b;transform:translateY(-2px)}
+#cta svg{width:20px;height:20px;flex:none}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1c2a20 0%,#0b110d 70%);color:var(--tx);transition:opacity .9s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro .in{text-align:center;padding:24px}
+#intro p{margin:0;font:800 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--lime)}
+#intro h2{margin:14px 0 6px;font:800 clamp(30px,6vw,52px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+#intro span{font:600 14px/1.4 Manrope,system-ui,sans-serif;color:var(--mu)}
+#intro .bar{width:180px;height:2px;margin:26px auto 0;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:40%;background:var(--lime);animation:ib 1.3s ease-in-out infinite}
+@keyframes ib{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#load{opacity:0}
+.tour .cb .ph{display:inline-flex;align-items:center;gap:6px}
+.tour .cb .ph[hidden]{display:none}
+#lbx{position:fixed;inset:0;z-index:60;background:rgba(5,8,6,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;opacity:0;pointer-events:none;transition:opacity .35s}
+#lbx.on{opacity:1;pointer-events:auto}
+#lbx img{max-width:min(1600px,100%);max-height:calc(100% - 70px);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lbx .cap{color:var(--tx);font:700 14px/1.3 Manrope,system-ui,sans-serif;text-align:center}
+#lbx .cap small{display:block;color:var(--mu);font-weight:600;font-size:12px;margin-top:3px}
+#lbx button{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;padding:0}
+body.touring #cta{bottom:auto;top:18px;right:auto;left:50%;transform:translateX(-50%);padding:10px 16px 10px 12px;font-size:13px}
+@media (max-width:900px){.dock .sun{display:none}.dock .sep:last-of-type{display:none}}
+@media (max-width:700px){
+ .hd{left:10px;top:10px;right:10px;max-width:none;padding:12px 14px}.hd h1{font-size:20px;margin:2px 0 8px}.chips span{font-size:11px;padding:3px 8px}
+ .dock{bottom:10px;max-width:calc(100% - 16px)}.dock button{padding:9px 11px;font-size:12.5px}.dock .sep{display:none}
+ #cta{right:10px;bottom:74px;padding:12px;border-radius:50%}#cta b{display:none}
+ body.touring #cta{display:none}
+}
+#pv{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:40;display:flex;gap:10px;align-items:center;padding:7px 8px 7px 14px;border-radius:999px;background:var(--gls);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glb);color:var(--tx);font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.28);white-space:nowrap;transition:opacity .3s}
+#pv[hidden]{display:none}#pv .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(181,224,74,.22)}
+#pv small{color:var(--mu);font-weight:600}#pv button{border:0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px;background:rgba(255,255,255,.1);color:var(--tx);cursor:pointer}
+#pv button.go{background:var(--lime);color:var(--deep)}
+@media (max-width:620px){#pv{top:62px;font-size:11.5px}#pv small{display:none}}
+</style>
+<style>
+.dock button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 13px 6px;font-size:11.5px;line-height:1.1;min-width:64px}
+.dock .ic{display:block;width:20px;height:20px}.dock .ic svg{width:20px;height:20px;display:block}
+.dock .dd>button{min-width:64px}
+#pin{position:fixed;left:0;top:0;z-index:6;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .45s;color:#eaf7ff;text-align:left}
+#pin.on{opacity:1}
+#pin .b{padding:9px 14px 10px;border-radius:12px;background:linear-gradient(180deg,rgba(14,40,60,.82),rgba(8,22,34,.9));border:1px solid rgba(127,216,255,.55);box-shadow:0 0 24px rgba(80,190,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+#pin b{display:block;font-size:15px;font-weight:800;letter-spacing:.2px}
+#pin span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+#pin em{display:inline-block;margin-top:7px;font-style:normal;font-size:11.5px;font-weight:800;color:#0b1a24;background:#7fd8ff;border-radius:999px;padding:4px 10px}
+#pin:after{content:"";display:block;width:2px;height:46px;margin:0 auto;background:linear-gradient(180deg,rgba(127,216,255,.9),rgba(127,216,255,0))}
+.tour .cb .wa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#1f8f4e;color:#fff;flex:none}
+.tour .cb .wa:hover{background:#23a85b}.tour .cb .wa svg{width:19px;height:19px}
+@media (max-width:640px){.dock button{min-width:0;padding:7px 9px 6px;font-size:10.5px}.dock .ic,.dock .ic svg{width:18px;height:18px}#pin b{font-size:13.5px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>/*guias*/
+:focus-visible{outline:2px solid #b5e04a;outline-offset:3px}
+html{-webkit-tap-highlight-color:transparent}
+a,button,label,input,[role=button]{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<meta name="theme-color" content="#0e1a12">
+<link rel="canonical" href="https://joaquimsimasreis.github.io/as-empreendimentos/exclusive/casa-01/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AS Empreendimentos">
+<meta property="og:url" content="https://joaquimsimasreis.github.io/as-empreendimentos/exclusive/casa-01/">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Fachada da Casa 01 do Residencial Exclusive">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/marca/simbolo.svg?v=20261209a">
+<style id="entrada-estilo">
+#entrada-tour[hidden], #entrada-tour [hidden] { display: none; }
+#tour-conteudo #intro { display: none; }
+#entrada-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(254px, 408px);
+  align-items: center;
+  align-content: safe center;
+  justify-content: center;
+  gap: clamp(22px, 4vw, 60px);
+  padding: max(18px, env(safe-area-inset-top, 0px))
+           max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px))
+           max(18px, env(safe-area-inset-bottom, 0px))
+           max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  overflow: auto;
+  background: radial-gradient(ellipse at 18% 12%, #394843, transparent 72%),
+              linear-gradient(150deg, #2a3532, #1c2424 76%);
+  color: #f5eee2;
+  font: 500 14px/1.45 Manrope, system-ui, sans-serif;
+}
+#entrada-tour .entrada-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 570 / 426;
+  max-height: 76vh;
+  max-height: 76svh;
+  overflow: hidden;
+  border: 1px solid #bda48965;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 22% 21%, #64746a 0, #465a51 43%, #293b35 100%);
+}
+#entrada-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  object-fit: contain;
+}
+.entrada-visual[data-estado="ok"] #entrada-foto { visibility: visible; }
+.entrada-visual figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  background: #17201eee;
+  color: #f5eee2;
+  font-size: 12px;
+}
+.entrada-visual .entrada-foto-indisponivel {
+  z-index: 1;
+  margin: 18px;
+  text-align: center;
+  color: #fff7e9;
+}
+.entrada-painel { min-width: 0; padding: 2px 0; }
+.entrada-painel h1 {
+  margin: 3px 0 4px;
+  font: 600 clamp(1.65rem, 3vw, 2.9rem)/1.08 var(--t-titulo, Georgia, serif);
+}
+.entrada-painel p { margin: 0 0 7px; }
+.entrada-painel .entrada-marca {
+  margin-top: 5px;
+  color: #dac3a7;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+#entrada-status { color: #eee2d2; }
+.entrada-acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.entrada-acoes label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 4px;
+  color: #eee2d2;
+  font-size: 13px;
+}
+#entrada-fotos, #entrada-repetir { grid-column: 1 / -1; }
+.entrada-painel a, .entrada-painel button, .entrada-painel select {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 10px;
+  background: #2c3835;
+  color: #f7eadd;
+  border: 1px solid #bda48999;
+  border-radius: 3px;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.entrada-painel select { display: block; width: 100%; text-align: start; }
+.entrada-painel .entrada-voltar {
+  justify-content: flex-start;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.entrada-painel .entrada-primaria {
+  background: #d5ae86;
+  border-color: #d9b692;
+  color: #1d2522;
+  font-weight: 800;
+}
+.entrada-painel button { cursor: pointer; }
+.entrada-painel :focus-visible { outline: 2px solid #fbe6c7; outline-offset: 2px; }
+.tour-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 620px) {
+  #entrada-tour { grid-template-columns: minmax(0, 540px); gap: 12px; }
+  #entrada-tour .entrada-visual { max-height: 40vh; max-height: 40svh; }
+  .entrada-acoes { margin-top: 10px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #entrada-tour { gap: 16px; }
+  #entrada-tour .entrada-visual { max-height: 80vh; max-height: 80svh; }
+  .entrada-painel h1 { font-size: clamp(1.45rem, 3vw, 2rem); }
+  .entrada-acoes { gap: 6px; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #entrada-tour { scroll-behavior: auto; }
+}
+
+</style>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="../assets/vendor/three-r128.min.js" as="script">
+<link rel="preload" href="../assets/vendor/RoundedBoxGeometry-r128.js" as="script">
+<style>body #card.tour.recolhido {
+ width:fit-content;
+ max-width:calc(100% - 24px);
+ padding:4px 54px 4px 4px;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+ overflow:visible;
+}
+body #card.recolhido :is(.ttitle,.tmeta,.desc,.tprog,.ttimer),
+body #card.recolhido .cb > :not(#cx) {display:none}
+body #card.recolhido .cb {display:contents}
+body #card.recolhido #cx {top:4px;right:4px}
+body #card #reabrir-painel {
+ color:#fff;
+ font:600 14px/1.2 system-ui,sans-serif;
+ text-transform:none;
+ letter-spacing:normal;
+ border:0;
+ background:transparent;
+ min-height:44px;
+ padding:0 12px;
+}
+body #card #reabrir-painel:hover {background:#ffffff18}
+@media (orientation:landscape) and (max-height:520px) {
+ body.touring a.home {left:calc(20px + env(safe-area-inset-left,0px))}
+ body.touring #cta,body.touring #ajb,body.touring #ajp:not([hidden]),body.touring #card.tour {
+  right:calc(12px + env(safe-area-inset-right,0px))
+ }
+}
+@media (pointer:coarse), (max-height:520px) {
+ body #card.tour.recolhido {left:auto;right:calc(12px + env(safe-area-inset-right));transform:none}
+}
+</style><style>
+#tour-conteudo :is(button,a,input,select):focus-visible,
+#tour-conteudo canvas:focus-visible {
+  outline:2px solid #fff2cf; outline-offset:2px;
+  box-shadow:0 0 0 5px #10161d;
+}
+#c:focus-visible { outline-offset:-4px; }
+</style>
+<style>
+.decoracao-nota{position:fixed;z-index:6;top:calc(62px + env(safe-area-inset-top,0px));left:12px;margin:0;padding:6px 9px;color:#f4f1eb;background:#10161ddd;font:600 11px/1.2 system-ui;pointer-events:none}
+</style>
+</head>
+<body data-unit="01" data-fotos="prontas">
+<main id="entrada-tour" data-casa="01">
+  <figure class="entrada-visual">
+    <img id="entrada-foto" src="../assets/fotos/casa-01.jpg" alt="Fachada da Casa 01" fetchpriority="high" width="1600" height="800">
+    <p id="entrada-foto-indisponivel" class="entrada-foto-indisponivel" hidden>Foto indisponível no momento.</p>
+    <figcaption id="entrada-legenda">Imagem ilustrativa</figcaption>
+  </figure>
+  <div class="entrada-painel">
+    <a class="entrada-voltar" href="../../exclusive.html">‹ Voltar</a>
+    <p class="entrada-marca">Residencial Exclusive</p>
+    <h1>Casa 01 · 2 quartos e 1 suíte</h1>
+    <p id="entrada-status" role="status">Preparando o tour 3D…</p>
+    <noscript><p>Ative o JavaScript para trocar de cômodo e abrir o tour.</p></noscript>
+    <div class="entrada-acoes">
+      <button id="entrada-fotos" class="entrada-primaria" type="button">Explorar por fotos</button>
+      <label>Cômodos <select id="entrada-comodo"><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-fachada-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-fachada-portrait.webp" value="fachada">Fachada</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-jardim-e-entrada-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-jardim-e-entrada-portrait.webp" value="jardim-e-entrada">Jardim e entrada</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-garagem-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-garagem-portrait.webp" value="garagem">Garagem</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-sala-de-estar-e-jantar-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-sala-de-estar-e-jantar-portrait.webp" value="sala">Sala de estar e jantar</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-cozinha-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-cozinha-portrait.webp" value="cozinha">Cozinha</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-corredor-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-corredor-portrait.webp" value="corredor">Corredor</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-1-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-1-portrait.webp" value="quarto-1">Quarto 1</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-2-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-2-portrait.webp" value="quarto-2">Quarto 2</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-portrait.webp" value="banheiro">Banheiro</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-suite-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-suite-portrait.webp" value="suite">Suíte</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-da-suite-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-da-suite-portrait.webp" value="banheiro-da-suite">Banheiro da suíte</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-servico-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-servico-portrait.webp" value="servico">Serviço</option><option data-src="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quintal-landscape.webp" data-retrato="../assets/fotos/fotos-7ca4ccbdd741cd16/01-quintal-portrait.webp" value="quintal">Quintal</option></select></label>
+      <a href="../../exclusive.html#fotos">Abrir galeria</a>
+      <a href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%2001%20do%20Residencial%20Exclusive%2C%20em%20Canelinha.">Agendar visita</a>
+      <button id="entrada-repetir" type="button" hidden>Tentar de novo</button>
+    </div>
+  </div>
+</main>
+<p class="tour-sr" id="tour-anuncio" role="status" aria-live="polite"></p>
+<script id="entrada-controles">
+(() => {
+  const entrada = document.getElementById('entrada-tour');
+  const foto = document.getElementById('entrada-foto');
+  const comodo = document.getElementById('entrada-comodo');
+  const repetir = document.getElementById('entrada-repetir');
+  const status = document.getElementById('entrada-status');
+  const url = new URL(location.href);
+  const simular = url.searchParams.get('falha3d') === '1';
+  let pronto = false;
+  let somenteFotos = false;
+  const porFotos = document.getElementById('entrada-fotos');
+  const anuncio = document.getElementById('tour-anuncio');
+  let verificando = false;
+  let indisponivel = false;
+  let motivoFalha;
+  let ultimaAmostra = -Infinity;
+  let limite;
+
+  const moldura = foto.closest('.entrada-visual');
+  const avisoFoto = document.getElementById('entrada-foto-indisponivel');
+  const retrato = matchMedia("(orientation: portrait)");
+  let ambienteDaFoto = 'fachada';
+
+  function estadoFoto() {
+    if (!foto.complete) return;
+    const ok = foto.naturalWidth > 0;
+    moldura.dataset.estado = ok ? 'ok' : 'falha';
+    avisoFoto.hidden = ok;
+  }
+
+  function selecionar(valor, retentar = false) {
+    if ([...comodo.options].some(opcao => opcao.value === valor)) comodo.value = valor;
+    const opcao = comodo.selectedOptions[0];
+    const src = (retrato.matches && opcao.dataset.retrato) || opcao.dataset.src;
+    const ambiente = src;
+    if (!retentar && ambienteDaFoto === ambiente) return;
+    ambienteDaFoto = ambiente;
+    const casa = entrada.dataset.casa;
+    foto.src = retentar ? src + '?conexao=' + Date.now() : src;
+    foto.alt = comodo.selectedOptions[0].text + ' da Casa ' + casa;
+    document.getElementById('entrada-legenda').textContent = opcao.dataset.retrato || opcao.value !== 'fachada' ? 'Sugestão de decoração' : 'Imagem ilustrativa';
+    moldura.dataset.estado = 'carregando';
+    avisoFoto.hidden = true;
+  }
+
+  foto.addEventListener('load', estadoFoto);
+  foto.addEventListener('error', estadoFoto);
+  estadoFoto();
+  window.addEventListener('online', () => {
+    if (!entrada.hidden && moldura.dataset.estado === 'falha') selecionar(comodo.value, true);
+  });
+
+  function abrirFotos() {
+    somenteFotos = true;
+    document.dispatchEvent(new Event('tour-foto'));
+    const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
+    if (atual) selecionar(atual.value);
+    clearTimeout(limite);
+    document.getElementById('tour-conteudo')?.setAttribute('inert', '');
+    entrada.hidden = false;
+    status.textContent = 'Visita por fotos. Selecione um ambiente.';
+    porFotos.hidden = true;
+    repetir.textContent = 'Abrir tour 3D';
+    repetir.hidden = false;
+    comodo.focus();
+  }
+
+  function falha(motivo = 'inicialização') {
+    if (somenteFotos) return;
+    if (indisponivel) return;
+    const conteudo = document.getElementById('tour-conteudo');
+    const moviaFoco = conteudo?.contains(document.activeElement);
+    if (pronto) {
+      const atual = [...comodo.options].find(opcao => opcao.text === window.__curStop);
+      if (atual) selecionar(atual.value);
+    }
+    motivoFalha = motivo;
+    indisponivel = true;
+    pronto = false;
+    clearTimeout(limite);
+    conteudo?.setAttribute('inert', '');
+    entrada.hidden = false;
+    status.textContent = 'Tour 3D indisponível no momento. Explore pelas imagens.';
+    porFotos.hidden = true;
+    repetir.hidden = false;
+    if (moviaFoco) comodo.focus();
+  }
+
+  function aguardar() {
+    clearTimeout(limite);
+    if (!pronto && !indisponivel && !somenteFotos && !document.hidden) limite = setTimeout(() => {
+      status.textContent = 'O 3D ainda está carregando. Você já pode explorar pelas fotos.';
+      limite = setTimeout(() => falha('sem quadro 3D após a espera'), 48000);
+    }, 12000);
+  }
+
+  function quadroTemCena(renderer) {
+    const gl = renderer.getContext();
+    if (gl.isContextLost()) return false;
+    const pixel = new Uint8Array(4);
+    const cores = new Set();
+    for (const x of [0.2, 0.5, 0.8]) {
+      for (const y of [0.2, 0.5, 0.8]) {
+        gl.readPixels(Math.floor(gl.drawingBufferWidth * x), Math.floor(gl.drawingBufferHeight * y),
+          1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        cores.add((pixel[0] >> 4) * 256 + (pixel[1] >> 4) * 16 + (pixel[2] >> 4));
+        if (cores.size > 1) return true;
+      }
+    }
+    return cores.size > 1;
+  }
+
+  const solicitado = url.searchParams.get('comodo');
+  selecionar(solicitado);
+  retrato.addEventListener('change', () => { if (!entrada.hidden) selecionar(comodo.value); });
+  window.addEventListener('online', () => {
+    if (indisponivel && !somenteFotos && !simular) repetir.click();
+  });
+  porFotos.addEventListener('click', abrirFotos);
+  comodo.addEventListener('change', () => selecionar(comodo.value));
+  repetir.addEventListener('click', () => {
+    url.searchParams.delete('falha3d');
+    if (comodo.value === 'fachada' && !solicitado && !somenteFotos) url.searchParams.delete('comodo');
+    else url.searchParams.set('comodo', comodo.value);
+    location.assign(url);
+  });
+  document.addEventListener('visibilitychange', aguardar);
+  document.addEventListener('webglcontextlost', evento => {
+    if (evento.target.id === 'c') { evento.preventDefault(); falha('contexto WebGL perdido'); }
+  }, true);
+  document.addEventListener('webglcontextrestored', evento => {
+    if (evento.target.id === 'c' && indisponivel && !somenteFotos) repetir.click();
+  }, true);
+  window.addEventListener('error', evento => {
+    if (!pronto && evento instanceof ErrorEvent) falha();
+  }, true);
+  aguardar();
+
+  window.entradaTour = {
+    simular,
+    falha,
+    abrirFotos,
+    get soFotos() { return somenteFotos; },
+    get podeIniciar() { return !somenteFotos && !indisponivel; },
+    get pronto() { return pronto; },
+    get motivoFalha() { return motivoFalha; },
+    quadro(renderer, abrirComodo) {
+      const canvas = renderer.domElement;
+      if (simular || indisponivel || somenteFotos || pronto || verificando || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+      const agora = performance.now();
+      if (agora - ultimaAmostra < 200) return;
+      ultimaAmostra = agora;
+      if (!quadroTemCena(renderer)) return;
+      verificando = true;
+      // O quadro recém-desenhado tem uma oportunidade de chegar à tela.
+      requestAnimationFrame(() => {
+        verificando = false;
+        if (indisponivel || somenteFotos || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+        abrirComodo(comodo.value === 'fachada' && !solicitado ? null : comodo.selectedOptions[0].text);
+        pronto = true;
+        clearTimeout(limite);
+        document.getElementById('tour-conteudo').removeAttribute('inert');
+        const moviaFoco = entrada.contains(document.activeElement);
+        entrada.hidden = true;
+        performance.mark('tour-visivel');
+        window.dispatchEvent(new Event('tour-pronto'));
+        anuncio.textContent = 'Tour 3D disponível.';
+        if (moviaFoco) {
+          const iniciar = document.getElementById('bTour');
+          (iniciar?.getClientRects().length ? iniciar : canvas).focus({preventScroll:true});
+        }
+      });
+    },
+  };
+})();
+</script>
+<div id="tour-conteudo" inert>
+<p class="decoracao-nota">Sugestão de decoração</p>
+<button id="lz" type="button" hidden></button><button id="lzl" type="button" hidden></button>
+
+<div id="load">Montando a casa em 3D…</div>
+<a id="cta" href="https://wa.me/5548999674084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%2001%20do%20Residencial%20Exclusive%2C%20em%20Canelinha." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><b>Agendar visita</b></a>
+<div id="lbx" inert aria-hidden="true" role="dialog" aria-modal="true" aria-label="Render do cômodo"><button type="button" aria-label="Fechar">×</button><img alt=""><div class="cap"></div></div>
+<canvas id="c" tabindex="-1" aria-label="Vista 3D da Casa 01" aria-describedby="tour-teclas" aria-keyshortcuts="W A S D ArrowUp ArrowDown ArrowLeft ArrowRight"></canvas>
+<p class="tour-sr" id="tour-teclas">Na exploração livre use W ou seta para cima para avançar, S ou seta para baixo para recuar e A e D ou as setas laterais para virar. Pressione Tab para chegar aos controles. Para navegar sem a câmera, selecione Cômodos ou abra Opções e escolha Explorar por fotos.</p>
+<p class="tour-sr" id="tour-sem-avanco">O tour começa pausado conforme sua preferência por movimento reduzido. Use Anterior e Próximo ou escolha Tocar para iniciar o avanço.</p>
+<div id="labels" class="off"></div>
+<header class="hd panel">
+ <a class="back" href="../../exclusive.html">‹ Voltar</a>
+ <p class="eyebrow">Residencial Exclusive · Canelinha/SC</p>
+ <h1>Casa 01 · 2 quartos e 1 suíte</h1>
+ <p class="sub">97,50 m² de área privativa · terreno de 185,75 m²</p>
+</header>
+<p class="hint panel" id="hint">Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover</p>
+<p class="osm"><a href="https://www.openstreetmap.org/?mlat=-27.269572&amp;mlon=-48.761346#map=19/-27.269572/-48.761346" target="_blank" rel="noopener">Localização no OpenStreetMap</a></p>
+<div class="mm" id="mm"><button id="bFurn" type="button">Ver vazia</button></div>
+<a class="home" href="../../exclusive.html"><span>‹</span> Voltar</a>
+<div class="tour" id="card" hidden>
+ <div class="tprog" id="tprog"></div>
+ <div class="tmeta"><span id="cn" aria-live="polite"></span><button type="button" id="rooms" aria-controls="list" aria-expanded="false">Cômodos</button></div>
+ <div class="ttitle"><b id="ch"></b><span class="area" id="ca"></span></div>
+ <p class="desc" id="ce" hidden></p>
+ <div class="cb"><button class="ar" id="cp" aria-label="Cômodo anterior">‹</button><button class="play" id="cplay">❚❚ Pausar</button><button class="ar" id="cnx" aria-label="Próximo cômodo">›</button><button class="txt" id="cinfo" aria-label="Detalhes do cômodo" aria-controls="ce" aria-expanded="false">Detalhes</button><button class="x2" id="cx" aria-label="Escolher modo de visita">×</button></div>
+ <div class="ttimer"><i id="ttb"></i></div>
+</div>
+<aside class="list panel" id="list" hidden>
+ <div class="lh"><h2>Cômodos</h2><button class="x" id="lx" aria-label="Fechar lista">×</button></div>
+ <ol id="ll"></ol>
+ <p class="tot">97,50 m² de área privativa. Toque num cômodo para entrar nele.</p>
+</aside>
+<nav class="dock panel" aria-label="Escolher modo de visita">
+ <button id="bOver" class="on">Visão geral</button>
+ <button id="bTour">▶ Tour guiado</button>
+ <button id="bFree" type="button">Explorar livremente</button>
+ <button id="bList">Cômodos</button>
+ <button id="bCut">Maquete</button>
+ <button id="bRoof">Telhado</button>
+ <button id="bNames">Nomes</button>
+ <span class="sep"></span>
+ 
+ <label class="sun" title="Hora do dia (sol de hoje)"><span aria-hidden="true">☀</span><input id="hr" type="range" min="5.5" max="19" step="0.25" value="10" aria-label="Hora do dia"><b id="hrl">10:00</b></label>
+</nav>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script src="../assets/vendor/RoundedBoxGeometry-r128.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(!window.THREE || window.entradaTour?.simular)window.entradaTour?.falha();
+else {
+ const iniciarCena=async()=>{
+ if(window.entradaTour?.podeIniciar===false)return;
+ const V=THREE.Vector3,S=0.01,canvas=$('#c'),D2R=Math.PI/180,MOB=matchMedia('(pointer:coarse)').matches;
+const contextoOpcoes={alpha:false,depth:true,stencil:true,antialias:true,powerPreference:'high-performance'};
+let R;
+try{
+ const context=canvas.getContext('webgl2',contextoOpcoes)||canvas.getContext('webgl',contextoOpcoes);
+ if(!context){window.entradaTour?.falha('contexto WebGL indisponível');return;}
+ R=new THREE.WebGLRenderer({canvas,context,...contextoOpcoes});
+}catch(error){window.entradaTour?.falha();return;}
+
+
+// O renderer mantém os mesmos shaders. Consulta de diagnóstico após
+// o quadro, em vez de pedir logs ao driver a cada programa compilado.
+R.debug.checkShaderErrors = false;
+const glDoTour = R.getContext();
+const compilacaoParalela = glDoTour.getExtension('KHR_parallel_shader_compile');
+const verificados = new WeakSet();
+let ultimaCompilacao = null;
+let verificacaoAgendada = false;
+function conferirProgramas() {
+  if (verificacaoAgendada || !window.entradaTour?.pronto) return;
+  const programas = R.info.programs;
+  const ultimo = programas?.[programas.length-1];
+  if (!ultimo || ultimo === ultimaCompilacao) return;
+  verificacaoAgendada = true;
+  const conferir = () => {
+    verificacaoAgendada = false;
+    if (glDoTour.isContextLost() || window.entradaTour?.soFotos) return;
+    let compilando = false;
+    for (const item of R.info.programs) {
+      const programa = item.program;
+      if (!programa || verificados.has(programa)) continue;
+      if (compilacaoParalela && !glDoTour.getProgramParameter(programa, compilacaoParalela.COMPLETION_STATUS_KHR)) {
+        compilando = true;
+        continue;
+      }
+      verificados.add(programa);
+      if (!glDoTour.getProgramParameter(programa, glDoTour.LINK_STATUS)) {
+        console.error('Falha de compilação no tour 3D.', glDoTour.getProgramInfoLog(programa));
+        window.entradaTour.falha();
+        return;
+      }
+    }
+    if (!compilando) ultimaCompilacao = R.info.programs[R.info.programs.length-1];
+  };
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(conferir, {timeout:1500});
+  else setTimeout(conferir, 80);
+}
+
+const qPixels=MOB?2300000:3600000;
+const perfLimit=()=>{
+ const qMax=MOB?Math.min(2.5,devicePixelRatio||1):1.75;
+ return Math.max(.75,Math.min(qMax,Math.sqrt(qPixels/(innerWidth*innerHeight))));
+};
+R.setPixelRatio(perfLimit());
+R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+const carregarDetalhes=new Promise(resolve=>{
+ window.addEventListener('tour-pronto',()=>{
+  if(MOB){setTimeout(resolve,0);return;}
+  let inicioDaPausa=performance.now();
+  function aguardarPausa(){
+   if(window.entradaTour?.soFotos||R.getContext().isContextLost())return;
+   if(document.hidden||tween||stickFadeTimer||joystickPressionado||performance.now()-ultimoComando<700)inicioDaPausa=performance.now();
+   if(performance.now()-inicioDaPausa>=950){resolve();return;}
+   setTimeout(aguardarPausa,180);
+  }
+  aguardarPausa();
+ },{once:true});
+});
+let ultimoComando=-Infinity,joystickPressionado=false;
+const registrarComando=()=>{ultimoComando=performance.now();};
+document.addEventListener('pointerdown',registrarComando,true);
+document.addEventListener('keydown',registrarComando,true);
+canvas.addEventListener('pointermove',e=>{if(e.buttons)registrarComando();});
+
+/* curva de cor AgX (a mesma dos renders do Blender) em todo o tour */
+THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
+ 'vec3 agxC( vec3 x ) { vec3 x2 = x * x; vec3 x4 = x2 * x2; return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232; }\n'+
+ 'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure;\n'+
+ ' const mat3 A = mat3( 0.842479062253094, 0.0423282422610123, 0.0423756549057051, 0.0784335999999992, 0.878468636469772, 0.0784336, 0.0792237451477643, 0.0791661274605434, 0.879142973793104 );\n'+
+ ' const mat3 Ai = mat3( 1.19687900512017, -0.0528968517574562, -0.0529716355144438, -0.0980208811401368, 1.15190312990417, -0.0980434501171241, -0.0990297440797205, -0.0989611768448433, 1.15107367264116 );\n'+
+ ' vec3 v = A * max( color, vec3( 1e-10 ) ); v = clamp( log2( v ), -12.47393, 4.026069 ); v = ( v + 12.47393 ) / 16.499999; v = agxC( v );\n'+
+ ' v = pow( max( v, vec3( 0.0 ) ), vec3( 1.12 ) ); v = max( Ai * v, vec3( 0.0 ) );\n#ifdef EXCLUSIVE_DISPLAY_RGB\n vec3 srgb = 1.055 * pow( v, vec3( 0.916652 ) ) - 0.055;\n return mix( srgb, 7.65 * v * v, vec3( lessThanEqual( v, vec3( 0.072724 ) ) ) );\n#else\n return pow( v, vec3( 2.2 ) );\n#endif\n }');
+R.toneMapping=THREE.CustomToneMapping;
+
+const locais={};
+function complemento(nome){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=locais[nome]||"https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/"+nome;
+    script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
+  });
+}
+
+let exclusiva;
+try{
+  const {montarCena}=await import("../assets/cena.mjs?v=67c066981a");
+  exclusiva=await montarCena(R);
+}catch(error){
+  window.entradaTour?.falha(error instanceof TypeError?'carga da cena':'montagem ou tempo de carga da cena');
+  return;
+}
+if(!window.entradaTour?.podeIniciar)return;
+const {scene,world,roof,furn,stops:STOPS}=exclusiva;
+const cam=new THREE.PerspectiveCamera(55,1,0.04,420);
+const horaPadrao=Number($("#hr").value);
+let hora=horaPadrao;
+$("#hr").oninput=e=>{
+  hora=+e.target.value;
+  if(hora!==horaPadrao){exclusiva.setSun(hora);carregarEfeitos();}
+  else exclusiva.restaurarSol();
+  $("#hrl").textContent=Math.floor(hora)+":"+String(Math.round(hora%1*60)).padStart(2,"0");
+};
+function alvo(s){
+  const {target,height}=exclusiva.pose(s,cam.aspect);
+  return P([target[0]+exclusiva.center*100-371.5,target[1]],height);
+}
+
+const TOUR=STOPS.filter(s=>s.tour!==false);
+const P=([x,y],z)=>new V(x*S,z*S,y*S);
+let pos=new V(),look=new V(),mode='orbit',tween=null,roofOn=false,auto=false,timer=0,ti=-1;
+function fly(p1,l1,ms,done){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+   tween=null;pos.copy(p1);look.copy(l1);if(done)done();return;
+ }
+ const d=pos.distanceTo(p1);tween={p0:pos.clone(),l0:look.clone(),p1,l1,t0:performance.now(),ms,arc:Math.min(6,d*.18),done};}
+function fov(){if(mode==='eye'){const v=2*Math.atan(Math.tan(52*D2R)/cam.aspect)/D2R;cam.fov=curS?.wideBath&&!manual?(cam.aspect<.8?133:79):Math.min(108,Math.max(78,v));}else cam.fov=cam.aspect<1?62:52;cam.updateProjectionMatrix();}
+function setMode(m){if(roof.visible!==(m==='eye'||roofOn))R.shadowMap.needsUpdate=true;mode=m;fov();document.body.classList.toggle('touring',m==='eye');roof.visible=m==='eye'||roofOn;$('#bOver').classList.toggle('on',m==='orbit');
+ $('#hint').textContent=m==='eye'?'Arraste para olhar em volta · roda, pinça ou setas para andar':'Arraste para girar · roda ou pinça para aproximar · botão direito ou dois dedos para mover';}
+function overPose(){const a=cam.aspect,k=a<.7?1.75:a<1.1?1.35:1;return[new V(exclusiva.center+7*k,19*k,12.4+13*k),new V(exclusiva.center,0,11.6)];}
+function overview(){document.body.classList.remove('escolhendo-visita');$('#list').hidden=true;auto=false;clearTimeout(timer);$('#card').hidden=true;setMode('orbit');const[p,l]=overPose();fly(p,l,1600);}
+function tbar(on){const b=$('#ttb');b.style.transition='none';b.style.width='0';if(on){void b.offsetWidth;b.style.transition='width 6.5s linear';b.style.width='100%';}}
+let curS=null,manual=false,rcT=0;const anc=new V();
+function tdots(i){paradasVisiveis=TOUR;$('#cn').textContent='Exploração · '+$('#cn').textContent;$('#tprog').innerHTML=TOUR.map((_,k)=>'<i data-k="'+k+'" class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('');}
+function roomCheck(t){if(!manual||tween||t-rcT<300)return;rcT=t;if(pos.distanceTo(anc)<.7)return;const x=pos.x/S,y=pos.z/S;let best=null,bd=1e9;
+ for(const s of STOPS){for(const q of [s.c,s.e]){if(!q)continue;const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=s;}}}
+ if(best&&best!==curS){curS=best;window.__curStop=best.n;const i=TOUR.indexOf(best);if(i>=0)ti=i;$('#cn').textContent=i>=0?`${i+1} de ${TOUR.length}`:'Cômodo';$('#ch').textContent=best.n;nomeDoPainelLivre(best.n);$('#ca').textContent=best.a?best.a+' m²':'';$('#ce').textContent=best.d;tdots(i);animarLegenda();}}
+['pointerdown','wheel'].forEach(ev=>canvas.addEventListener(ev,()=>{if(mode==='eye')manual=true;}));addEventListener('keydown',()=>{if(mode==='eye')manual=true;});
+var vazia=false;
+$('#bFurn').onclick=()=>{vazia=!vazia;if(furn)furn.visible=!vazia;$('#bFurn').textContent=vazia?'Ver mobiliada':'Ver vazia';R.shadowMap.needsUpdate=true;};
+var cutOn=false;const cutP=new THREE.Plane(new THREE.Vector3(0,-1,0),1.45);
+
+function setCut(on){
+  if(cutOn===on)return;
+  cutOn=on;
+  R.localClippingEnabled=on;
+  R.shadowMap.needsUpdate=true;
+  for(const g of [world,roof,furn])g.traverse(o=>{
+    if(!o.isMesh)return;
+    o.material.clippingPlanes=on?[cutP]:[];
+    o.material.clipShadows=on;
+    o.material.needsUpdate=true;
+  });
+  $("#bCut").classList.toggle("on",on);
+}
+$("#bCut").onclick=()=>{
+  if(cutOn){setCut(false);return;}
+  overview();setCut(true);
+  const k=cam.aspect<.7?1.6:cam.aspect<1.1?1.3:1;
+  fly(new V(exclusiva.center+4*k,12*k,10.2+8.5*k),new V(exclusiva.center,0,10.2),1800);
+};
+function nPath(ax,az,bx,bz){return exclusiva.path([ax,az],[bx,bz]);}
+function checkedWalk(pts){
+  return pts.slice(1).every((p,i)=>exclusiva.segment(pts[i],p,true));
+}
+let stickFadeTimer=0;
+function cancelWalkFade(){
+ if(!stickFadeTimer)return;
+ clearTimeout(stickFadeTimer);stickFadeTimer=0;fadeEl.style.opacity=0;
+}
+function moveTo(p1,l1,ms,done){cancelWalkFade();
+ if (pos.distanceToSquared(p1)<.0004) {
+   tween=null;look.copy(l1);if(done)done();return;
+ }
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   tween=null;pos.copy(p1);look.copy(l1);if(done)done();return;
+ }
+const ax=pos.x/S,ay=pos.z/S,bx=p1.x/S,by=p1.z/S;
+ if(mode==='eye'&&pos.y<2.6&&p1.y<2.6){
+  const raw=nPath(ax,ay,bx,by);
+  if(raw){
+   const smooth=wkSmooth(raw),pth=checkedWalk(smooth)?smooth:checkedWalk(raw)?raw:null;
+   if(!pth){fadeCut(p1,l1,done);return;}
+   let L=0;const seg=[0];for(let k=1;k<pth.length;k++){L+=Math.hypot(pth[k][0]-pth[k-1][0],pth[k][1]-pth[k-1][1]);seg.push(L);}
+  if(L<4000&&L>1){const dv=look.clone().sub(pos);tween={path:pth,seg,L,t0:performance.now(),lt:performance.now(),ms:Math.max(1800,L/115*1000+1000),y0:pos.y,p1,l1,done,
+   yaw:Math.atan2(dv.z,dv.x),pit:Math.atan2(dv.y,Math.hypot(dv.x,dv.z))};return;}}}
+ if(mode==='eye'&&p1.y<2.6){fadeCut(p1,l1,done);return;}
+ fly(p1,l1,ms,done);}
+let fadeEl=null;function fadeCut(p1,l1,done){if(!fadeEl){fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b0d0c;opacity:0;pointer-events:none;transition:opacity .30s ease;z-index:5';document.body.appendChild(fadeEl);}
+ tween=null;fadeEl.style.opacity=.82;stickFadeTimer=setTimeout(()=>{stickFadeTimer=0;pos.copy(p1);look.copy(l1);fadeEl.style.opacity=0;done&&done();},330);}
+/* curvas suaves nos cantos (raio até 45 cm), como um estabilizador de câmera */
+function wkSmooth(P0){if(P0.length<3)return P0;const out=[P0[0]];for(let k=1;k<P0.length-1;k++){const a=P0[k-1],b=P0[k],c=P0[k+1],la=Math.hypot(b[0]-a[0],b[1]-a[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(45,la/2,lc/2);
+  if(r<2){out.push(b);continue;}const p=[b[0]+(a[0]-b[0])*r/la,b[1]+(a[1]-b[1])*r/la],q=[b[0]+(c[0]-b[0])*r/lc,b[1]+(c[1]-b[1])*r/lc];
+  for(let t=0;t<=1.0001;t+=1/8){const u=1-t;out.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]]);}}out.push(P0[P0.length-1]);return out;}
+const wkP=(tw,d)=>{const sg=tw.seg,pt=tw.path;let k=1;while(k<sg.length-1&&sg[k]<d)k++;const t=(d-sg[k-1])/Math.max(1e-6,sg[k]-sg[k-1]);return[pt[k-1][0]+(pt[k][0]-pt[k-1][0])*t,pt[k-1][1]+(pt[k][1]-pt[k-1][1])*t];};
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
+function walkTick(t){const tw=tween,elapsed=Math.max(0,t-tw.lt),dt=Math.min(.06,elapsed/1000);
+ tw.lt=t;tw.t0+=Math.max(0,elapsed-60);const k=Math.min(1,(t-tw.t0)/tw.ms),e=k*k*k*(k*(k*6-15)+10),d=e*tw.L;
+ const[x,y]=wkP(tw,d);
+ if(!verificarPasso(tw,d,x,y)){
+  tw.t0+=dt*1000;
+  tw.impedido=(tw.impedido||0)+dt;
+  if(tw.impedido>1.5 && folhasLivres(tw.p1.x,tw.p1.z,tw.p1.x,tw.p1.z))fadeCut(tw.p1,tw.l1,tw.done);
+  return;
+ }
+ tw.impedido=0;
+ const[ax,ay]=wkP(tw,Math.min(tw.L,d+80)),fd=tw.l1.clone().sub(tw.p1),fy=Math.atan2(fd.z,fd.x),fp=Math.atan2(fd.y,Math.hypot(fd.x,fd.z));
+ const py=(Math.hypot(ax-x,ay-y)>5)?Math.atan2(ay-y,ax-x):fy,w0=Math.max(0,Math.min(1,(k-.5)/.42)),w=w0*w0*(3-2*w0);
+ const ty=py+angD(fy,py)*w,tp=-.06+(fp+.06)*w,f=1-Math.exp(-dt/.45);tw.yaw+=angD(ty,tw.yaw)*f;tw.pit+=(tp-tw.pit)*f;
+ pos.set(x*S,pos.y,y*S);look.set(pos.x+Math.cos(tw.yaw)*Math.cos(tw.pit),pos.y+Math.sin(tw.pit),pos.z+Math.sin(tw.yaw)*Math.cos(tw.pit));
+ if(k>=1&&(Math.abs(angD(fy,tw.yaw))<.004&&Math.abs(fp-tw.pit)<.004||t>tw.t0+tw.ms+1200)){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
+
+const LUZ={baked:false};
+const exposicaoPorComodo={
+  Fachada:1.16, "Jardim e entrada":1.19, Garagem:1.09,
+  "Sala de estar e jantar":1.58, Cozinha:1.30, "Suíte":1.30,
+  Banheiro:.76, "Banheiro da suíte":.84, Quintal:.91
+};
+function adaptarExposicao(dt){
+  const alvo=LUZ.baked&&mode==="eye"?(exposicaoPorComodo[curS?.n]??1.12):1;
+  R.toneMappingExposure+=(alvo-R.toneMappingExposure)*(1-Math.exp(-5*Math.min(.10,dt)));
+}
+let luzDisponivel=false,luzPendente=false,luzDesejada=!new URLSearchParams(location.search).has("noluz");
+let luzes=true;
+const ui=$("#lz"), sw=$("#lzl");
+function exibirLuz(){
+  const compat=hora===horaPadrao&&roof.visible&&!cutOn;
+  const on=luzDisponivel&&luzDesejada&&compat;
+  if(on!==LUZ.baked){
+    exclusiva.setBaked(on);
+    LUZ.baked=on;
+  }
+  ui.hidden=!roof.visible;
+  ui.disabled=luzPendente||(luzDisponivel&&!compat);
+  ui.classList.toggle("ld",luzPendente);
+  ui.classList.toggle("on",on);
+  ui.setAttribute("aria-pressed",on);
+  const label=luzPendente?"Carregando luz realista":!luzDisponivel?"Ativar luz realista":
+    !compat?"Luz realista no horário padrão":on?"Luz realista":"Luz realista desligada";
+  if(ui.dataset.label!==label){ui.dataset.label=label;ui.innerHTML="<i></i>"+label;}
+  sw.hidden=!on;
+}
+async function carregarLuz(){
+  if(luzDisponivel||luzPendente)return;
+  luzPendente=true;
+  exibirLuz();
+  luzDisponivel=await exclusiva.prepararLuz();
+  luzPendente=false;
+  exibirLuz();
+}
+ui.onclick=()=>{
+  if(!luzDisponivel){luzDesejada=true;carregarLuz();return;}
+  luzDesejada=!luzDesejada;
+  exibirLuz();
+  if(!luzDesejada)carregarEfeitos();
+};
+function rotuloLuzes(){
+  sw.classList.toggle("on",luzes);
+  sw.setAttribute("aria-pressed",luzes);
+  sw.innerHTML="<i></i>"+(luzes?"Luzes acesas":"Luzes apagadas");
+}
+sw.onclick=()=>{luzes=!luzes;rotuloLuzes();};
+rotuloLuzes();
+if(exclusiva.luzInicial){
+  luzPendente=true;
+  luzDisponivel=await Promise.race([exclusiva.luzInicial,new Promise(resolve=>setTimeout(()=>resolve(false),350))]);
+  exclusiva.luzInicial.then(ok=>{luzPendente=false;luzDisponivel=ok;exibirLuz();});
+}
+function carregarAcabamentos(){
+  exclusiva.detalhes().then(ok=>{
+    if(!ok)return;
+    if(cutOn){setCut(false);setCut(true);}
+    document.body.dataset.detalhes="prontos";
+  });
+}
+carregarDetalhes.then(()=>{carregarAcabamentos();if(luzDesejada)carregarLuz();else carregarEfeitos();});
+window.addEventListener("online",()=>{
+  carregarDetalhes.then(carregarAcabamentos);
+  if(luzDesejada&&!luzDisponivel)carregarLuz();
+});
+
+const REEL=(()=>{let G=null,top=null,t0=performance.now(),k=0;const pin=()=>document.getElementById('pin');
+ function mk(){const b=new THREE.Box3(new V(exclusiva.center-3.6,0,2),new V(exclusiva.center+3.6,4.8,20.3));
+  const sz=new THREE.Vector3(),c=new THREE.Vector3();b.getSize(sz);b.getCenter(c);sz.x+=.3;sz.z+=.3;
+  const bx=new THREE.BoxGeometry(sz.x,sz.y,sz.z);G=new THREE.Group();G.position.copy(c);
+  const fill=new THREE.Mesh(bx,new THREE.MeshBasicMaterial({color:'#3aa8ff',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:'#8fe0ff',transparent:true,opacity:0,toneMapped:false}));
+  fill.renderOrder=edge.renderOrder=5;G.add(fill,edge);G.userData={fill,edge};scene.add(G);top=new THREE.Vector3(c.x,b.max.y+.9,c.z);}
+ function tick(){if(!G){if(performance.now()-t0>1500)mk();return;}
+  const on=mode==='orbit'&&!cutOn&&!document.body.classList.contains('touring');k+=((on?1:0)-k)*.08;
+  const w=.5+.5*Math.sin(performance.now()/650);G.visible=k>.01;G.userData.fill.material.opacity=k*(.05+.04*w);G.userData.edge.material.opacity=k*(.45+.35*w);
+  const P=pin();if(!P)return;const v=top.clone().project(cam),r=R.domElement.getBoundingClientRect();
+  const vis=on&&v.z<1&&Math.abs(v.x)<.95&&v.y<.95&&v.y>-.6;P.classList.toggle('on',vis);
+  if(vis){P.style.left=(r.left+(v.x+1)/2*r.width)+'px';P.style.top=(r.top+(1-v.y)/2*r.height)+'px';}}
+ return{tick};})();
+const percurso = ["Jardim e entrada", "Sala de estar e jantar", "Cozinha", "Suíte"]
+ .map(nome => TOUR.find(s => s.n === nome)).filter(Boolean);
+let paradasVisiveis=TOUR;
+let guiadoPorEtapas=false;
+const painelLivre = document.getElementById('card');
+const reabrirPainel = document.createElement('button');
+reabrirPainel.type = 'button';
+reabrirPainel.id = 'reabrir-painel';
+function nomeDoPainelLivre(nome) {
+  reabrirPainel.textContent = nome;
+  reabrirPainel.setAttribute('aria-label', 'Abrir cômodos e fotos: ' + nome);
+}
+nomeDoPainelLivre('Cômodos e fotos');
+reabrirPainel.setAttribute('aria-label', 'Cômodos e fotos, abrir detalhes da visita');
+reabrirPainel.hidden = true;
+painelLivre.appendChild(reabrirPainel);
+
+function mostrarPainelLivre() {
+ painelLivre.classList.remove('recolhido');
+ reabrirPainel.hidden = true;
+}
+reabrirPainel.addEventListener('click', () => {
+ mostrarPainelLivre();
+ document.getElementById('rooms').focus({preventScroll:true});
+});
+
+function recolherDurantePasso() {
+ if (painelLivre.hidden || auto || paradasVisiveis !== TOUR || !reabrirPainel.hidden) return;
+ if (!document.getElementById('list').hidden || document.querySelector('#lbx.on')) return;
+ const tinhaFoco = painelLivre.contains(document.activeElement);
+ document.getElementById('ce').hidden = true;
+ document.getElementById('cinfo').setAttribute('aria-expanded','false');
+ painelLivre.classList.add('recolhido');
+ reabrirPainel.hidden = false;
+ if (tinhaFoco) reabrirPainel.focus({preventScroll:true});
+}
+
+const animacoesLegenda=new WeakMap();
+function animarLegenda(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(const el of document.querySelectorAll('#card .ttitle,#card .tmeta')){
+  animacoesLegenda.get(el)?.cancel();
+  if(el.animate)animacoesLegenda.set(el,el.animate([
+   {opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}
+  ],{duration:550,easing:'ease'}));
+ }
+}
+function goTo(s){
+ mostrarPainelLivre();
+ canvas.tabIndex=0;
+ const focoNaBarra=document.activeElement?.closest('.dock');
+ document.body.classList.remove('escolhendo-visita');
+ manual=false;window.__curStop=s&&s.n!=='dbg'?s.n:null;if(cutOn)setCut(false);curS=s;clearTimeout(timer);setMode('eye');const i=TOUR.indexOf(s);if(i>=0)ti=i;
+ tbar(false);moveTo(P(s.e,s.ez||160),alvo(s),1700,()=>{anc.copy(pos);if(auto&&i>=0)tbar(true);if(auto&&i>=0)timer=setTimeout(()=>{const seguinte=percurso[percurso.indexOf(s)+1];if(seguinte)goTo(seguinte);else pause();},6500);});
+ $('#card').hidden=false;if(focoNaBarra&&auto)$('#cplay').focus({preventScroll:true});paradasVisiveis=(auto||guiadoPorEtapas)?percurso:TOUR;
+ const atual=paradasVisiveis.indexOf(s);
+ $('#rooms').setAttribute('aria-expanded','false');
+ $('#cn').textContent=(auto||guiadoPorEtapas?'Tour guiado · ':'Exploração · ')+(atual>=0?`${atual+1} de ${paradasVisiveis.length}`:'Cômodo');$('#ch').textContent=s.n;nomeDoPainelLivre(s.n);$('#ca').textContent=s.a?s.a+' m²':'';$('#ce').textContent=s.d;$('#tprog').innerHTML=paradasVisiveis.map((_,k)=>'<i data-k="'+k+'" class="'+(k<atual?'d':k===atual?'c':'')+'"></i>').join('');animarLegenda();
+ $('#cplay').textContent=auto?'❚❚ Pausar':'▶ Tocar';$('#list').hidden=true;$('#bList').classList.remove('on');}
+function pause(){tbar(false);if(auto){auto=false;clearTimeout(timer);$('#cplay').textContent='▶ Tocar';}}
+$('#tprog').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){const s=paradasVisiveis[+k];pause();goTo(s);}};
+$('#bTour').onclick=()=>{
+ const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ guiadoPorEtapas=reduzir;
+ auto=!reduzir;
+ goTo(percurso[0]);
+ if(reduzir)$('#cnx').focus({preventScroll:true});
+};
+ const modoInicial=new URLSearchParams(location.search).get('modo');
+function escolherVisita(){
+ guiadoPorEtapas=false;
+ pause();cancelWalkFade();tween=null;
+ document.body.classList.add('escolhendo-visita');
+ canvas.tabIndex=-1;
+ $('#card').hidden=true;$('#list').hidden=true;
+ $('#bTour').focus({preventScroll:true});
+}
+$('#bOver').onclick=overview;$('#cx').onclick=escolherVisita;
+$('#bFree').onclick=()=>{
+ guiadoPorEtapas=false;
+ pause();
+ goTo(curS || percurso[0]);canvas.focus({preventScroll:true});
+};
+
+$('#cinfo').onclick=()=>{const d=$('#ce');d.hidden=!d.hidden;$('#cinfo').classList.toggle('on',!d.hidden);$('#cinfo').setAttribute('aria-expanded',String(!d.hidden));};
+$('#cnx').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)+1)%paradasVisiveis.length]);};$('#cp').onclick=()=>{goTo(paradasVisiveis[(paradasVisiveis.indexOf(curS)-1+paradasVisiveis.length)%paradasVisiveis.length]);};
+document.addEventListener('tour-foto',pause);
+$('#cplay').onclick=()=>{if(auto)pause();else{auto=true;goTo(percurso.includes(curS)?curS:percurso[0]);}};
+$('#bNames').onclick=()=>{const l=$('#labels'),on=l.classList.toggle('off');$('#bNames').classList.toggle('on',!on);};
+$('#bRoof').onclick=()=>{roofOn=!roofOn;$('#bRoof').classList.toggle('on',roofOn);setMode(mode);};
+const roomsButton=$('#rooms'), roomList=$('#list');
+function toggleRooms(open){
+  if(open)pause();
+  roomList.hidden=!open;
+  $('#bList').classList.toggle('on',open);
+  roomsButton.setAttribute('aria-expanded',String(open));
+  if(mode==='eye')$('#card').hidden=open || !curS || document.body.classList.contains('escolhendo-visita');
+  if(open)$('#lx').focus();
+  else ($('#card').hidden?$('#bList'):roomsButton).focus({preventScroll:true});
+}
+$('#bList').onclick=()=>toggleRooms(roomList.hidden);
+roomsButton.onclick=()=>toggleRooms(true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!roomList.hidden)toggleRooms(false);});
+roomList.addEventListener('click',e=>{if(e.target.closest('li button'))roomsButton.focus();});
+$('#lx').onclick=()=>toggleRooms(false);
+const ll=$('#ll');STOPS.forEach(s=>{const li=document.createElement('li'),bt=document.createElement('button'),b=document.createElement('b'),i=document.createElement('i'),sm=document.createElement('small');
+ b.textContent=s.n;i.textContent=s.a?s.a+' m²':'';b.appendChild(i);sm.textContent=s.d;bt.append(b,sm);bt.onclick=()=>{pause();goTo(s);};li.appendChild(bt);ll.appendChild(li);});
+const LBL=STOPS.filter(s=>s.c).map(s=>{const el=document.createElement('div');el.className='lb';el.textContent=s.n;if(s.a){const sp=document.createElement('span');sp.textContent=s.a+' m²';el.appendChild(sp);}el.onclick=()=>{pause();goTo(s);};$('#labels').appendChild(el);return{s,el};});
+/* ---------- controles ---------- */
+const ptr=new Map(),sph=new THREE.Spherical();
+function rotate(dx,dy){if(mode==='orbit'){const o=pos.clone().sub(look);sph.setFromVector3(o);sph.theta-=dx*.006;sph.phi=Math.min(1.5,Math.max(.12,sph.phi-dy*.006));pos.copy(look).add(o.setFromSpherical(sph));}
+ else{const d=look.clone().sub(pos);sph.setFromVector3(d);sph.theta+=dx*.004;sph.phi=Math.min(2.6,Math.max(.4,sph.phi-dy*.004));sph.radius=1;look.copy(pos).add(d.setFromSpherical(sph));}}
+function zoom(f){if(mode==='orbit'){const o=pos.clone().sub(look),L=Math.min(70,Math.max(2.5,o.length()*f));pos.copy(look).add(o.setLength(L));}else walk((1-f)*5);}
+
+function folhasLivres(x,z,X,Z){
+  return exclusiva.segment([x/S,z/S],[X/S,Z/S]);
+}
+function verificarPasso(tw,d,x,z){
+  let origem=[pos.x/S,pos.z/S];
+  for(let i=1;i<tw.seg.length-1;i++){
+    if(tw.seg[i]<=(tw.andado??0)||tw.seg[i]>=d)continue;
+    if(!exclusiva.segment(origem,tw.path[i]))return false;
+    origem=tw.path[i];
+  }
+  if(!exclusiva.segment(origem,[x,z]))return false;
+  tw.andado=d;
+  return true;
+}
+function walk(m){
+  if(mode==="eye"&&manual&&Math.abs(m)>.0001)recolherDurantePasso();
+  const d=look.clone().sub(pos);d.y=0;d.normalize().multiplyScalar(m);
+  if(mode!=="eye"){pos.add(d);look.add(d);return;}
+  const [x,z]=exclusiva.walk([pos.x/S,pos.z/S],[(pos.x+d.x)/S,(pos.z+d.z)/S]);
+  d.set(x*S-pos.x,0,z*S-pos.z);
+  pos.add(d);look.add(d);
+}
+function alturaDosOlhos(dt){
+  const y=(exclusiva.floor(pos.x/S,pos.z/S)+160)*S;
+  const dy=(y-pos.y)*(1-Math.exp(-12*dt));
+  pos.y+=dy;look.y+=dy;
+}
+function pan(dx,dy){if(mode!=='orbit')return;const k=pos.distanceTo(look)*.0016,r=new V().setFromMatrixColumn(cam.matrix,0),u=new V().setFromMatrixColumn(cam.matrix,1),m=r.multiplyScalar(-dx*k).add(u.multiplyScalar(dy*k));pos.add(m);look.add(m);}
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});pause();});
+canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;if(tween){p.x=e.clientX;p.y=e.clientY;return;}
+ if(ptr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;p.b===2||e.shiftKey?pan(dx,dy):rotate(dx,dy);p.x=e.clientX;p.y=e.clientY;}
+ else{const[a,b]=[...ptr.values()],d0=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;p.x=e.clientX;p.y=e.clientY;
+  const d1=Math.hypot(a.x-b.x,a.y-b.y);if(d1>0)zoom(d0/d1);pan((a.x+b.x)/2-mx,(a.y+b.y)/2-my);}});
+const up=e=>ptr.delete(e.pointerId);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(!tween)zoom(Math.exp(e.deltaY*.0012));},{passive:false});
+
+const keys={},walkKeys=new Set(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright']);
+addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ if(mode!=='eye'||!walkKeys.has(key)||e.ctrlKey||e.altKey||e.metaKey||
+    e.target.closest?.('button,a,input,select,textarea,[contenteditable]')||
+    document.querySelector('#lbx.on')||document.getElementById('tour-conteudo')?.inert)return;
+ e.preventDefault();
+ pause();tween=null;cancelWalkFade();manual=true;
+ keys[key]=1;
+});
+addEventListener('keyup',e=>delete keys[e.key.toLowerCase()]);
+addEventListener('blur',()=>{for(const key of Object.keys(keys))delete keys[key];});
+
+
+/* ---------- laço ---------- */
+let PP=null,SSAO=null,FX=null;
+let BL=null;
+function prepararEfeitos(){if(!MOB&&THREE.EffectComposer&&THREE.SSAOPass&&THREE.FXAAShader&&THREE.GammaCorrectionShader){try{PP=new THREE.EffectComposer(R);SSAO=new THREE.SSAOPass(scene,cam,innerWidth,innerHeight);
+ SSAO.kernelRadius=.45;SSAO.minDistance=.00002;SSAO.maxDistance=.0011;PP.addPass(SSAO);if(!MOB&&THREE.UnrealBloomPass){BL=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.22,.55,.9);PP.addPass(BL);}PP.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));FX=new THREE.ShaderPass(THREE.FXAAShader);PP.addPass(FX);
+ if(R.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){SSAO.beautyRenderTarget.dispose();const mrt=new THREE.WebGLMultisampleRenderTarget(innerWidth,innerHeight,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat});mrt.samples=MOB?4:8;SSAO.beautyRenderTarget=mrt;FX.enabled=false;}
+ const ro=SSAO.renderOverride.bind(SSAO);SSAO.renderOverride=function(r,m,t,c,a){const hid=[];scene.traverse(o=>{if((o.isMesh||o.isSprite)&&o.visible&&(o.isSprite||o.material.transparent||o.material.alphaTest>0)){o.visible=false;hid.push(o);}});ro(r,m,t,c,a);hid.forEach(o=>o.visible=true);};
+ size();
+}catch(e){PP=null;}}}
+let efeitosSolicitados=false;
+function carregarEfeitos(){
+ if(MOB||efeitosSolicitados)return;
+ efeitosSolicitados=true;
+ carregarDetalhes.then(()=>Promise.all([
+  'shaders/CopyShader.js','shaders/SSAOShader.js','math/SimplexNoise.js',
+  'shaders/FXAAShader.js','shaders/GammaCorrectionShader.js','shaders/LuminosityHighPassShader.js'
+ ].map(complemento))).then(()=>complemento('postprocessing/EffectComposer.js'))
+ .then(()=>Promise.all([
+  'postprocessing/RenderPass.js','postprocessing/ShaderPass.js',
+  'postprocessing/SSAOPass.js','postprocessing/UnrealBloomPass.js'
+ ].map(complemento))).then(()=>{
+  if(!R.getContext().isContextLost())prepararEfeitos();
+ }).catch(()=>{});
+}
+
+let perfQuadrosLentos=0,perfAverage=0,perfChanged=performance.now(),perfEffects=true,perfRetry=0;
+let perfRoof=roof.visible;
+function perfTick(t,elapsed){
+ if(roof.visible!==perfRoof){perfRoof=roof.visible;R.shadowMap.needsUpdate=true;}
+ // A visita em primeira pessoa mantém a nitidez definida para a tela.
+ if(MOB&&mode==='eye'){
+  const cap=perfLimit();
+  if(R.getPixelRatio()!==cap)R.setDrawingBufferSize(innerWidth,innerHeight,cap);
+  return;
+ }
+ if(elapsed<=0||elapsed>250)return;
+ perfAverage=perfAverage?perfAverage*.95+elapsed*.05:elapsed;
+ perfQuadrosLentos=elapsed>26?perfQuadrosLentos+1:Math.max(0,perfQuadrosLentos-2);
+ // No toque, aguarda a soltura para realocar o buffer do canvas.
+ if((MOB&&joystickPressionado)||t-perfChanged<2000)return;
+ const current=R.getPixelRatio(),cap=perfLimit();
+ let ratio=Math.min(current,cap),effects=perfEffects;
+ const canUseEffects=PP&&!MOB&&!cutOn&&!LUZ.baked;
+ if(perfAverage>25&&perfQuadrosLentos>=24){
+  if(canUseEffects&&effects){effects=false;perfRetry=t+15000;}
+  else ratio=Math.max(Math.min(cap,MOB?1.5:1.25),ratio-.125);
+ }else if(perfAverage<(MOB?20:19)&&t-perfChanged>(MOB?2600:3500)){
+  if(ratio<cap)ratio=Math.min(cap,ratio+.25);
+  else if(canUseEffects&&!effects&&perfAverage<17&&t>=perfRetry)effects=true;
+ }
+ if(ratio===current&&effects===perfEffects)return;
+ perfChanged=t;perfQuadrosLentos=0;perfEffects=effects;
+ if(ratio!==current){
+  if(MOB)R.setDrawingBufferSize(innerWidth,innerHeight,ratio);
+  else{R.setPixelRatio(ratio);size();}
+ }
+}
+
+function size(){const w=innerWidth,h=innerHeight;
+ if(MOB)R.setDrawingBufferSize(w,h,Math.min(R.getPixelRatio(),perfLimit()));
+ else R.setSize(w,h,false);cam.aspect=w/h;fov();if(PP){const pr=R.getPixelRatio();PP.setPixelRatio(pr);PP.setSize(w,h);FX.uniforms.resolution.value.set(1/(w*pr),1/(h*pr));}}
+addEventListener('resize',size);size();
+const tmp=new V(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=performance.now(),first=true;
+
+const walkStick=(()=>{
+ const coarse=matchMedia('(pointer: coarse)');
+ const pad=document.createElement('button'),knob=document.createElement('span');
+ pad.id='walk-stick';pad.type='button';pad.hidden=true;
+ pad.setAttribute('aria-label','Arraste para andar e girar');
+ pad.appendChild(knob);document.body.appendChild(pad);
+ let pointer=null,x=0,y=0,nextLayout=0,wasActive=false;
+ let direcao='camera';
+ try{const saved=localStorage.getItem('exclusive-joystick-v2');if(saved==='cena')direcao=saved;}catch{}
+ const row=document.createElement('section');
+ row.className='tour-opcoes-secao';row.id='tour-controles-toque';row.hidden=true;
+ row.innerHTML='<h2>Controle por toque</h2><label for="tour-giro">Direção do joystick</label><select id="tour-giro"><option value="camera">Virar a câmera para o lado escolhido</option><option value="cena">Puxar a imagem para o lado escolhido</option></select><p>Para cima avança. Para baixo recua.</p>';
+ const select=row.querySelector('select');select.value=direcao;
+ select.addEventListener('change',()=>{reset();direcao=select.value;try{localStorage.setItem('exclusive-joystick-v2',direcao);}catch{}});
+ function mount(){const panel=document.querySelector('#ajp');if(!row.isConnected&&panel)panel.insertBefore(row,panel.children[1]||null);row.hidden=!coarse.matches;}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+ coarse.addEventListener?.('change',mount);
+ function reset(){
+  const id=pointer;pointer=null;x=y=0;knob.style.transform='';
+  if(joystickPressionado)registrarComando();
+  joystickPressionado=false;
+  if(id!==null&&pad.hasPointerCapture(id))pad.releasePointerCapture(id);
+ }
+ function update(e){
+  const r=pad.getBoundingClientRect(),travel=r.width*.30;
+  const dx=(e.clientX-r.left-r.width/2)/travel,dy=(e.clientY-r.top-r.height/2)/travel;
+  const length=Math.hypot(dx,dy),strength=Math.max(0,Math.min(1,(length-.16)/.84));
+  x=length?dx/length*strength:0;y=length?dy/length*strength:0;
+  knob.style.transform='translate('+x*travel+'px,'+y*travel+'px)';
+ }
+ // Bloqueia o menu e a lupa do toque longo só no joystick.
+ pad.addEventListener('contextmenu',e=>e.preventDefault());
+ pad.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+ pad.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||pointer!==null||mode!=='eye')return;
+  e.preventDefault();pad.setPointerCapture(e.pointerId);pointer=e.pointerId;joystickPressionado=true;
+  pause();tween=null;cancelWalkFade();manual=true;
+  update(e);
+ });
+ pad.addEventListener('pointermove',e=>{if(pointer===e.pointerId)update(e);});
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  pad.addEventListener(type,e=>{if(pointer===e.pointerId)reset();});
+ }
+ addEventListener('blur',reset);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+ addEventListener('resize',()=>{nextLayout=0;});
+ function layout(){
+  const card=$('#card'),dock=document.querySelector('.dock');
+  const left=parseFloat(getComputedStyle(pad).left)||12;
+  const boundary=Math.min(innerHeight-12,...[card,dock].filter(el=>el&&!el.classList.contains('recolhido')&&el.getClientRects().length)
+   .map(el=>el.getBoundingClientRect()).filter(r=>r.left<left+122).map(r=>r.top))-10;
+  const controls=Array.from(document.querySelectorAll('button, a[href], input, select, [role="button"]'))
+   .filter(el=>el!==pad&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible')
+   .map(el=>el.getBoundingClientRect());
+  for(const diameter of [112,96,80,64]){
+   let bottom=boundary;
+   for(const r of controls.filter(r=>r.right>left&&r.left<left+diameter).sort((a,b)=>b.bottom-a.bottom)){
+    if(r.top<bottom+6&&r.bottom>bottom-diameter-6)bottom=r.top-6;
+   }
+   const top=bottom-diameter;
+   if(top<8)continue;
+   pad.style.top=top+'px';pad.style.width=pad.style.height=diameter+'px';
+   pad.hidden=false;return;
+  }
+  reset();pad.hidden=true;
+ }
+ return (t,dt)=>{
+  const active=coarse.matches&&mode==='eye'&&!document.body.classList.contains('escolhendo-visita')&&!document.querySelector('#lbx.on')&&document.querySelector('#ajp')?.hidden!==false;
+  if(!active){if(wasActive){reset();pad.hidden=true;}wasActive=false;return;}
+  if(!wasActive||(pointer===null&&t>=nextLayout)){layout();nextLayout=t+160;}
+  wasActive=true;
+  if(pointer!==null){
+   // Three.js spherical theta grows to the viewer's left. Pulling the image is the inverse of turning the camera.
+   rotate((direcao==='cena'?x:-x)*225*dt,0);
+   walk(-y*1.60*dt);
+  }
+ };
+})();
+function loop(t){if(R.getContext().isContextLost()||window.entradaTour?.soFotos)return;requestAnimationFrame(loop);const elapsed=t-last,dt=Math.min(.05,elapsed/1000);last=t;
+ walkStick(t,dt);exclusiva.doorTick(dt,mode==='eye',pos.x/S,pos.z/S);exibirLuz();adaptarExposicao(dt);exclusiva.lamps(luzes,pos.x/S,pos.z/S);if(tween&&tween.path)walkTick(t);
+ else if(tween){const k=Math.min(1,(t-tween.t0)/tween.ms),e=ease(k);pos.lerpVectors(tween.p0,tween.p1,e);pos.y+=Math.sin(e*Math.PI)*tween.arc;look.lerpVectors(tween.l0,tween.l1,e);if(k>=1){const d=tween.done;tween=null;d&&d();}}
+ else if(mode==='eye'){roomCheck(t);const f=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0),r=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(f)walk(f*2.2*dt);if(r)rotate(-r*300*dt,0);}
+ if(mode==='eye'&&(!tween||tween.path)&&!stickFadeTimer)alturaDosOlhos(dt);
+ cam.position.copy(pos);cam.lookAt(look);perfTick(t,elapsed);
+ if(PP&&perfEffects&&!cutOn&&!LUZ.baked)PP.render();
+ else R.render(scene,cam);
+ conferirProgramas();
+ REEL.tick();
+ window.entradaTour?.quadro(R, nome => {
+   const comodo = STOPS.find(s => s.n === nome || s.n.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replaceAll(' ','-') === nome);
+   if (modoInicial==='guiado') {
+     const etapa=percurso.find(p => p===comodo);
+     if (!nome || etapa) { guiadoPorEtapas=matchMedia('(prefers-reduced-motion: reduce)').matches; auto=!guiadoPorEtapas; goTo(etapa || percurso[0]); return; }
+   }
+   if (modoInicial==='livre') {
+     
+     if (!nome) { pause(); goTo(percurso[0]); return; }
+   }
+   if (comodo || modoInicial) { pause(); goTo(comodo || percurso[0]); }
+ });
+ const show=mode==='orbit'&&!tween,lbs=$('#labels').style;lbs.opacity=show?1:0;lbs.visibility=show?'visible':'hidden';
+ if(show){const w=innerWidth,h=innerHeight,z=roof.visible?(3.9):1.1;for(const L of LBL){tmp.set(L.s.c[0]*S,z,L.s.c[1]*S).project(cam);if(tmp.z>1){L.el.style.display='none';continue;}L.el.style.display='';L.el.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*h}px) translate(-50%,-50%)`;}}
+ if(first){first=false;$('#load').hidden=true;}}
+setMode('eye');exibirLuz();
+ const jardim=percurso[0];pos.copy(P(jardim.e,jardim.ez||160));look.copy(alvo(jardim));
+ document.body.classList.add('escolhendo-visita');
+requestAnimationFrame(loop);
+ };
+ // A tela de entrada pode pintar antes da montagem síncrona do 3D.
+ requestAnimationFrame(()=>setTimeout(iniciarCena,0));
+}
+}
+</script>
+<script>
+(()=>{const $=s=>document.querySelector(s);
+/* abertura: some quando o 3D desenhou o primeiro quadro */
+/* cabeçalho em etiquetas */
+const sb=$('.hd .sub');if(sb){const c=document.createElement('div');c.className='chips';sb.textContent.split('·').map(x=>x.trim()).filter(Boolean).forEach(x=>{const e=document.createElement('span');e.innerHTML=x.replace(/([\d.,]+ m²)/,'<b>$1</b>');c.appendChild(e);});sb.after(c);}
+/* barra enxuta: Exibir e Estilo viram menus */
+const dock=$('.dock');if(dock){const mk=(lb,els)=>{const w=document.createElement('div');w.className='dd';const b=document.createElement('button');b.type='button';b.className='ddb';b.innerHTML=lb+'<span class="car"> ▾</span>';const p=document.createElement('div');p.className='pop panel';els.forEach(e=>e&&p.appendChild(e));w.append(b,p);
+  b.addEventListener('click',e=>{e.stopPropagation();const o=!w.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(o)w.classList.add('open');});p.addEventListener('click',e=>e.stopPropagation());return w;};
+ const sep=()=>{const e=document.createElement('span');e.className='sep';return e;};
+ const bo=$('#bOver'),bt=$('#bTour'),bl=$('#bList'),bf=$('#bFree'),vis=mk('Exibir',[$('#bCut'),$('#bRoof'),$('#bNames')]),sun=dock.querySelector('.sun');
+ [...dock.children].forEach(e=>e.remove());[bo,bt,bf,bl,sep(),vis,sep(),sun].forEach(e=>e&&dock.appendChild(e));
+ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));}
+/* dica some sozinha */
+const h=$('#hint');if(h){const g=()=>h.classList.add('gone');setTimeout(g,7000);$('#c').addEventListener('pointerdown',g,{once:true});}
+/* foto realista (render) do cômodo atual */
+const lbx=$('#lbx'),cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
+ const imagens={"Fachada":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-fachada-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-fachada-portrait.webp"},"Jardim e entrada":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-jardim-e-entrada-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-jardim-e-entrada-portrait.webp"},"Garagem":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-garagem-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-garagem-portrait.webp"},"Sala de estar e jantar":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-sala-de-estar-e-jantar-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-sala-de-estar-e-jantar-portrait.webp"},"Cozinha":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-cozinha-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-cozinha-portrait.webp"},"Corredor":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-corredor-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-corredor-portrait.webp"},"Quarto 1":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-1-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-1-portrait.webp"},"Quarto 2":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-2-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quarto-2-portrait.webp"},"Banheiro":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-portrait.webp"},"Suíte":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-suite-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-suite-portrait.webp"},"Banheiro da suíte":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-da-suite-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-banheiro-da-suite-portrait.webp"},"Serviço":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-servico-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-servico-portrait.webp"},"Quintal":{"src":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quintal-landscape.webp","retrato":"../assets/fotos/fotos-7ca4ccbdd741cd16/01-quintal-portrait.webp"}};
+ const cur=()=>imagens[$('#ch').textContent];
+ const chk=()=>{b.hidden=!cur();};
+ new MutationObserver(chk).observe($('#ch'),{childList:true,characterData:true,subtree:true});
+ const close=lbx.querySelector('button');let demais=[];
+ b.addEventListener('click',()=>{const i=cur(),nome=$('#ch').textContent,img=lbx.querySelector('img');img.src=matchMedia("(orientation: portrait)").matches?i.retrato:i.src;img.alt=nome;lbx.querySelector('.cap').innerHTML=nome+'<small>Sugestão de decoração</small>';document.dispatchEvent(new Event('tour-foto'));
+   demais=[...lbx.parentElement.children].filter(el=>el!==lbx&&!el.inert);
+   demais.forEach(el=>el.inert=true);
+   lbx.classList.add('on');lbx.inert=false;lbx.removeAttribute('aria-hidden');close.focus();});
+ const cl=()=>{if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');demais.forEach(el=>el.inert=false);demais=[];b.focus();lbx.inert=true;lbx.setAttribute('aria-hidden','true');};lbx.addEventListener('click',e=>{if(e.target===lbx||e.target===close)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();if(e.key==='Tab'&&lbx.classList.contains('on')){e.preventDefault();close.focus();}});}
+})();
+</script>
+<script>
+(()=>{const $=q=>document.querySelector(q),N='01';
+ const I=d=>'<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></i>';
+ const IC={bOver:'<path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9v10h13V9"/><path d="M10 19v-5h4v5"/>',bTour:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
+  bList:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  Exibir:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',Estilo:'<path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.2 3H16a2 2 0 0 0-1.4 3.4A2 2 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'};
+ const put=(b,k)=>{if(b&&IC[k]&&!b.querySelector('.ic')){const t=b.textContent.replace(/^[▶\s]+/,'').replace(/\s*▾\s*$/,'').trim();b.innerHTML=I(IC[k])+'<span>'+t+'</span>';}};
+ ['bOver','bTour','bList'].forEach(k=>put($('#'+k),k));document.querySelectorAll('.dock .dd>button').forEach(b=>{const t=b.textContent.trim().replace(/\s*▾$/,'');put(b,IC[t]?t:'');});
+ /* WhatsApp já dizendo onde a pessoa está no tour */
+ const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+ const msg=()=>{const s=window.__curStop;return 'Olá! Estou no tour 3D da Casa '+N+' do Residencial Exclusive'+(s?' ('+s+')':'')+' e gostaria de mais informações.';};
+ const url=()=>'https://wa.me/5548999674084?text='+encodeURIComponent(msg());
+ const cb=$('#card .cb');if(cb){const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.title='Falar no WhatsApp sobre este cômodo';a.setAttribute('aria-label','Falar no WhatsApp sobre este cômodo');a.innerHTML=WA;a.href=url();a.addEventListener('click',()=>{a.href=url();});const x=$('#cx');cb.insertBefore(a,x||null);}
+ const cta=$('#cta');if(cta)cta.addEventListener('click',()=>{if(window.__curStop)cta.href=url();});
+ /* etiqueta da casa na vista aérea */
+ const h1=$('.hd h1'),sb=$('.hd .sub');const pin=document.createElement('div');pin.id='pin';
+ pin.innerHTML='<div class="b"><b>'+(h1?h1.textContent:'Casa '+N)+'</b><span>'+(sb?sb.textContent.split('·').slice(0,2).join('·'):'')+'</span><em>Entrar na casa ›</em></div>';
+ pin.addEventListener('click',()=>{const b=$('#bTour');if(b)b.click();});document.body.appendChild(pin);
+})();
+</script>
+<style id="marca">
+:root{--gls:rgba(23,32,26,.8);--glb:rgba(244,241,235,.12);--tx:#f4f1eb;--mu:rgba(244,241,235,.62);--lime:#c2d68f;--deep:#17201a}
+html,body,button,input,select{font-family:"Archivo",system-ui,sans-serif}
+#cta,#intro p,#intro h2,#intro span,#lbx .cap,.mm button,.pvh,.home{font-family:"Archivo",system-ui,sans-serif!important}
+.panel{background:var(--gls);border-color:var(--glb);border-radius:16px;box-shadow:0 20px 50px rgba(10,14,11,.28)}
+.hd .eyebrow{color:var(--mu);letter-spacing:.14em;font-weight:600}
+.hd h1{font-weight:500;font-stretch:110%;font-size:26px;letter-spacing:-.025em}
+.chips span{background:transparent;font-weight:500;color:var(--mu)}
+.chips b{color:var(--tx);font-weight:600}
+.dock button{font-weight:500}
+.dock button:hover{background:rgba(244,241,235,.08)}
+.dock button.on{background:rgba(244,241,235,.14);color:var(--tx)}
+.dock #bTour{background:#f4f1eb;color:#17201a}
+.dock #bTour:hover{background:#fff}
+.dd .pop button.on{background:rgba(244,241,235,.1);color:var(--tx);box-shadow:inset 3px 0 0 var(--tx)}
+.lb{background:rgba(23,32,26,.84);color:#f4f1eb;border-color:rgba(244,241,235,.16);font-weight:500}
+.lb span{color:var(--lime)}
+#cta{background:#3e6114;font-weight:600;border-color:rgba(244,241,235,.22);box-shadow:0 14px 34px rgba(10,14,11,.3)}
+#cta:hover{background:#4a7419}
+#intro{background:#17201a}
+#intro p{color:var(--mu);font-weight:600}
+#intro h2{font-weight:500;font-stretch:110%;letter-spacing:-.03em;color:#f4f1eb}
+#intro .bar i{background:#f4f1eb}
+#pv .dot{background:var(--lime);box-shadow:0 0 0 4px rgba(194,214,143,.2)}
+#pv button{background:rgba(244,241,235,.08)}
+#pv button.go{background:#f4f1eb;color:#17201a}
+.tour{background:rgba(23,32,26,.86);color:#f4f1eb;border:1px solid rgba(244,241,235,.12)}
+.tprog i.d{background:rgba(244,241,235,.42)}
+.tprog i.c{background:#f4f1eb}
+.ttitle b{font-weight:500;letter-spacing:-.02em}
+.ttitle .area{background:#f4f1eb;color:#17201a;font-weight:600}
+.tour .cb button{font-weight:500}
+.tour .cb button:hover{border-color:rgba(244,241,235,.6)}
+.tour .cb .play{background:#f4f1eb;color:#17201a;border-color:#f4f1eb}
+.tour .cb .txt.on{background:rgba(244,241,235,.12);border-color:#f4f1eb}
+.ttimer i{background:linear-gradient(90deg,#9db86a,#f4f1eb)}
+.tour .cb .wa{background:#3e6114}.tour .cb .wa:hover{background:#4a7419}
+.home{background:#f4f1eb;color:#17201a;border-color:rgba(23,32,26,.12);font-weight:600}
+.home:hover{background:#fff}
+.mm{background:rgba(23,32,26,.8)}
+.mm button:hover{border-color:#f4f1eb}
+.list li b i,.r1 .area{color:var(--lime)}
+#pin{color:#f4f1eb}
+#pin .b{background:rgba(23,32,26,.88);border:1px solid rgba(244,241,235,.18);box-shadow:0 16px 40px rgba(10,14,11,.35)}
+#pin b{font-weight:600;letter-spacing:-.01em}
+#pin em{background:#f4f1eb;color:#17201a;font-weight:600}
+#pin:after{background:linear-gradient(180deg,rgba(244,241,235,.9),rgba(244,241,235,0))}
+:focus-visible{outline-color:var(--lime)}
+</style>
+<style id="luz">
+#lz{position:fixed;right:14px;bottom:86px;z-index:7;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(244,241,235,.18);
+ background:rgba(23,32,26,.84);color:#f4f1eb;font:500 13px/1 "Archivo",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+#lzl{position:fixed;right:14px;bottom:134px;z-index:7;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(244,241,235,.18);background:rgba(27,31,32,.86);color:#f4f1eb;font:inherit;font-size:13px;cursor:pointer}#lzl[hidden]{display:none}#lzl i{width:8px;height:8px;border-radius:50%;background:rgba(244,241,235,.35)}#lzl.on i{background:#ffd9a0;box-shadow:0 0 0 4px rgba(255,217,160,.22)}@media (max-width:620px){#lzl{bottom:auto;top:112px;right:10px;font-size:12px;padding:8px 12px}}
+html body #lzl{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:156px;height:40px;padding:0 12px;right:20px;top:176px;bottom:auto;border-radius:0;border:1px solid var(--glb);background:rgba(16,22,29,.86);color:var(--marfim);font:600 10.5px/1 var(--t-corpo);letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(12px)}html body #lzl[hidden]{display:none}@media (max-width:620px){html body #lzl{width:150px;height:44px;right:10px;top:166px}}
+#lz[hidden]{display:none}#lz i{width:8px;height:8px;border-radius:50%;background:rgba(244,241,235,.35)}#lz.on i{background:#c2d68f;box-shadow:0 0 0 4px rgba(194,214,143,.2)}
+#lz.ld i{animation:lzp 1s ease-in-out infinite alternate}@keyframes lzp{to{opacity:.2}}
+@media (max-width:620px){#lz{bottom:auto;top:62px;right:10px;font-size:12px;padding:8px 12px}}
+</style>
+<details id="cred3d"><summary>Créditos 3D</summary><p><a href="../assets/models/creditos.txt" target="_blank" rel="noopener">Modelos, texturas e licenças</a></p></details>
+<style>#cred3d{position:fixed;left:10px;bottom:4px;z-index:6;font:11px/1.35 system-ui,sans-serif;color:rgba(244,241,235,.72);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#cred3d summary{cursor:pointer;list-style:none}#cred3d summary::-webkit-details-marker{display:none}
+#cred3d[open]{background:rgba(18,19,20,.92);border-radius:10px;padding:8px 10px;max-width:min(300px,calc(100vw - 20px));text-shadow:none}#cred3d p{margin:6px 0 0}#cred3d a{color:inherit}</style>
+<!--tour-skin-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link id="tour-skin" rel="stylesheet" href="../assets/marca/tour.css?v=efee8b4c80">
+<script src="../assets/marca/tour.js?v=visita-4"></script>
+<!--/tour-skin-->
+<style>
+#walk-stick{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));z-index:7;
+ display:grid;place-items:center;width:112px;height:112px;padding:0;border-radius:50%;
+ border:1px solid var(--champ,#cfb789);background:rgba(16,22,29,.85);
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#walk-stick span{pointer-events:none;width:37%;height:37%;border-radius:50%;
+ background:var(--champ,#cfb789);border:2px solid var(--marfim,#f4f1eb)}
+#walk-stick[hidden]{display:none}
+body:has(#lbx.on) #walk-stick{display:none}
+@media (pointer:fine){#walk-stick{display:none}}
+</style>
+</div>
+<style>#tour-controles-toque label,#tour-controles-toque p{font-size:.8rem;margin:.4rem 0}#tour-giro{width:100%;min-height:44px;background:#222831;color:#f4f1eb;border:1px solid #b9a47c;border-radius:6px;padding:0 .3rem}#tour-giro:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  if (!canvas || !window.entradaTour) return;
+  const estado = document.getElementById('tour-anuncio');
+  const titulo = document.getElementById('ch');
+  const card = document.getElementById('card');
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+  const anunciar = () => {
+    if (!card.hidden && titulo.textContent) {
+      estado.textContent = 'Ambiente atual. ' + titulo.textContent;
+    }
+  };
+  new MutationObserver(anunciar).observe(titulo,{childList:true,characterData:true,subtree:true});
+  document.addEventListener('tour-pronto', () => {
+    for (const id of ['bCut','bRoof','bNames']) {
+      const botao = document.getElementById(id);
+      if (!botao) continue;
+      const atualizar = () => botao.setAttribute('aria-pressed', String(botao.classList.contains('on')));
+      new MutationObserver(atualizar).observe(botao,{attributes:true,attributeFilter:['class']});
+      atualizar();
+    }
+    const relogio = document.getElementById('ajr'), hora = document.getElementById('ajh');
+    if (relogio && hora) {
+      const informar = () => relogio.setAttribute('aria-valuetext', hora.textContent.trim());
+      new MutationObserver(informar).observe(hora,{childList:true,characterData:true,subtree:true});
+      informar();
+    }
+  }, {once:true});
+  function explicarMovimento() {
+    const botao = document.getElementById('bTour');
+    if (reduzir.matches) botao.setAttribute('aria-describedby','tour-sem-avanco');
+    else botao.removeAttribute('aria-describedby');
+  }
+  reduzir.addEventListener?.('change', explicarMovimento);
+  explicarMovimento();
+})();
+
+</script>
+</body>
+</html>
