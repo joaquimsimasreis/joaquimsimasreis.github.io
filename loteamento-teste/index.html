@@ -106,7 +106,7 @@ const perto=[];
 function marca(nome,[x,z],alt,info,tours){obra.updateMatrixWorld();
  const casa=(i,lz)=>({t:nome+' · Casa '+(i+1)+' · abrir tour 3D',go:'../as-empreendimentos/'+tours[i]+'/'});
  const dados=[casa(0),casa(1)];
- obra.traverse(o=>{if(o.isMesh){o.userData=Math.abs(o.position.z)<.1&&o.position.x===0?info:dados[o.position.z>0?0:1];picks.push(o);}});
+ obra.traverse(o=>{if(o.isMesh){o.userData=o.position.x===0&&o.position.z===0?{piso:dados}:dados[o.position.z>0?0:1];picks.push(o);}});
  [3.7,-3.7].forEach((lz,i)=>{const v=obra.localToWorld(new THREE.Vector3(3,0,lz)),s=texto('Casa '+(i+1)+'  ›',v.x,7.5,v.z,2.3,'rgba(14,22,18,.92)');s.userData={...dados[i]};picks.push(s);perto.push(s);});const s=texto(nome+'  ›',x,alt,z,4.2,'rgba(70,104,34,.96)');s.userData={...info};picks.push(s);return {x,z,info};}
 
 const pe=encaixa(2);bloco(0,0,0,26,.4,14.8,'#d9d5cc');
@@ -148,7 +148,8 @@ function mostra(u){card.hidden=false;h.textContent=u.t;p.textContent=u.d;a.hidde
 // lote sem obra fica vermelho ao passar o mouse (no celular, ao tocar)
 let aceso=null;
 function pinta(o){o=o&&o.userData.livre?o:null;if(o===aceso)return;if(aceso)aceso.material=aceso.userData.base;aceso=o;if(o){o.userData.base=o.material;o.material=M('#c4382f');}draw();}
-function alvoEm(e){const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);const hit=ray.intersectObjects(picks.filter(o=>o.visible))[0];return hit?hit.object:null;}
+function alvoEm(e){const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);const hit=ray.intersectObjects(picks.filter(o=>o.visible))[0];if(!hit)return null;const o=hit.object,d=o.userData.piso;
+ return d?{material:o.material,userData:d[o.parent.worldToLocal(hit.point.clone()).z>0?0:1]}:o;}
 card.querySelector('button').onclick=()=>{card.hidden=true;pinta(null);};
 const vai=o=>e=>{e.preventDefault();pinta(null);alvo.set(o.x,0,o.z);dist=70;el=.62;az=1.25;mostra(o.info);draw();};
 document.getElementById('ex').onclick=vai(exclusive);document.getElementById('cn').onclick=vai(nobre);
