@@ -21,8 +21,11 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;bor
 .acoes a{font-size:14px;padding:0 6px;text-align:center}.acoes a.fio{background:none;color:#eef3e8;border:1px solid #a9c878}
 canvas{transition:transform 9s cubic-bezier(.1,.7,.3,1)}
 body.indo canvas{pointer-events:none}body.indo header,body.indo .acoes{opacity:0;pointer-events:none;transition:opacity .5s}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;opacity:0;pointer-events:none;transition:opacity .8s}
-iframe.pronto{opacity:1;pointer-events:auto}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;opacity:0;transform:scale(1.14);pointer-events:none;transition:opacity 1.1s ease,transform 1.8s cubic-bezier(.16,.8,.24,1)}
+iframe.pronto{opacity:1;transform:none;pointer-events:auto}
+body.mergulho canvas{transition:transform .9s cubic-bezier(.5,0,.8,.4)}
+#veu{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity 1.1s ease;background:radial-gradient(circle at 50% 46%,#fffdf6,#e9f1f4 75%)}
+body.mergulho #veu{opacity:1;transition:opacity .65s ease-in}
 #aviso{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;padding:10px 18px;border-radius:999px;background:rgba(14,22,18,.92);white-space:nowrap}
 #aviso[hidden]{display:none}
 </style>
@@ -30,6 +33,7 @@ iframe.pronto{opacity:1;pointer-events:auto}
 <body>
 <header><b>Loteamento Nova Esperança</b><span>Centro, Canelinha/SC · mapa 3D em teste, ilustrativo. Toque em uma casa para abrir o tour 3D.</span></header>
 <div class="card" id="card" hidden><button type="button" aria-label="Fechar">×</button><h2></h2><p></p><a class="btn"></a></div>
+<div id="veu" aria-hidden="true"></div>
 <div id="aviso" hidden role="status">Entrando na casa…</div>
 <nav class="acoes">
 <a class="btn fio" href="#" id="ex">Exclusive</a>
@@ -169,25 +173,28 @@ function entra(u){if(dentro)return;card.hidden=true;pinta(null);
  fetch(u.go).catch(()=>{});
  const t0=performance.now();
  (function voa(){if(dentro!==d)return;const k=Math.min(1,(performance.now()-t0)/1400),s=k*k*(3-2*k),m=(a,b)=>a+(b-a)*s;
-  alvo.set(m(de.x,u.x),0,m(de.z,u.z));dist=m(de.dist,17);el=m(de.el,.24);az=de.az+volta*s;draw();
+  alvo.set(m(de.x,u.x),0,m(de.z,u.z));dist=m(de.dist,36);el=m(de.el,.3);az=de.az+volta*s;draw();
   if(k<1)return requestAnimationFrame(voa);
-  aviso.hidden=false;el0.style.transform='scale(1.35)';f.src=u.go;document.body.appendChild(f);
+  aviso.hidden=false;el0.style.transform='scale(1.18)';f.src=u.go;document.body.appendChild(f);
   const ini=performance.now();
   d.timer=setInterval(()=>{let ok=false;try{const e=f.contentDocument.getElementById('entrada-tour');ok=!!e&&e.hidden;}catch(_){}
    if(!ok&&performance.now()-ini<25000)return;
-   clearInterval(d.timer);aviso.hidden=true;f.className='pronto';
+   clearInterval(d.timer);aviso.hidden=true;
+   // chegada: um mergulho na casa, uma luz suave e o tour assentando
+   document.body.classList.add('mergulho');el0.style.transform='scale(1.9)';
+   setTimeout(()=>{if(dentro!==d)return;f.className='pronto';document.body.classList.remove('mergulho');},650);
    try{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.textContent.trim().startsWith('‹')){e.preventDefault();e.stopPropagation();history.back();}},true);}catch(_){}
   },150);
  })();}
 function sai(){const d=dentro;if(!d)return;dentro=null;clearInterval(d.timer);d.f.remove();document.getElementById('aviso').hidden=true;
- document.body.classList.remove('indo');el0.style.transform='';({dist,el,az}=d.de);alvo.set(d.de.x,0,d.de.z);draw();}
+ dentro=null;document.body.classList.remove('indo','mergulho');el0.style.transform='';({dist,el,az}=d.de);alvo.set(d.de.x,0,d.de.z);draw();}
 addEventListener('popstate',sai);
 const vai=o=>e=>{e.preventDefault();pinta(null);alvo.set(o.x,0,o.z);dist=70;el=.62;az=1.25;mostra(o.info);draw();};
 document.getElementById('ex').onclick=vai(exclusive);document.getElementById('cn').onclick=vai(nobre);
 
 // câmera: arrastar gira, dois dedos ou rolagem aproximam
 const alvo=new THREE.Vector3(0,0,0);let az=.55,el=.85,dist=0;const el0=R.domElement,ptr=new Map();let ini=null,d0=0;
-function draw(){cam.position.set(alvo.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),alvo.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(alvo);const k=Math.min(1,Math.max(.38,dist/240));scene.children.forEach(s=>{if(s.isSprite){const b=s.userData.b||(s.userData.b=s.scale.clone());s.scale.set(b.x*k,b.y*k,1);}});perto.forEach(s=>s.visible=dist<130);R.render(scene,cam);}
+function draw(){cam.position.set(alvo.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),alvo.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(alvo);const k=Math.min(1,Math.max(.38,dist/240));scene.children.forEach(s=>{if(s.isSprite){const b=s.userData.b||(s.userData.b=s.scale.clone());s.scale.set(b.x*k,b.y*k,1);}});scene.children.forEach(s=>{if(s.isSprite)s.visible=!dentro&&(!perto.includes(s)||dist<130);});R.render(scene,cam);}
 function ajusta(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!dist){const em_pe=cam.aspect<1;dist=em_pe?330:285;if(em_pe){az=.14;alvo.x=9;}}draw();}
 const zoom=f=>{dist=Math.min(420,Math.max(35,dist*f));draw();};
 el0.addEventListener('pointerdown',e=>{el0.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);ini=ptr.size===1?[e.clientX,e.clientY]:null;
