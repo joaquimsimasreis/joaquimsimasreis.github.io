@@ -137,6 +137,14 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 @keyframes aproxima{from{transform:scale(1.06)}to{transform:none}}
 @keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ficha dd small{display:block;margin-top:4px;font:500 14px/1.3 var(--sans)}
+.obras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.obras-grid .obra{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.obras-grid .foto{min-height:0;aspect-ratio:16/9}
+.obras-grid .ficha{display:flex;flex-direction:column}
+.obras-grid .ficha dl{margin-bottom:24px}
+.obras-grid .ficha .acoes{margin-top:auto}
+@media(max-width:860px){.obras-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -156,7 +164,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
   </div>
   <div class="fatos">
    <div><strong>Canelinha</strong><span>Santa Catarina</span></div>
-   <div><strong>2 casas</strong><span>no Casa Nobre</span></div>
+   <div><strong>4 casas</strong><span>em dois residenciais</span></div>
    <div><strong>Tour 3D</strong><span>no celular e computador</span></div>
    <div><strong>Visita</strong><span>agendada pelo WhatsApp</span></div>
   </div>
@@ -165,6 +173,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 
 <section id="obras"><div class="w">
  <div class="cabeca"><div><p class="olho">Nossas obras</p><h2>Escolha a casa,<br><em>entre nela.</em></h2></div><p>Fotos, medidas e passeio em 3D de cada projeto, reunidos em um só lugar.</p></div>
+ <div class="obras-grid">
  <article class="obra">
   <a class="foto" href="casa-nobre.html" aria-label="Abrir o Residencial Casa Nobre"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/portal-c2.jpg" alt="Imagem ilustrativa da fachada da Casa 2"></a>
   <div class="ficha">
@@ -179,14 +188,25 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
    <div class="acoes"><a class="btn" data-entrada-casa-nobre href="casa-nobre.html">Conhecer o residencial</a><a class="btn fio" href="casa-nobre.html#passeio">Abrir tour 3D</a></div>
   </div>
  </article>
+ <article class="obra">
+  <a class="foto" href="exclusive.html" aria-label="Abrir o Residencial Exclusive"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Render das duas fachadas do Residencial Exclusive"></a>
+  <div class="ficha">
+   <p class="olho">Centro · Canelinha, SC</p>
+   <h3>Residencial<br>Exclusive</h3>
+   <p>Duas casas prontas no Centro de Canelinha.</p>
+   <dl>
+    <div><dt>Casa&nbsp;01</dt><dd>2 quartos + 1 suíte<small>97,50&nbsp;m² de área privativa</small></dd></div>
+    <div><dt>Casa&nbsp;02</dt><dd>1 quarto + 1 suíte<small>82,14&nbsp;m² de área privativa</small></dd></div>
+    <div><dt>Terreno</dt><dd>185,75 m² cada</dd></div>
+   </dl>
+   <div class="acoes"><a class="btn" href="exclusive.html">Conhecer o residencial</a></div>
+  </div>
+ </article>
+ </div>
  <div class="galeria">
   <a href="casa-nobre.html#ambientes"><img loading="lazy" src="img/fotos/c1-sala.jpg" alt="Imagem ilustrativa da sala"><span>Sala</span></a>
   <a href="casa-nobre.html#ambientes"><img loading="lazy" src="img/fotos/c2-cozinha.jpg" alt="Imagem ilustrativa da cozinha"><span>Cozinha</span></a>
   <a href="casa-nobre.html#fotos"><img loading="lazy" src="img/fotos/c1-suite.jpg" alt="Imagem ilustrativa da suíte"><span>Suíte</span></a>
- </div>
- <div class="proxima">
-  <div><p class="olho">Em preparação</p><h3>Próxima obra</h3><p>Em breve, fotos e tour 3D aqui.</p></div>
-  <a class="btn fio" data-wa="nova" href="#contato">Quero saber primeiro</a>
  </div>
 </div></section>
 
