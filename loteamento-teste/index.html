@@ -19,11 +19,18 @@ header b{display:block;font-size:16px}header span{font-size:13px;color:#b9c6ae}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:#a9c878;color:#10170f;font-weight:700;text-decoration:none;padding:0 14px}
 .acoes{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:380px;margin:auto;padding:6px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .acoes a{font-size:14px;padding:0 6px;text-align:center}.acoes a.fio{background:none;color:#eef3e8;border:1px solid #a9c878}
+canvas{transition:transform 9s cubic-bezier(.1,.7,.3,1)}
+body.indo canvas{pointer-events:none}body.indo header,body.indo .acoes{opacity:0;pointer-events:none;transition:opacity .5s}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;opacity:0;pointer-events:none;transition:opacity .8s}
+iframe.pronto{opacity:1;pointer-events:auto}
+#aviso{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;padding:10px 18px;border-radius:999px;background:rgba(14,22,18,.92);white-space:nowrap}
+#aviso[hidden]{display:none}
 </style>
 </head>
 <body>
 <header><b>Loteamento Nova Esperança</b><span>Centro, Canelinha/SC · mapa 3D em teste, ilustrativo. Toque em uma casa para abrir o tour 3D.</span></header>
 <div class="card" id="card" hidden><button type="button" aria-label="Fechar">×</button><h2></h2><p></p><a class="btn"></a></div>
+<div id="aviso" hidden role="status">Entrando na casa…</div>
 <nav class="acoes">
 <a class="btn fio" href="#" id="ex">Exclusive</a>
 <a class="btn fio" href="#" id="cn">Casa Nobre</a>
@@ -104,7 +111,8 @@ function carro(z,cor){bloco(6,.4,z,4.4,.9,2,cor);bloco(5.6,1.3,z,2.4,.7,1.9,'#22
 // cada casa abre o próprio tour 3D (z positivo = Casa 1, negativo = Casa 2)
 const perto=[];
 function marca(nome,[x,z],alt,info,tours){obra.updateMatrixWorld();
- const casa=(i,lz)=>({t:nome+' · Casa '+(i+1)+' · abrir tour 3D',go:'../as-empreendimentos/'+tours[i]+'/'});
+ const g=obra.rotation.y,casa=i=>{const v=obra.localToWorld(new THREE.Vector3(3,0,i?-3.7:3.7));
+  return {t:nome+' · Casa '+(i+1)+' · abrir tour 3D',go:'../as-empreendimentos/'+tours[i]+'/',x:v.x,z:v.z,az:Math.atan2(Math.cos(g),-Math.sin(g))};};
  const dados=[casa(0),casa(1)];
  obra.traverse(o=>{if(o.isMesh){o.userData=o.position.x===0&&o.position.z===0?{piso:dados}:dados[o.position.z>0?0:1];picks.push(o);}});
  [3.7,-3.7].forEach((lz,i)=>{const v=obra.localToWorld(new THREE.Vector3(3,0,lz)),s=texto('Casa '+(i+1)+'  ›',v.x,7.5,v.z,2.3,'rgba(14,22,18,.92)');s.userData={...dados[i]};picks.push(s);perto.push(s);});const s=texto(nome+'  ›',x,alt,z,4.2,'rgba(70,104,34,.96)');s.userData={...info};picks.push(s);return {x,z,info};}
@@ -151,6 +159,29 @@ function pinta(o){o=o&&o.userData.livre?o:null;if(o===aceso)return;if(aceso)aces
 function alvoEm(e){const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);const hit=ray.intersectObjects(picks.filter(o=>o.visible))[0];if(!hit)return null;const o=hit.object,d=o.userData.piso;
  return d?{material:o.material,userData:d[o.parent.worldToLocal(hit.point.clone()).z>0?0:1]}:o;}
 card.querySelector('button').onclick=()=>{card.hidden=true;pinta(null);};
+
+// entrada no tour: a câmera voa até a casa enquanto o tour carrega escondido; só aparece pronto
+let dentro=null;
+function entra(u){if(dentro)return;card.hidden=true;pinta(null);
+ const de={x:alvo.x,z:alvo.z,dist,el,az},volta=((u.az-az+Math.PI*3)%(Math.PI*2))-Math.PI,aviso=document.getElementById('aviso');
+ const f=document.createElement('iframe');f.title=u.t;f.allow='fullscreen';
+ const d=dentro={f,de,timer:0};history.pushState({tour:1},'');document.body.classList.add('indo');
+ fetch(u.go).catch(()=>{});
+ const t0=performance.now();
+ (function voa(){if(dentro!==d)return;const k=Math.min(1,(performance.now()-t0)/1400),s=k*k*(3-2*k),m=(a,b)=>a+(b-a)*s;
+  alvo.set(m(de.x,u.x),0,m(de.z,u.z));dist=m(de.dist,17);el=m(de.el,.24);az=de.az+volta*s;draw();
+  if(k<1)return requestAnimationFrame(voa);
+  aviso.hidden=false;el0.style.transform='scale(1.35)';f.src=u.go;document.body.appendChild(f);
+  const ini=performance.now();
+  d.timer=setInterval(()=>{let ok=false;try{const e=f.contentDocument.getElementById('entrada-tour');ok=!!e&&e.hidden;}catch(_){}
+   if(!ok&&performance.now()-ini<25000)return;
+   clearInterval(d.timer);aviso.hidden=true;f.className='pronto';
+   try{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.textContent.trim().startsWith('‹')){e.preventDefault();e.stopPropagation();history.back();}},true);}catch(_){}
+  },150);
+ })();}
+function sai(){const d=dentro;if(!d)return;dentro=null;clearInterval(d.timer);d.f.remove();document.getElementById('aviso').hidden=true;
+ document.body.classList.remove('indo');el0.style.transform='';({dist,el,az}=d.de);alvo.set(d.de.x,0,d.de.z);draw();}
+addEventListener('popstate',sai);
 const vai=o=>e=>{e.preventDefault();pinta(null);alvo.set(o.x,0,o.z);dist=70;el=.62;az=1.25;mostra(o.info);draw();};
 document.getElementById('ex').onclick=vai(exclusive);document.getElementById('cn').onclick=vai(nobre);
 
@@ -166,7 +197,7 @@ el0.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return
  else if(ptr.size===2){const [q,w]=[...ptr.values()],d=Math.hypot(q[0]-w[0],q[1]-w[1]);if(d0&&d)zoom(d0/d);d0=d;}});
 const solta=e=>{ptr.delete(e.pointerId);};
 el0.addEventListener('pointerup',e=>{solta(e);if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8)return;ini=null;
- const o=alvoEm(e);if(o&&o.userData.go){location.href=o.userData.go;return;}pinta(o);if(o)mostra(o.userData);else card.hidden=true;});
+ const o=alvoEm(e);if(o&&o.userData.go){entra(o.userData);return;}pinta(o);if(o)mostra(o.userData);else card.hidden=true;});
 el0.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||ptr.size)return;const o=alvoEm(e);pinta(o);el0.style.cursor=o?'pointer':'';el0.title=o?o.userData.t:'';});
 el0.addEventListener('pointercancel',solta);
 el0.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9);},{passive:false});
