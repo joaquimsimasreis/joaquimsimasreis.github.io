@@ -1227,18 +1227,12 @@ function wall(x1,y1,x2,y2,h,ops=[],o={}){
   else if(p.k==='door'){seg(p.a,p.a+4,0,p.h,jambM,t+3,true,true);seg(e-4,e,0,p.h,jambM,t+3,true,true);seg(p.a,e,p.h-4,p.h,jambM,t+3,true,true);leaf(hor?x1+(p.flip?e-4:p.a+4):x1,hor?y1:y1+(p.flip?e-4:p.a+4),hor,p.w-8,p.side,p.flip);seg(p.a,e,0,1.8,sillM,t+2,false,true);}
   else if(p.k==='slide'){const dh=p.mz||p.h,f=4;seg(p.a,e,0,1.8,sillM,t+2,false,true);seg(p.a,p.a+3,0,dh,frameM,t+2,true,true);seg(e-3,e,0,dh,frameM,t+2,true,true);seg(p.a,e,dh-3,dh,frameM,t+2,true,true);
    if(p.mz){seg(p.a,e,p.mz,top,glassM,1.5,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);}
-   const full=p.w-6,W=p.panels===2?(full+4)/2:full,dir=p.dir||-1,g=new THREE.Group(),off=(t/2+2.5)*(p.face||1),hh=dh-3;
+   const W=p.w-6,dir=p.dir||-1,g=new THREE.Group(),off=(t/2+2.5)*(p.face||1),hh=dh-3;
    const pb=(a0,a1,z0,z1,m,th)=>{const b=new THREE.Mesh(BG,m);b.scale.set((a1-a0)*S,(z1-z0)*S,th*S);b.position.set((a0+a1)/2*S,(z0+z1)/2*S,0);b.castShadow=b.receiveShadow=true;g.add(b);};
    pb(f,W-f,f,hh-f,glassM,1.2);pb(0,W,0,f,frameM,4);pb(0,W,hh-f,hh,frameM,4);pb(0,f,0,hh,frameM,4);pb(W-f,W,0,hh,frameM,4);pb(f,W-f,hh*.62,hh*.62+3,frameM,3);
    g.position.set((hor?x1+p.a+3:x1+off)*S,0,(hor?y1+off:y1+p.a+3)*S);g.rotation.y=hor?0:-Math.PI/2;g.userData.door=1;world.add(g);
-   if(p.panels===2){
-     const fixed=new THREE.Group();fixed.position.copy(g.position);fixed.rotation.copy(g.rotation);world.add(fixed);
-     for(const child of g.children)fixed.add(child.clone());
-     fixed.position.z-=5*S;g.position.x+=(full-W)*S;
-    }
-    const c=g.position.clone(),o=c.clone(),travel=p.panels===2?full-W:W-6;
-    if(hor)o.x+=dir*travel*S;else o.z+=dir*travel*S;
-   (window.DOORS=window.DOORS||[]).push({g,slide:1,c,o,cx:(hor?x1+(p.panels===2?e-W*.5:(p.a+e)/2):x1)*S,cz:(hor?y1:y1+(p.a+e)/2)*S,k:0,tg:0});}
+   const c=g.position.clone(),o=c.clone();if(hor)o.x+=dir*(W-6)*S;else o.z+=dir*(W-6)*S;
+   (window.DOORS=window.DOORS||[]).push({g,slide:1,c,o,cx:(hor?x1+(p.a+e)/2:x1)*S,cz:(hor?y1:y1+(p.a+e)/2)*S,k:0,tg:0});}
   else{const f=4;seg(p.a,e,s,top,glassM,1.5,false,true);seg(p.a,e,s,s+f,frameM,6,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);seg(p.a,p.a+f,s,top,frameM,6,false,true);seg(e-f,e,s,top,frameM,6,false,true);
    if(p.w>100&&!p.nm)seg(p.a+p.w/2-2,p.a+p.w/2+2,s,top,frameM,6,false,true);if(p.mz)seg(p.a,e,p.mz-2,p.mz+2,frameM,6,false,true);if(s>0)seg(p.a-4,e+4,s-3,s,sillM,t+8,true,true);}
   cur=e;});
@@ -1320,16 +1314,44 @@ const isExterior=new Set(left?['A','B','D','E','I','K','N','O','Q','R','S','T','
 const openingBounds=plan.esquadrias.flatMap(e=>e.partes.map(p=>({...e,id:p.parede,r:bounds(p.poligono_cm)})));
 const service=plan.ambientes.find(r=>r.nome==='Serviço');
 const [serviceX,serviceBack,serviceRight]=bounds(service.poligono_cm);
-const serviceWalls=left?[]:[
-  {id:'servico-fundos',espessura_cm:15,faixa_total_cm:rectangle([serviceX-15,serviceBack-15,serviceRight,serviceBack])},
-  {id:'servico-lateral',espessura_cm:15,faixa_total_cm:rectangle([serviceX-15,serviceBack,serviceX,serviceBack+15])}
-];
+const walls=plan.paredes.filter(w=>w.id!==(left?'N':'D'));
+const formerPartition=left?null:plan.paredes.find(w=>w.id==='D').faixa_total_cm;
 if(!left){
-  const door=openingBounds.find(e=>e.id==='D');
-  door.r=[serviceX,door.r[1],serviceRight,door.r[3]];
+  const jamb=3, frame=4, top=210, overlap=2;
+  const start=serviceX+jamb, end=serviceRight-jamb;
+  const width=(end-start+2*overlap)/3, stride=width-overlap;
+  const head=top-frame, leafTop=head-2.5, leafBase=1.7;
+  box(serviceX,serviceBack,serviceRight,serviceBack+15,top,H,wallM);
+  box(serviceX,serviceBack,serviceX+jamb,serviceBack+15,0,head,frameM);
+  box(serviceRight-jamb,serviceBack,serviceRight,serviceBack+15,0,head,frameM);
+  box(start,serviceBack,end,serviceBack+15,head,top,frameM);
+  box(start,serviceBack,end,serviceBack+15,.2,.65,frameM);
+  for(let i=0;i<3;i++){
+    const track=serviceBack+2.3+i*5.2;
+    box(start,track-.65,end,track+.65,.65,1.2,frameM);
+    box(start,track-.65,end,track+.65,head-1.4,head,frameM);
+    const g=new THREE.Group();
+    g.name='Porta do quintal · folha '+(i+1);
+    g.userData.door=i>0;
+    g.position.set((start+i*stride)*S,0,track*S);
+    world.add(g);
+    box(0,-1.8,width,1.8,leafBase,leafBase+frame,frameM,g);
+    box(0,-1.8,width,1.8,leafTop-frame,leafTop,frameM,g);
+    box(0,-1.8,frame,1.8,leafBase+frame,leafTop-frame,frameM,g);
+    box(width-frame,-1.8,width,1.8,leafBase+frame,leafTop-frame,frameM,g);
+    box(frame,-.5,width-frame,.5,leafBase+frame,leafTop-frame,glassM,g,false);
+    if(!i)continue;
+    const c=g.position.clone();
+    const o=c.clone();o.x=start*S;
+    (window.DOORS||=[]).push({g,slide:1,c,o,cx:(start+end)/2*S,cz:serviceBack*S,k:0,tg:0});
+  }
+  box(serviceX,serviceBack-30,serviceRight,serviceBack,-31,-.15,concM);
+  box(serviceX+.5,serviceBack-60,serviceRight-.5,serviceBack-30,-31,-15,concM);
+  box(serviceX-.38,serviceBack+15,serviceX+1.2,1815,0,8,baseM,world,false);
+  box(serviceRight-1.2,serviceBack+15,serviceRight+.08,1079.5,0,8,baseM,world,false);
+  box(serviceRight-1.2,1179.5,serviceRight+.08,1322.5,0,8,baseM,world,false);
 }
-for(const w of [...plan.paredes,...serviceWalls]){
-  if(left&&w.id==='N')continue;
+for(const w of walls){
   let [a,b,c,d]=bounds(w.faixa_total_cm);
   const hor=c-a>d-b,t=w.espessura_cm;
   if(left&&w.id==='O')b=1281;
@@ -1340,7 +1362,7 @@ for(const w of [...plan.paredes,...serviceWalls]){
     const flip=/dobradiça (à direita|no lado da frente)/i.test(e.sentido_abertura||'');
     const side=hor?(/rumo aos fundos/i.test(e.sentido_abertura||'')?-1:1):(/à esquerda/i.test(e.sentido_abertura||'')?-1:1);
     return {a:lo-start+t/2,w:hi-lo,s:e.peitoril_cm||0,h:e.altura_cm||417,
-      k:slide?'slide':hinge?'door':'window',dir:-1,flip,side,panels:!left&&e.id==='D'?2:1,
+      k:slide?'slide':hinge?'door':'window',dir:-1,flip,side,
       mz:e.altura_cm?undefined:210};
   });
   const height=highWall?HS:H;
@@ -1355,14 +1377,15 @@ for(const w of [...plan.paredes,...serviceWalls]){
     clad(facing,hor?(front?d+.1:b-.1):(w.id==='A'?a-.1:c+.1),start,end,0,height,mat,1.5,holes);
   }
 }
-const footprint=[...plan.ambientes.map(r=>r.poligono_cm),...[...plan.paredes,...serviceWalls].map(w=>w.faixa_total_cm),garageRoof,tall];
+const footprint=[...plan.ambientes.map(r=>r.poligono_cm),...plan.paredes.map(w=>w.faixa_total_cm),garageRoof,tall];
 fill(footprint,p=>{
   if(!footprint.some(s=>inside(p,s)))return '';
   const room=plan.ambientes.find(o=>inside(p,o.poligono_cm));
   const top=inside(p,tall)?HS:inside(p,garageRoof)?H-5:H;
-  const type=room?.nome==='Garagem'?'garagem':/WC|Serviço/.test(room?.nome||'')?'molhado':
+  const integrated=!left&&(room===service||inside(p,formerPartition));
+  const type=room?.nome==='Garagem'?'garagem':!integrated&&/WC|Serviço/.test(room?.nome||'')?'molhado':
     /Quarto|Suíte/.test(room?.nome||'')?'quarto':'social';
-  return [type,top,room?.piso_z_cm||0].join(',');
+  return [type,top,integrated?0:room?.piso_z_cm||0].join(',');
 },(r,key)=>{
   const [kind,top,z]=key.split(',');
   const mat={garagem:garageM,molhado:wetM,quarto:matRoom,social:matSocial}[kind];
@@ -2226,7 +2249,7 @@ function setSun(h){R.shadowMap.needsUpdate=true;
  $('#hrl').textContent=Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0');}
 
 /* ---------- cômodos e tour ---------- */
-const STOPS=[{"n":"Fachada","e":[371,2910],"ez":160,"l":[364,1905],"lz":205,"d":"Fachada do Residencial Exclusive, em Canelinha."},{"n":"Jardim e entrada","e":[270,2388],"ez":160,"l":[249,1875],"lz":125,"d":"Acesso social pelo jardim da frente."},{"n":"Garagem","a":"15,72","c":[620,2155],"e":[620,2155],"ez":160,"l":[486,1670],"lz":94,"d":"Garagem coberta com acesso pelo portão de veículos."},{"n":"Sala de estar e jantar","a":"13,79","c":[213,1516],"e":[213,1516],"ez":160,"l":[90,1710],"lz":105,"d":"Sala de estar e jantar."},{"n":"Cozinha","a":"9,48","c":[166,1208],"e":[166,1208],"ez":160,"l":[49,1000],"lz":108,"d":"Cozinha."},{"n":"Corredor","a":"1,38","c":[320,1142],"e":[320,1142],"ez":160,"l":[192,1136],"lz":124,"d":"Corredor."},{"n":"Serviço","a":"6,02","c":[169,737],"e":[169,737],"ez":160,"l":[51,849],"lz":98,"d":"Ambiente coberto e fechado, ligado à cozinha por porta de correr de vidro."},{"n":"Banheiro","a":"3,45","c":[472,1174],"e":[472,1174],"ez":160,"l":[549,1109],"lz":89,"d":"Banheiro com box de vidro até o teto."},{"n":"Quarto","a":"9,07","c":[314,1280],"e":[314,1280],"ez":160,"l":[492,1441],"lz":97,"d":"Quarto."},{"n":"Suíte","a":"11,85","c":[320,958],"e":[320,958],"ez":160,"l":[397,746],"lz":99,"d":"Suíte."},{"n":"Banheiro da suíte","a":"3,45","c":[473,978],"e":[473,978],"ez":160,"l":[548,1025],"lz":91,"d":"Banheiro com box de vidro até o teto."},{"n":"Quintal","e":[657,405],"ez":160,"l":[414,181],"lz":95,"d":"Gramado nos fundos com área de descanso."}];
+const STOPS=[{"n":"Fachada","e":[371,2910],"ez":160,"l":[364,1905],"lz":205,"d":"Fachada do Residencial Exclusive, em Canelinha."},{"n":"Jardim e entrada","e":[270,2388],"ez":160,"l":[249,1875],"lz":125,"d":"Acesso social pelo jardim da frente."},{"n":"Garagem","a":"15,72","c":[620,2155],"e":[620,2155],"ez":160,"l":[486,1670],"lz":94,"d":"Garagem coberta com acesso pelo portão de veículos."},{"n":"Sala de estar e jantar","a":"13,79","c":[213,1516],"e":[213,1516],"ez":160,"l":[90,1710],"lz":105,"d":"Sala de estar e jantar."},{"n":"Cozinha","a":"9,48","c":[166,1208],"e":[166,1208],"ez":160,"l":[78,871],"lz":112,"d":"Integrada à área de serviço, com vista para o quintal."},{"n":"Corredor","a":"1,38","c":[320,1142],"e":[320,1142],"ez":160,"l":[192,1136],"lz":124,"d":"Corredor."},{"n":"Serviço","a":"6,02","c":[178,790],"e":[178,790],"ez":160,"l":[122,655],"lz":111,"d":"Área coberta e integrada à cozinha, com porta de vidro de três folhas para o quintal."},{"n":"Banheiro","a":"3,45","c":[472,1174],"e":[472,1174],"ez":160,"l":[549,1109],"lz":89,"d":"Banheiro com box de vidro até o teto."},{"n":"Quarto","a":"9,07","c":[314,1280],"e":[314,1280],"ez":160,"l":[492,1441],"lz":97,"d":"Quarto."},{"n":"Suíte","a":"11,85","c":[320,958],"e":[320,958],"ez":160,"l":[397,746],"lz":99,"d":"Suíte."},{"n":"Banheiro da suíte","a":"3,45","c":[473,978],"e":[473,978],"ez":160,"l":[548,1025],"lz":91,"d":"Banheiro com box de vidro até o teto."},{"n":"Quintal","e":[181,460],"ez":160,"l":[134,653],"lz":113,"d":"Gramado nos fundos, com acesso pela porta de correr da área de serviço."}];
 const TOUR=STOPS.filter(s=>s.tour!==false);
 const P=([x,y],z)=>new V(x*S,z*S,y*S);
 let pos=new V(),look=new V(),mode='orbit',tween=null,roofOn=false,auto=false,timer=0,ti=-1;
@@ -2374,7 +2397,7 @@ function ajustarVertices(THREE, pontos, matriz, ajustes) {
     pontos.setXYZ(i,vertice.x,vertice.y,vertice.z);
   }
 }
-const ajustesSuperficies={"lm_0_55_1250_24_":[[0,0.004,-0.004]],"lm_0_153_659_24_":[[0,0.004,-0.004],[2,0.004,0]],"lm_0_n16_659_24_":[[0,0.004,-0.004],[2,0.004,0]],"lm_256_105_915_24_":[[0,0,-0.004]],"lm_39_43_790_1764_":[[1,-0.004,-0.004],[2,0.004,0],[0,0,-0.004]],"lm_52_43_785_148_":[[1,-0.004,-0.004]],"lm_628_80_1205_24_":[[2,0,-0.004]],"lm_628_263_1205_24_":[[2,0,-0.004]],"lm_148_314_1823_24_":[[2,0.004,-0.004]],"lm_23_314_1873_24_":[[0,0,-0.004],[2,0.004,-0.004]],"lm_45_314_1848_24_":[[0,0.004,-0.004],[2,0.004,0]],"lm_140_258_915_24_":[[0,0,-0.004]],"lm_148_384_1815_24_":[[2,0,-0.004]],"lm_281_105_1060_24_":[[1,0,-0.04]],"lm_364_105_1060_24_":[[1,0,-0.04]],"lm_365_105_946_24_":[[1,0,-0.04]],"lm_365_105_1019_24_":[[1,0,-0.04]],"lm_365_105_1131_24_":[[1,0,-0.04]],"lm_365_105_1204_24_":[[1,0,-0.04]],"lm_281_105_1205_24_":[[1,0,-0.04]],"lm_364_105_1205_24_":[[1,0,-0.04]],"lm_295_105_1725_24_":[[1,0,-0.04]],"lm_295_105_1819_24_":[[1,0,-0.04]]};
+const ajustesSuperficies={"lm_0_55_1250_24_":[[0,0.004,-0.004]],"lm_256_105_915_24_":[[0,0,-0.004]],"lm_39_43_790_1764_":[[1,-0.004,-0.004],[2,0.004,0],[0,0,-0.004]],"lm_52_43_785_148_":[[1,-0.004,-0.004]],"lm_628_80_1205_24_":[[2,0,-0.004]],"lm_628_263_1205_24_":[[2,0,-0.004]],"lm_148_314_1823_24_":[[2,0.004,-0.004]],"lm_23_314_1873_24_":[[0,0,-0.004],[2,0.004,-0.004]],"lm_45_314_1848_24_":[[0,0.004,-0.004],[2,0.004,0]],"lm_148_384_1815_24_":[[2,0,-0.004]],"lm_281_105_1060_24_":[[1,0,-0.04]],"lm_364_105_1060_24_":[[1,0,-0.04]],"lm_365_105_946_24_":[[1,0,-0.04]],"lm_365_105_1019_24_":[[1,0,-0.04]],"lm_365_105_1131_24_":[[1,0,-0.04]],"lm_365_105_1204_24_":[[1,0,-0.04]],"lm_281_105_1205_24_":[[1,0,-0.04]],"lm_364_105_1205_24_":[[1,0,-0.04]],"lm_295_105_1725_24_":[[1,0,-0.04]],"lm_295_105_1819_24_":[[1,0,-0.04]]};
 const geometriaDeColisao=new WeakMap();
 function caixaDeColisao(o,caixa){
  const original=geometriaDeColisao.get(o);
@@ -2694,7 +2717,7 @@ const REEL=(()=>{let G=null,top=null,t0=performance.now(),k=0;const pin=()=>docu
   const vis=on&&v.z<1&&Math.abs(v.x)<.95&&v.y<.95&&v.y>-.6;P.classList.toggle('on',vis);
   if(vis){P.style.left=(r.left+(v.x+1)/2*r.width)+'px';P.style.top=(r.top+(1-v.y)/2*r.height)+'px';}}
  return{tick};})();
-const percurso = ["Jardim e entrada","Sala de estar e jantar","Cozinha","Suíte"]
+const percurso = ["Jardim e entrada","Sala de estar e jantar","Cozinha","Serviço","Quintal"]
  .map(nome => TOUR.find(s => s.n === nome)).filter(Boolean);
 let paradasVisiveis=TOUR;
 let guiadoPorEtapas=false;
