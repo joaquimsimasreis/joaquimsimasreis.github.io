@@ -58,7 +58,7 @@ function draw(){
  targets=[];labels=[];
  for(const l of parcels){
   const pts=P(l.poly), cx=l.poly.reduce((s,o)=>s+o[0],0)/4, cz=l.poly.reduce((s,o)=>s+o[2],0)/4;
-  const sel=l.n===active, hi=l.n===hover, available=!!l.price;
+  const sel=l.n===active, hi=l.n===hover, available=!!LOTS[l.n-1].price;
   const topY=8;
   const raised=l.poly.map(o=>[o[0],topY,o[2]]);
   const shape=P(raised), shade=available?'#3b5934':'#633d38';
