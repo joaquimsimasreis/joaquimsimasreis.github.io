@@ -393,7 +393,16 @@ body #card #reabrir-painel:hover {background:#ffffff18}
 }
 #c:focus-visible { outline-offset:-4px; }
 </style>
-<style>
+<script>
+const versoesExclusive={"luz/ex02.glb":"a1bec3a5c6eb77b2","luz/ex02-lm-v3.webp":"eab56b8b3b6909aa","luz/ex02-lm-m-v3.webp":"7a388b9134298a31","luz/ex02-lamp-v3.webp":"5dcb9dc60664d89d","luz/ex02-lamp-m-v3.webp":"28d070a04e16f896","luz/ex02.glb.pack":"75a213630c234774","exclusive/assets/fotos/v3-02-fachada.jpg":"a4b983f8a0ee7164","exclusive/assets/fotos/v3-02-jardim.jpg":"d5efe692ecf01e8d","exclusive/assets/fotos/v3-02-garagem.jpg":"6b7140537884d3d9","exclusive/assets/fotos/v3-02-sala.jpg":"577616afef055932","exclusive/assets/fotos/v3-02-cozinha.jpg":"8b47ab54e795ff2f","exclusive/assets/fotos/v3-02-corredor.jpg":"2ff707314834fd98","exclusive/assets/fotos/v3-02-servico.jpg":"32629d914dae7165","exclusive/assets/fotos/v3-02-banheiro.jpg":"d3c3cf5fd5713365","exclusive/assets/fotos/v3-02-quarto.jpg":"e145a3766d33d982","exclusive/assets/fotos/v3-02-suite.jpg":"6c697cbef8cf354f","exclusive/assets/fotos/v3-02-banho-suite.jpg":"42c2dfd1e3c2cd4b","exclusive/assets/fotos/v3-02-quintal.jpg":"33b358ad8d8882eb","img/pano/ex02-00.jpg":"48c35ae794573ffa","img/pano/m/ex02-00.jpg":"48c35ae794573ffa","img/pano/ex02-01.jpg":"d4c2fc6ee642f5f9","img/pano/m/ex02-01.jpg":"d4c2fc6ee642f5f9","img/pano/ex02-02.jpg":"6b50ae3acfa6e413","img/pano/m/ex02-02.jpg":"6b50ae3acfa6e413","img/pano/ex02-03.jpg":"b29de6e1659de9a4","img/pano/m/ex02-03.jpg":"b29de6e1659de9a4","img/pano/ex02-04.jpg":"48b9c9886a32b0c6","img/pano/m/ex02-04.jpg":"48b9c9886a32b0c6","img/pano/ex02-05.jpg":"ab2154f2a1c15863","img/pano/m/ex02-05.jpg":"ab2154f2a1c15863","img/pano/ex02-06.jpg":"1a2035d014178d93","img/pano/m/ex02-06.jpg":"1a2035d014178d93","img/pano/ex02-07.jpg":"2e9377da4108709c","img/pano/m/ex02-07.jpg":"2e9377da4108709c","img/pano/ex02-08.jpg":"1d4236aaaf68216b","img/pano/m/ex02-08.jpg":"1d4236aaaf68216b","img/pano/ex02-09.jpg":"af38bf8250a373e8","img/pano/m/ex02-09.jpg":"af38bf8250a373e8","img/pano/ex02-10.jpg":"c370363e1131a3f0","img/pano/m/ex02-10.jpg":"c370363e1131a3f0","img/pano/ex02-11.jpg":"f88994a2045683d8","img/pano/m/ex02-11.jpg":"f88994a2045683d8"};
+const raizExclusive=new URL('../../',location.href);
+function midiaComVersao(url){
+  const arquivo=new URL(url,location.href);
+  const versao=versoesExclusive[arquivo.pathname.slice(raizExclusive.pathname.length)];
+  if(versao)arquivo.searchParams.set('v',versao);
+  return arquivo.href;
+}
+</script><style>
 .hd .decoracao-nota{margin:8px 0 0;color:var(--marfim,#f4f1eb);font:500 11px/1.3 system-ui}
 .cabecalho-caminhada{display:none}
 body.touring .cabecalho-caminhada{display:grid;position:fixed;z-index:6;gap:4px;justify-items:start;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px))}
@@ -403,7 +412,7 @@ body.touring .cabecalho-caminhada .home{position:static}
 <body>
 <main id="entrada-tour" data-casa="2">
   <figure class="entrada-visual">
-    <img id="entrada-foto" src="../assets/fotos/casa-02.jpg" alt="Fachada da Casa 02" width="1600" height="800" fetchpriority="high">
+    <img id="entrada-foto" src="../assets/fotos/casa-02.jpg?v=undefined" alt="Fachada da Casa 02" width="1600" height="800" fetchpriority="high">
     <p id="entrada-foto-indisponivel" class="entrada-foto-indisponivel" hidden>Foto indisponível no momento.</p>
     <figcaption>Imagem ilustrativa · Sugestão de decoração</figcaption>
   </figure>
@@ -455,7 +464,10 @@ body.touring .cabecalho-caminhada .home{position:static}
   }
 
   function selecionar(valor,retentar=false){
-    if(![...comodo.options].some(o=>o.value===valor))valor=comodo.options[0].value; ambienteDaFoto=valor;comodo.value=valor;foto.src='../assets/fotos/'+valor+(retentar?'?r='+Date.now():'');
+    if(![...comodo.options].some(o=>o.value===valor))valor=comodo.options[0].value; ambienteDaFoto=valor;comodo.value=valor;
+    const origem=new URL(midiaComVersao('../assets/fotos/'+valor));
+    if(retentar)origem.searchParams.set('r',Date.now());
+    foto.src=origem.href;
     foto.alt=comodo.selectedOptions[0]?.textContent||'Fachada';estadoFoto();
   }
 
@@ -503,7 +515,7 @@ body.touring .cabecalho-caminhada .home{position:static}
 
   function aguardar() {
     clearTimeout(limite);
-    if (!pronto && !indisponivel && !somenteFotos && !document.hidden) limite = setTimeout(falha, 12000);
+    if (!pronto && !indisponivel && !somenteFotos && !document.hidden) limite = setTimeout(falha, 60000);
   }
 
   function quadroTemCena(renderer) {
@@ -776,7 +788,8 @@ async function carregarGlb(loader,url){
   const arquivo=new URL(url,location.href);
   try{
    const pack=new URL(arquivo);pack.pathname+='.pack';
-   const r=await fetch(pack,{priority:'low'});
+   pack.searchParams.delete('v');
+   const r=await fetch(midiaComVersao(pack),{priority:'low'});
    if(r.ok&&r.body){
     const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     return await new Promise((ok,erro)=>loader.parse(bytes,new URL('.',arquivo).href,ok,erro));
@@ -1301,6 +1314,55 @@ const tall=plan.pe_direito.zona_alta_projecao_cm;
 const garageRoof=rectangle(left?[190.5,1531,658,2010]:[302.5,1547.5,667,2026]);
 const wetM=MT(T.wet,.51),concM=MT(T.conc,.92,.35),grassM=MT(T.grass,1,.3);
 const garageM=MT(T.garage,.55),showerM=MT(T.btile,.55);
+const pavers=new THREE.MeshStandardMaterial({map:T.pav,color:'#dedbd2',roughness:.82,envMapIntensity:.3});
+const concretoEntrada=M('#d0cec7',{roughness:.86,envMapIntensity:.3});
+const soleiraEntrada=dados=>dados.casa==='01'?1874:1830;
+function pisosDaEntrada(dados,pai,cotaGaragem){
+  const pisos=[];
+  const garagem=dados.garagem.piso_cm;
+  const [, , , fimGaragem]=bounds(garagem);
+  const [veiculo,social]=['deslizante','giro'].map(tipo=>bounds(dados.portoes.find(p=>p.tipo===tipo).partes[0].poligono_cm));
+  const [a,,b,rua]=social, pedestre=[(a+b)/2-40,(a+b)/2+40];
+  const pisoGaragem=cotaGaragem+.2; // Mesmo acabamento do piso coberto (floor acrescenta 2 mm).
+  const placa=-27, comecoPlacas=2000, profundidade=79, passo=83;
+  const nomear=(mesh,nome)=>{
+    mesh.name=nome;
+    mesh.userData.piso=true;
+    mesh.userData.pisoEntrada=nome;
+    pisos.push(mesh);
+    return mesh;
+  };
+  function trecho(xAntes,xDepois,inicio,fim,nivelAntes,nivelDepois,mat,nome){
+    const g=new THREE.BoxGeometry(1,1,1);
+    const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const frente=p.getZ(i)>0;
+      const faixa=frente?xDepois:xAntes;
+      p.setXYZ(i,faixa[p.getX(i)>0?1:0]*S,
+        (p.getY(i)>0?(frente?nivelDepois:nivelAntes):-31)*S,(frente?fim:inicio)*S);
+    }
+    g.computeVertexNormals();
+    const mesh=nomear(new THREE.Mesh(g,mat),nome);
+    mesh.castShadow=mesh.receiveShadow=true;
+    mesh.userData.perfilPiso={inicio:inicio*S,fim:fim*S,
+      antes:xAntes.map(x=>x*S),depois:xDepois.map(x=>x*S),niveis:[nivelAntes*S,nivelDepois*S]};
+    pai.add(mesh);
+  }
+  for(let i=0;i<6;i++){
+    const z=comecoPlacas+i*passo;
+    nomear(box(pedestre[0],z,pedestre[1],z+profundidade,-31,placa,pavers,pai),'Pisante de entrada');
+  }
+  const um=dados.casa==='01', soleira=soleiraEntrada(dados);
+  const faixaPatamar=um?[208,330]:[pedestre[0],302.5];
+  const topoPatamar=um?.2:pisoGaragem;
+  if(!um)nomear(box(faixaPatamar[0],soleira,faixaPatamar[1],1860,-31,topoPatamar,concretoEntrada,pai),'Patamar da entrada');
+  trecho(faixaPatamar,pedestre,um?soleira:1860.05,comecoPlacas-4,topoPatamar,placa,concretoEntrada,'Transição da entrada');
+
+  const bordaGaragem=garagem.filter(p=>p[1]===fimGaragem).map(p=>p[0]);
+  const faixaGaragem=[Math.max(veiculo[0],Math.min(...bordaGaragem)),Math.min(veiculo[2],Math.max(...bordaGaragem))];
+  trecho(faixaGaragem,[veiculo[0],veiculo[2]],fimGaragem,rua,pisoGaragem,-29.8,concretoEntrada,'Acesso contínuo à garagem');
+  return pisos;
+}
 const whiteM=MT(T.stucco,.9,.5);
 const darkM=new THREE.MeshStandardMaterial({map:PT('parede-interior'),color:'#45474b',roughness:.87});
 darkM.color.convertSRGBToLinear();
@@ -1363,13 +1425,18 @@ for(const w of walls){
     const flip=/dobradiça (à direita|no lado da frente)/i.test(e.sentido_abertura||'');
     const side=hor?(/rumo aos fundos/i.test(e.sentido_abertura||'')?-1:1):(/à esquerda/i.test(e.sentido_abertura||'')?-1:1);
     return {a:lo-start+t/2,w:hi-lo,s:e.peitoril_cm||0,h:e.altura_cm||417,
-      k:slide?'slide':hinge?'door':'window',dir:-1,flip,side,
+      k:slide?'slide':hinge?'door':'window',dir:-1,flip,side,ambiente:e.local,
       mz:e.altura_cm?undefined:210};
   });
   const height=highWall?HS:H;
   const opts={t,m:wallM,nob:isExterior.has(w.id)};
+  const portasAntes=window.DOORS?.length||0;
   if(hor)wall(a+t/2,axis,c-t/2,axis,height,ops,opts);
   else wall(axis,b+t/2,axis,d-t/2,height,ops,opts);
+  ops.filter(p=>p.k==='door'||p.k==='slide').forEach((p,i)=>{
+    const porta=window.DOORS[portasAntes+i];
+    if(p.k==='door')porta.g.userData.ambientePorta=p.ambiente;
+  });
   if(!left&&w.id==='N'){
     const entry=window.DOORS.at(-1);
     entry.g.name='Porta da sala';
@@ -1383,8 +1450,10 @@ for(const w of walls){
     clad(facing,hor?(front?d+.1:b-.1):(w.id==='A'?a-.1:c+.1),start,end,0,height,mat,1.5,holes);
   }
 }
-const footprint=[...plan.ambientes.map(r=>r.poligono_cm),...plan.paredes.map(w=>w.faixa_total_cm),garageRoof,tall];
-fill(footprint,p=>{
+const pisoProjetado=[...plan.ambientes.map(r=>r.poligono_cm),...plan.paredes.map(w=>w.faixa_total_cm)];
+const footprint=[...pisoProjetado,garageRoof,tall];
+const frenteCoberta=rectangle([0,soleiraEntrada(plan),743,2026]);
+function classificarPiso(p){
   if(!footprint.some(s=>inside(p,s)))return '';
   const room=plan.ambientes.find(o=>inside(p,o.poligono_cm));
   const top=inside(p,tall)?HS:inside(p,garageRoof)?H-5:H;
@@ -1392,8 +1461,13 @@ fill(footprint,p=>{
   const type=ramp?'rampa':room?.nome==='Garagem'?'garagem':/WC|Serviço/.test(room?.nome||'')&& (left||room!==service)?'molhado':
     /Quarto|Suíte/.test(room?.nome||'')?'quarto':'social';
   return [type,top,room?.piso_z_cm||0].join(',');
-},(r,key)=>{
-  const [kind,top,z]=key.split(',');
+}
+fill(footprint,classificarPiso,(r,key)=>{
+  const [,top]=key.split(',');
+  box(...r,+top,+top+18,slabM,roof);
+});
+fill([...footprint,frenteCoberta],p=>inside(p,frenteCoberta)&&!pisoProjetado.some(s=>inside(p,s))?'':classificarPiso(p),(r,key)=>{
+  const [kind,,z]=key.split(',');
   const mat={garagem:garageM,molhado:wetM,quarto:matRoom,social:matSocial}[kind];
   if(kind==='rampa'){
     const [a,b,c,d]=r, meio=(b+d)/2, inclinacao=5/15;
@@ -1404,7 +1478,6 @@ fill(footprint,p=>{
     rampa.userData.rampa=[a*S,b*S,c*S,d*S];
   }else floor(...r,mat,kind==='molhado'?1.2:1.8,Number(z)*S);
   world.children.at(-1).userData.piso=true;
-  box(...r,+top,+top+18,slabM,roof);
 });
 for(let i=0;i<tall.length;i++){
   const [x,y]=tall[i],[a,b]=tall[(i+1)%tall.length];
@@ -1468,20 +1541,10 @@ for(const e of plan.portoes){
   const o=slide?c.clone().add(new V(-(w-8)*S,0,0)):Math.PI*.48;
   (window.DOORS||=[]).push({g:hinge,slide,c:slide?c:0,o,cx:(x+X)/2*S,cz:(y+Y)/2*S,k:0,tg:0});
 }
-const [va,vb]=plan.garagem.placas_veiculares_intervalo_x_cm;
 const [pa,pb]=plan.garagem.caminho_pedestre_intervalo_x_cm;
-const pavers=new THREE.MeshStandardMaterial({map:T.pav,color:'#dedbd2',roughness:.82,envMapIntensity:.3});
 floor(0,0,743,2500,grassM,2,-.302);
 world.children.at(-1).userData.piso=true;
-const driveStart=2000;
-for(let y=driveStart;y<2500;y+=57){
-  const end=Math.min(y+53,2500),top=-7-(y-driveStart)*.056;
-  box(va,y,vb,end,-32,top,pavers).userData.piso=true;
-}
-for(let y=left?1930:1875;y<2500;y+=79){
-  const end=Math.min(y+74,2500),top=-6-(y-(left?1930:1875))*.046;
-  box(pa,y,pb,end,-32,top,pavers).userData.piso=true;
-}
+pisosDaEntrada(plan,world,plan.ambientes.find(r=>r.nome==='Garagem').piso_z_cm);
 floor(left?604:668,left?330:560,733,1990,pavers,1.3,-.297);
 world.children.at(-1).userData.piso=true;
 if(left){
@@ -1530,10 +1593,7 @@ const hedgeM=new THREE.MeshStandardMaterial({map:leafT,color:0x505941,roughness:
 const HM={};function hedge(x0,y0,x1,y1,h,par=world){emVegetacao++;try{const L=Math.max(Math.abs(x1-x0),Math.abs(y1-y0)),k=Math.round(L/50)+'x'+Math.round(h/50);let m=HM[k];if(!m){const t=leafT.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,L/50),Math.max(1,h/50));m=HM[k]=new THREE.MeshStandardMaterial({map:t,color:0x808469,roughness:.95,envMapIntensity:.3});}rbox(x0,y0,x1,y1,0,h,m,12,par);blob(x0,y0,x1,y1,par);}finally{emVegetacao--;}}
 const mulchM=MT(ctex((g,s)=>{g.fillStyle='#3b2a1e';g.fillRect(0,0,s,s);for(let k=0;k<6000;k++){g.fillStyle=`hsl(${rnd(18,32)},${rnd(25,45)}%,${rnd(12,30)}%)`;g.fillRect(rnd(0,s),rnd(0,s),rnd(2,7),rnd(1,3));}},256),1,.25);
 const pebM=MT(ctex((g,s)=>{g.fillStyle='#bdb8af';g.fillRect(0,0,s,s);for(let k=0;k<4200;k++){g.fillStyle=`hsl(${rnd(25,45)},${rnd(4,14)}%,${rnd(62,93)}%)`;g.beginPath();g.ellipse(rnd(0,s),rnd(0,s),rnd(2.5,6),rnd(2,4.5),rnd(0,3.2),0,7);g.fill();g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=.8;g.stroke();}},256),.9,.4);
-pebM.bumpScale=.002;floor(650,1510,744,1990,pebM,1.30);
 const flagM=new THREE.MeshStandardMaterial({map:PT('rock_surface_diff'),normalMap:PT('rock_surface_nor_gl',false),color:'#e9e5dd',roughness:.9,envMapIntensity:.35});flagM.userData.wuv=1;
-const pisanteC2=MT(T.pav,.83,.35);
-for(let y=1920;y+30<2470;y+=42)rbox(210,y,290,y+30,0,2.5,pisanteC2,1).userData.luzDinamica=true;
 // Touceiras em camadas. A haste se abre e dobra na ponta.
 // Geometria compartilhada com sementes estáveis e cores lineares.
 const bladeG=(()=>{
@@ -1654,15 +1714,20 @@ function apoiarPlanta(tipo,x,y,par,build,vegetacao=true){
 function ajustarApoios(){
   world.updateMatrixWorld(true);
   const superficies=pisosDeApoio.filter(o=>o.userData.piso).map(o=>({
-    caixa:apoioCaixa.setFromObject(o).clone(),rampa:o.userData.rampa
+    caixa:apoioCaixa.setFromObject(o).clone(),rampa:o.userData.rampa,perfil:o.userData.perfilPiso
   }));
   world.userData.chao=(x,z)=>{
     if(x<0||x>7.43||z<0||z>25)return apoioNoPiso(x,z);
     let piso=-.30;
-    for(const {caixa,rampa} of superficies){
+    for(const {caixa,rampa,perfil} of superficies){
       if(rampa){
         const [a,b,c,d]=rampa;
         if(x>=a&&x<=c&&z>=b&&z<=d)piso=Math.max(piso,-.048+(z-9.075)*5/15);
+      }else if(perfil){
+        const {inicio,fim,antes,depois,niveis}=perfil;
+        const t=(z-inicio)/(fim-inicio);
+        const borda=i=>antes[i]+(depois[i]-antes[i])*t;
+        if(t>=0&&t<=1&&x>=borda(0)&&x<=borda(1))piso=Math.max(piso,niveis[0]+(niveis[1]-niveis[0])*t);
       }else if(x>=caixa.min.x&&x<=caixa.max.x&&z>=caixa.min.z&&z<=caixa.max.z){
         piso=Math.max(piso,caixa.max.y);
       }
@@ -1858,7 +1923,7 @@ mkCar(487,1772,0,"#555b62").position.y=-.05;
 const entorno=new THREE.Group();entorno.userData.entorno=true;world.add(entorno);
 for(const child of [...world.children])if(child!==entorno&&!initialObjects.has(child))entorno.add(child);
 entorno.position.set(-7.43,-.30,0);
-const neighbour={"casa":"01","muros":[{"nome":"Fundos","poligono_cm":[[15,0],[735.5,0],[735.5,15],[15,15]],"espessura_cm":15,"altura_cm":null},{"nome":"Esquerda","poligono_cm":[[0,0],[15,0],[15,2500],[0,2500]],"espessura_cm":15,"altura_cm":163},{"nome":"Direita","poligono_cm":[[735.5,0],[750.5,0],[750.5,2500],[735.5,2500]],"espessura_cm":15,"altura_cm":null},{"nome":"Frente até o portão pedestre, com vidro indicado na elevação","poligono_cm":[[15,2485],[243,2485],[243,2500],[15,2500]],"espessura_cm":15,"altura_cm":170},{"nome":"Entre portões","poligono_cm":[[323.5,2485],[407.5,2485],[407.5,2500],[323.5,2500]],"espessura_cm":15,"altura_cm":170},{"nome":"Frente após o portão veicular","poligono_cm":[[663.5,2485],[735.5,2485],[735.5,2500],[663.5,2500]],"espessura_cm":15,"altura_cm":170}],"portoes":[{"codigo":"P6","local":"Pedestres","tipo":"giro","largura_quadro_cm":80,"largura_cotada_no_local_cm":null,"altura_cm":170,"peitoril_cm":null,"sentido_abertura":"Gira para dentro do lote, dobradiça à esquerda na planta","partes":[{"poligono_cm":[[243,2485],[323.5,2485],[323.5,2500],[243,2500]]}]},{"codigo":"P5","local":"Veículos","tipo":"deslizante","largura_quadro_cm":null,"largura_cotada_no_local_cm":256,"altura_cm":170,"peitoril_cm":null,"sentido_abertura":"Desliza à esquerda visto da rua","partes":[{"poligono_cm":[[407.5,2485],[663.5,2485],[663.5,2500],[407.5,2500]]}]}],"garagem":{"largura_nominal_cm":328,"profundidade_nominal_cm":469,"vagas_cobertas":1,"distancia_da_frente_do_lote_cm":500,"apoio_lateral_cm":[[640.5,1830],[655.5,1830],[655.5,1930],[640.5,1930]],"placas_veiculares_intervalo_x_cm":[407.5,657.5],"caminho_pedestre_intervalo_x_cm":[236.5,316.5],"piso_cm":[[330,1531],[658,1531],[658,2000],[330,2000]]}};const neighbourOffset=-743;
+const neighbour={"casa":"01","muros":[{"nome":"Fundos","poligono_cm":[[15,0],[735.5,0],[735.5,15],[15,15]],"espessura_cm":15,"altura_cm":null},{"nome":"Esquerda","poligono_cm":[[0,0],[15,0],[15,2500],[0,2500]],"espessura_cm":15,"altura_cm":163},{"nome":"Direita","poligono_cm":[[735.5,0],[750.5,0],[750.5,2500],[735.5,2500]],"espessura_cm":15,"altura_cm":null},{"nome":"Frente até o portão pedestre, com vidro indicado na elevação","poligono_cm":[[15,2485],[243,2485],[243,2500],[15,2500]],"espessura_cm":15,"altura_cm":170},{"nome":"Entre portões","poligono_cm":[[323.5,2485],[407.5,2485],[407.5,2500],[323.5,2500]],"espessura_cm":15,"altura_cm":170},{"nome":"Frente após o portão veicular","poligono_cm":[[663.5,2485],[735.5,2485],[735.5,2500],[663.5,2500]],"espessura_cm":15,"altura_cm":170}],"portoes":[{"codigo":"P6","local":"Pedestres","tipo":"giro","largura_quadro_cm":80,"largura_cotada_no_local_cm":null,"altura_cm":170,"peitoril_cm":null,"sentido_abertura":"Gira para dentro do lote, dobradiça à esquerda na planta","partes":[{"poligono_cm":[[243,2485],[323.5,2485],[323.5,2500],[243,2500]]}]},{"codigo":"P5","local":"Veículos","tipo":"deslizante","largura_quadro_cm":null,"largura_cotada_no_local_cm":256,"altura_cm":170,"peitoril_cm":null,"sentido_abertura":"Desliza à esquerda visto da rua","partes":[{"poligono_cm":[[407.5,2485],[663.5,2485],[663.5,2500],[407.5,2500]]}]}],"garagem":{"largura_nominal_cm":328,"profundidade_nominal_cm":469,"vagas_cobertas":1,"distancia_da_frente_do_lote_cm":500,"apoio_lateral_cm":[[640.5,1830],[655.5,1830],[655.5,1930],[640.5,1930]],"placas_veiculares_intervalo_x_cm":[407.5,657.5],"caminho_pedestre_intervalo_x_cm":[236.5,316.5],"piso_cm":[[330,1531],[658,1531],[658,2000],[330,2000]]},"cotaGaragem":-5};const neighbourOffset=-743;
 {
   const other = new THREE.Group();
   other.position.x = neighbourOffset*S;
@@ -1881,8 +1946,14 @@ const neighbour={"casa":"01","muros":[{"nome":"Fundos","poligono_cm":[[15,0],[73
   put(x+132,y,x+165,y+45,0,464,stoneM);
   put(190,1900,isOne?658:668,2028,293,348,extM);
   put(isOne?640:643,1930,isOne?658:668,2028,-30,348,graphM);
-  const [a,b] = neighbour.garagem.placas_veiculares_intervalo_x_cm;
-  for(let z=2028;z<2500;z+=57) pisosDeApoio.push(put(a,z,b,Math.min(z+52,2500),-31,-25,MT(T.pav,.85,.4)));
+  const pisoGaragem=neighbour.garagem.piso_cm;
+  fill([pisoGaragem],p=>inside(p,pisoGaragem)?'garagem':'',r=>{
+    floor(...r,garageM,1.8,neighbour.cotaGaragem*S);
+    const piso=world.children.at(-1);
+    other.add(piso);
+    pisosDeApoio.push(piso);
+  });
+  pisosDeApoio.push(...pisosDaEntrada(neighbour,other,neighbour.cotaGaragem));
   for(const [i,g] of neighbour.muros.entries()){
     if(g.nome==='Esquerda'&&neighbourOffset>0||g.nome==='Direita'&&neighbourOffset<0)continue;
     if(i===3||i===4){
@@ -2163,6 +2234,18 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
    b(X,Y-21,X+.4,Y-6,68,74,blkM);
    b(X,Y-38,X+.6,Y-29,68,72,steelM);
  };
+ const churrasqueira=(x,y,w,d,frenteParaCozinha=false)=>{
+   const X=x+w,Y=y+d;
+   const volume=(a,c,p,q,z,Z,m)=>{
+     const [inicio,fim]=frenteParaCozinha?[Y-q,Y-p]:[y+p,y+q];
+     b(x+a,inicio,X-c,fim,z,Z,m);
+   };
+   cupboard(x+.5,y,X-.5,Y-1,-5);
+   volume(5,3,22,d-2,87,207,extM);
+   volume(8,6,18,22,117,163,blkM);
+   r(x,y+2,X,Y,162,182,steelM,1);
+   volume(w/2-14,w/2-15,29,d-6,182,H,extM);
+ };
  if(left){
    envizGLB('geladeira',368,1480,Math.PI,0,F,envizInox);
    cupboard(405,1454,641,1515);cupboard(583,1304,641,1454);
@@ -2171,9 +2254,7 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
    vplane(642.5,1304,642.5,1515,92,149,subM,.6,'w',F);
    sink(488,1484,'s');hob(612,1377);hood(612,1377,'e');
    upper(610,1305,642,1344,'w');upper(610,1410,642,1514,'w');
-   cupboard(577,1218,641,1280,-5);
-   b(581,1240,639,1279,87,207,extM);b(584,1236,636,1240,117,163,blkM);
-   r(576,1220,642,1281,162,182,steelM,1);b(593,1247,622,1275,182,H,extM);
+   churrasqueira(576,1218,66,63);
    cupboard(406,1140,464,1215,-5);sink(435,1178,'w',-5);
    washer(408,1216,462,1277);
  }else{
@@ -2183,8 +2264,9 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
    sink(41,1121,'w');hob(41,977);hood(41,977,'w');
    upper(8,1010,40,1120,'e');upper(8,1121,40,1247,'e');
    envizGLB('geladeira',43,1285,Math.PI/2,0,F,envizInox);
-   cupboard(8,817,67,904,-5);sink(39,866,'w',-5);
-   washer(12,757,65,816);
+   churrasqueira(8,661,70,70,true);
+   cupboard(8,765,67,843,-5);sink(39,804,'w',-5);
+   washer(12,846,65,905);
  }
  const bedroom=(bed,nights,closet,rod)=>{
    BED(...bed);sh(...bed.slice(0,4));
@@ -2417,7 +2499,7 @@ function setSun(h){R.shadowMap.needsUpdate=true;
  $('#hrl').textContent=Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0');}
 
 /* ---------- cômodos e tour ---------- */
-const STOPS=[{"n":"Fachada","e":[371,2910],"ez":160,"l":[364,1905],"lz":205,"d":"Fachada do Residencial Exclusive, em Canelinha."},{"n":"Jardim e entrada","e":[270,2388],"ez":160,"l":[249,1875],"lz":125,"d":"Acesso social pelo jardim da frente."},{"n":"Garagem","a":"15,72","c":[620,2155],"e":[620,2155],"ez":160,"l":[486,1670],"lz":94,"d":"Garagem coberta com acesso pelo portão de veículos."},{"n":"Sala de estar e jantar","a":"13,79","c":[213,1608],"e":[213,1608],"ez":160,"l":[81,1440],"lz":101,"d":"Sala de estar e jantar."},{"n":"Cozinha","a":"9,48","c":[194,1314],"e":[194,1314],"ez":160,"l":[66,1038],"lz":112,"d":"Integrada à área de serviço, com vista para o quintal."},{"n":"Corredor","a":"1,38","c":[320,1142],"e":[320,1142],"ez":160,"l":[192,1136],"lz":124,"d":"Corredor."},{"n":"Serviço","a":"6,02","c":[178,790],"e":[178,790],"ez":160,"l":[122,655],"lz":111,"d":"Área coberta e integrada à cozinha, com porta de vidro de três folhas para o quintal."},{"n":"Banheiro","a":"3,45","c":[472,1174],"e":[472,1174],"ez":160,"l":[549,1109],"lz":89,"d":"Banheiro com box de vidro até o teto."},{"n":"Quarto","a":"9,07","c":[314,1280],"e":[314,1280],"ez":160,"l":[492,1441],"lz":97,"d":"Quarto."},{"n":"Suíte","a":"11,85","c":[320,958],"e":[320,958],"ez":160,"l":[397,746],"lz":99,"d":"Suíte."},{"n":"Banheiro da suíte","a":"3,45","c":[473,978],"e":[473,978],"ez":160,"l":[548,1025],"lz":91,"d":"Banheiro com box de vidro até o teto."},{"n":"Quintal","e":[181,460],"ez":160,"l":[134,653],"lz":113,"d":"Gramado nos fundos, com acesso pela porta de correr da área de serviço."}];
+const STOPS=[{"n":"Fachada","e":[371,2910],"ez":160,"l":[364,1905],"lz":205,"d":"Fachada do Residencial Exclusive, em Canelinha."},{"n":"Jardim e entrada","e":[270,2388],"ez":160,"l":[249,1875],"lz":125,"d":"Acesso social pelo jardim da frente."},{"n":"Garagem","a":"15,72","c":[620,2155],"e":[620,2155],"ez":160,"l":[486,1670],"lz":94,"d":"Garagem coberta com acesso pelo portão de veículos."},{"n":"Sala de estar e jantar","a":"13,79","c":[213,1608],"e":[213,1608],"ez":160,"l":[81,1440],"lz":101,"d":"Sala de estar e jantar."},{"n":"Cozinha","a":"9,48","c":[194,1314],"e":[194,1314],"ez":160,"l":[66,1038],"lz":112,"d":"Integrada à área de serviço, com vista para o quintal."},{"n":"Corredor","a":"1,38","c":[320,1142],"e":[320,1142],"ez":160,"l":[192,1136],"lz":124,"d":"Corredor."},{"n":"Serviço","a":"6,02","c":[178,790],"e":[178,790],"ez":160,"l":[122,655],"lz":111,"d":"Área coberta com churrasqueira, integrada à cozinha e com porta de vidro para o quintal."},{"n":"Banheiro","a":"3,45","c":[472,1174],"e":[472,1174],"ez":160,"l":[549,1109],"lz":89,"d":"Banheiro com box de vidro até o teto."},{"n":"Quarto","a":"9,07","c":[314,1280],"e":[314,1280],"ez":160,"l":[492,1441],"lz":97,"d":"Quarto."},{"n":"Suíte","a":"11,85","c":[320,958],"e":[320,958],"ez":160,"l":[397,746],"lz":99,"d":"Suíte."},{"n":"Banheiro da suíte","a":"3,45","c":[473,978],"e":[473,978],"ez":160,"l":[548,1025],"lz":91,"d":"Banheiro com box de vidro até o teto."},{"n":"Quintal","e":[181,460],"ez":160,"l":[134,653],"lz":113,"d":"Gramado nos fundos, com acesso pela porta de correr da área de serviço."}];
 const ALTURA_OLHO=1.60;
 const alturaDoOlho=(x,z)=>ALTURA_OLHO+world.userData.chao(x,z);
 for(const s of STOPS)s.ez=alturaDoOlho(s.e[0]*S,s.e[1]*S)/S;
@@ -2710,11 +2792,11 @@ const LUZ=(()=>{const C='ex02',mob=matchMedia('(max-width:820px)').matches||(nav
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
   Promise.all([modelosProntos,0,Promise.allSettled(Object.values(typeof GLC==='object'?GLC:{}))]).then(()=>{
    const gl=new THREE.GLTFLoader();
-   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../../luz/'+C+'-lm'+(mob?'-m':'')+'-v3.webp?v=18',r,undefined,j));
-   const lampada=new Promise((r,j)=>new THREE.TextureLoader().load('../../luz/'+C+'-lamp'+(mob?'-m':'')+'-v3.webp?v=18',r,undefined,j));
+   const tex=new Promise((r,j)=>new THREE.TextureLoader().load(midiaComVersao('../../luz/'+C+'-lm'+(mob?'-m':'')+'-v3.webp'),r,undefined,j));
+   const lampada=new Promise((r,j)=>new THREE.TextureLoader().load(midiaComVersao('../../luz/'+C+'-lamp'+(mob?'-m':'')+'-v3.webp'),r,undefined,j));
    const a=mob?recorteLuzSala.movel:recorteLuzSala.desktop;
    const recorte=null;
-   return Promise.all([carregarGlb(gl,'../../luz/'+C+'.glb?v=r31'),tex,recorte,lampada]);}).then(([g,t,sala,lp])=>{lp.flipY=false;lp.encoding=THREE.LinearEncoding;lp.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());LAMP.value=lp;t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());
+   return Promise.all([carregarGlb(gl,midiaComVersao('../../luz/'+C+'.glb')),tex,recorte,lampada]);}).then(([g,t,sala,lp])=>{lp.flipY=false;lp.encoding=THREE.LinearEncoding;lp.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());LAMP.value=lp;t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());
    if(sala){sala.flipY=false;sala.encoding=THREE.LinearEncoding;
     sala.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());}
    grp=g.scene;grp.visible=false;grp.userData.luz=1;grp.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.updateMatrix();o.userData.lmt=t;
@@ -2859,7 +2941,7 @@ const PANO=(()=>{const C='ex02',mob=matchMedia('(max-width:820px)').matches||(na
  const eye=s=>new THREE.Vector3(s.e[0]*S,(s.ez||160)*S,s.e[1]*S);
  const available=new Set([0,1,2,3,4,5,6,7,8,9,10,11]);
  const get=i=>{if(!available.has(i)||bad.has(i))return null;if(cache.has(i))return cache.get(i);const o={t:null};cache.set(i,o);
-  tl.load(dir+C+'-'+String(i).padStart(2,'0')+'.jpg?v=fachadas-20261210r31',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
+  tl.load(midiaComVersao(dir+C+'-'+String(i).padStart(2,'0')+'.jpg'),t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
   if(cache.size>4){const k=[...cache.keys()].find(k=>k!==i&&k!==cur);const v=cache.get(k);if(v&&v.t)v.t.dispose();cache.delete(k);}return o;};
  const at=()=>{let bi=-1,bd=.07;TOUR.forEach((s,i)=>{const d=eye(s).distanceTo(cam.position);if(d<bd){bd=d;bi=i;}});return bi;};
  const ui=document.createElement('div');ui.id='pv';ui.hidden=true;document.body.appendChild(ui);let uk='';
@@ -3353,7 +3435,7 @@ const h=$('#hint');if(h){const g=()=>h.classList.add('gone');setTimeout(g,7000);
 /* foto realista (render) do cômodo atual */
 const lbx=$('#lbx'),cb=$('.tour .cb');if(cb&&lbx){const b=document.createElement('button');b.className='txt ph';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto realista';b.hidden=true;b.setAttribute('aria-label','Ver render do cômodo');$('#cinfo').before(b);
  const cur=()=>({"Fachada":"v3-02-fachada.jpg","Jardim e entrada":"v3-02-jardim.jpg","Garagem":"v3-02-garagem.jpg","Sala de estar e jantar":"v3-02-sala.jpg","Cozinha":"v3-02-cozinha.jpg","Corredor":"v3-02-corredor.jpg","Serviço":"v3-02-servico.jpg","Banheiro":"v3-02-banheiro.jpg","Quarto":"v3-02-quarto.jpg","Suíte":"v3-02-suite.jpg","Banheiro da suíte":"v3-02-banho-suite.jpg","Quintal":"v3-02-quintal.jpg"})[$("#ch").textContent]||null;
- const src=i=>"../assets/fotos/"+i;
+ const src=i=>midiaComVersao("../assets/fotos/"+i);
  const chk=()=>{b.hidden=!cur();};
  new MutationObserver(chk).observe($('#ch'),{childList:true,characterData:true,subtree:true});
  const close=lbx.querySelector('button');let demais=[];
