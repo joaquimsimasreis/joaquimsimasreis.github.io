@@ -11,13 +11,13 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;marg
 @media(max-width:520px){main{margin:1.15rem auto;width:95%}table{font-size:.74rem}th,td{padding:.4rem .27rem}.status{font-size:.72rem}.tools{gap:.45rem}.tools a{font-size:.82rem}}
 </style></head><body><main>
 <header><p class="eyebrow">Lotes Comerciais Areão · Canelinha, SC</p><h1>Disponibilidade dos lotes</h1><p>Planilha de consulta vinculada ao mapa interativo.</p>
-<div class="tools"><a href="./#explorar">Abrir a maquete 3D</a><a href="planilha-areao.csv" download="planilha-areao.csv">Baixar planilha (CSV)</a></div>
+<div class="tools"><a href="./#explorar">Abrir a maquete 3D</a><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSYjtG0fct37Y-ijzz3ksvkXIkcg3cGJrjX8tMlYRpjM0kgCNSlO424QI_M6woVcBCXXVA9ieu4XsLk/pub?gid=582918030&amp;single=true&amp;output=csv">Baixar planilha (CSV)</a></div>
 </header>
 <p id="sync" role="status">Carregando disponibilidade…</p>
 <table><caption>Valores em reais e áreas em metros quadrados.</caption><thead><tr><th scope="col">Lote</th><th scope="col">Área (m²)</th><th scope="col">Valor</th><th scope="col">Status</th></tr></thead><tbody id="sheet-rows"></tbody></table>
 <p class="note">Condição informada: 30% de entrada e saldo em até 24 parcelas. Consulte a documentação e confirme os valores antes da compra.</p>
 <noscript><p>Ative o JavaScript para ver os dados nesta página ou use o botão para baixar a planilha.</p></noscript>
-</main><script src="planilha.js?v=1"></script><script>
+</main><script src="planilha.js?v=google-1"></script><script>
 const area=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 let pending=false;
 async function refresh(){
@@ -26,7 +26,7 @@ async function refresh(){
  try{
   const rows=await AreaoPlanilha.read(), open=rows.filter(l=>l.price).length;
   document.querySelector('#sheet-rows').innerHTML=rows.map(l=>'<tr><td><a href="./?lote='+l.id+'#explorar">'+l.id+'</a></td><td>'+area.format(l.area)+'</td><td>'+(l.price?money.format(l.price):'—')+'</td><td><span class="status '+(l.price?'':'sold')+'">'+l.status+'</span></td></tr>').join('');
-  document.querySelector('#sync').textContent=open+' disponíveis · '+(rows.length-open)+' vendidos';
+  document.querySelector('#sync').textContent=open+' disponíveis · '+(rows.length-open)+' vendidos'+(AreaoPlanilha.source==='google'?'':' · Última tabela disponível; atualização temporariamente indisponível');
  }catch{document.querySelector('#sync').textContent='Não foi possível atualizar a tabela agora. Tente recarregar a página.'}
  finally{pending=false}
 }

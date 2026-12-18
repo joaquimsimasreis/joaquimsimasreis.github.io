@@ -116,7 +116,7 @@ nav{display:flex;gap:.3rem}nav a,.secondary{color:var(--ink);min-height:44px;dis
 </div>
 <aside class="detail" id="detail" tabindex="-1" aria-label="Ficha do lote"><div class="detail-label">Ficha do lote</div><div id="data" aria-live="polite"></div><div class="detail-actions"><button class="link" id="copy-lot" type="button">Copiar link do lote</button><a class="map-link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Abrir localização no Maps ↗</a></div><p id="share-feedback" class="share-feedback" role="status" hidden></p><div class="share-fallback" id="share-fallback" hidden><label for="share-url">Link deste lote</label><input id="share-url" type="url" readonly></div></aside>
 </div></section>
-<section class="inventory" id="inventario" aria-labelledby="inventory"><div class="inventory-head"><div><p class="eyebrow">02 / Disponibilidade</p><h2 id="inventory">Compare os lotes</h2><p class="inventory-count" id="count" aria-live="polite">8 disponíveis · 2 vendidos</p></div><div class="filters" aria-label="Disponibilidade"><button data-filter="all" aria-pressed="true">Todos</button><button data-filter="open" aria-pressed="false">Disponíveis</button><button data-filter="sold" aria-pressed="false">Vendidos</button></div></div><div class="cards" id="cards"></div><p class="inventory-count" style="margin-top:.75rem"><a href="planilha.html" style="color:var(--accent)">Ver planilha de disponibilidade ↗</a></p></section>
+<section class="inventory" id="inventario" aria-labelledby="inventory"><div class="inventory-head"><div><p class="eyebrow">02 / Disponibilidade</p><h2 id="inventory">Compare os lotes</h2><p class="inventory-count" id="count" aria-live="polite">8 disponíveis · 2 vendidos</p></div><div class="filters" aria-label="Disponibilidade"><button data-filter="all" aria-pressed="true">Todos</button><button data-filter="open" aria-pressed="false">Disponíveis</button><button data-filter="sold" aria-pressed="false">Vendidos</button></div></div><div class="cards" id="cards"></div><p class="inventory-count" style="margin-top:.75rem"><a href="planilha.html" style="color:var(--accent)">Ver planilha de disponibilidade ↗</a></p><p class="inventory-count" id="inventory-source" hidden></p></section>
 <section class="location" aria-labelledby="location-title"><div><p class="eyebrow">03 / Acesso</p><h2 id="location-title">Localização</h2><p>Bairro Areão · Canelinha, SC</p></div><a class="link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a></section>
 <section class="sales" id="para-imobiliarias" aria-labelledby="sales-title">
  <div class="sales-intro"><p class="eyebrow">Para imobiliárias e loteadoras</p><h2 id="sales-title">Do mapa ao atendimento.</h2><p>Em vez de mandar a planta, a tabela e a localização em mensagens separadas, mostre tudo em um único link.</p><a class="link primary" id="example-lot" href="?lote=02#explorar">Testar com o lote 02 <span aria-hidden="true">↗</span></a></div>
@@ -125,7 +125,7 @@ nav{display:flex;gap:.3rem}nav a,.secondary{color:var(--ink);min-height:44px;dis
  <li><span>03</span><div><h3>Envie o lote certo</h3><p>Copie o link da ficha e cole no WhatsApp. A pessoa já abre o mapa com aquele lote selecionado.</p></div></li></ol>
  <div class="demo-note"><p><strong>Um mapa com a marca da sua empresa</strong><br>Esta é uma demonstração. A disponibilidade desta demonstração é lida de uma planilha vinculada. A versão contratada pode usar a identidade da sua empresa.</p><a class="link" id="project-quote" href="https://wa.me/5548998516170?text=Ol%C3%A1%2C+Joaquim%21+Vi+a+demonstra%C3%A7%C3%A3o+dos+Lotes+Comerciais+Are%C3%A3o+e+gostaria+de+um+or%C3%A7amento+para+um+mapa+interativo+do+meu+loteamento." target="_blank" rel="noopener noreferrer">Quero um mapa para meu loteamento <span aria-hidden="true">↗</span></a></div>
 </section></main><footer><strong>Lotes Comerciais Areão</strong><p>Maquete e limites ilustrativos. Consulte a documentação antes de comprar. Valores e disponibilidade conforme a tabela fornecida.</p></footer>
-<script src="lotes.js"></script><script src="planilha.js?v=1"></script><script>
+<script src="lotes.js"></script><script src="planilha.js?v=google-1"></script><script>
 const $=x=>document.querySelector(x), ns='http://www.w3.org/2000/svg', money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}), metric=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 let selected=1, filter='all', shareRequest=0;
 const canonical=new URL(document.querySelector('link[rel=canonical]').href);
@@ -187,6 +187,8 @@ async function refreshInventory(){
  refreshInProgress=true;
  try{
   const rows=await AreaoPlanilha.read();
+  const note=$('#inventory-source');note.hidden=AreaoPlanilha.source==='google';
+  if(!note.hidden)note.textContent='Planilha temporariamente sem conexão. Confira a disponibilidade antes de negociar.';
   const changed=rows.some((r,i)=>r.price!==LOTS[i].price||r.area!==LOTS[i].area);
   rows.forEach((r,i)=>Object.assign(LOTS[i],{area:r.area,price:r.price}));
   $('#hero-count').textContent=LOTS.filter(l=>l.price).length+' lotes disponíveis';
