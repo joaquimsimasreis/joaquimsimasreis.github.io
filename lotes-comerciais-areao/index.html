@@ -63,11 +63,38 @@ nav{display:flex;gap:.3rem}nav a,.secondary{color:var(--ink);min-height:44px;dis
  .detail h2{font-size:2rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:.55rem}.inventory{padding:1.6rem 0}
  .location{align-items:start;flex-direction:column}
 }
+
+:root{--sand:#f5e9cc;--warm-line:#797258}
+.hero-photo{filter:drop-shadow(0 14px 24px #0005)}
+.hero-photo figcaption{align-items:center}.figure-count{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:.35rem}.figure-count::before{content:"";display:block;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.nav-product{white-space:nowrap}
+.detail-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.detail-actions .link{font-size:.9rem;justify-content:center}
+.map-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.85rem;text-underline-offset:.24em;padding:.15rem .25rem}
+.detail .share-feedback{color:var(--accent);font-size:.83rem;margin:.45rem 0 0}
+.share-fallback{margin-top:.5rem;display:grid;gap:.2rem;color:var(--muted);font-size:.78rem}
+.share-fallback input{min-width:0;width:100%;font:inherit;color:var(--ink);background:var(--dark);border:1px solid var(--line);border-radius:.35rem;padding:.5rem}
+.sales{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem 2rem;padding:clamp(1.25rem,3.2vw,3rem);margin:0 0 2rem;border:1px solid #61644d;border-radius:1.1rem;background:radial-gradient(ellipse at left top,#353d28,transparent 68%),#1b261d}
+.sales h2{font:normal clamp(2.15rem,4.7vw,4.25rem)/.98 Georgia,serif;letter-spacing:-.047em;color:var(--sand);max-width:12ch}
+.sales-intro>p:not(.eyebrow){color:var(--muted);max-width:39ch;margin:1rem 0 1.2rem}
+.sales-steps{list-style:none;margin:0;padding:0;display:grid;align-content:center}
+.sales-steps li{display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.sales-steps li:last-child{border-bottom:0}.sales-steps li>span{display:grid;place-items:center;align-self:start;aspect-ratio:1;border-radius:.55rem;border:1px solid var(--warm-line);color:var(--sand);font-size:.76rem}
+.sales-steps h3{font-size:.98rem;line-height:1.3}.sales-steps p{font-size:.88rem;color:var(--muted);margin-top:.25rem}
+.demo-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.8rem;color:var(--muted);font-size:.8rem}
+@media(max-width:760px),(max-width:950px) and (pointer:coarse){
+ .nav-product{display:none}
+ .hero-photo{display:grid;grid-template-rows:auto auto;margin-top:.65rem}
+ .hero-photo img{aspect-ratio:3/1;height:auto;object-fit:cover;object-position:center 55%}
+ .hero-photo figcaption{padding:.3rem .5rem;font-size:.68rem}
+ .sales{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .sales-steps li{padding:.6rem 0}
+}
 </style></head><body>
 <a class="skip" href="#explorar">Pular para o mapa</a>
-<header><div><a class="identity" href="#inicio" aria-label="Areão, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 15 5l14 8-12 8zM3 18l14 8 12-8M3 22l14 8 12-8M9 9l15 8M16 5l-1 15"/></svg></span><span><strong>Lotes Comerciais Areão</strong><small>Canelinha, Santa Catarina</small></span></a><nav aria-label="Navegação principal"><a href="#explorar">Mapa</a><a href="#inventario">Lotes</a><a class="head-map" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Localização ↗</a></nav></div></header>
+<header><div><a class="identity" href="#inicio" aria-label="Areão, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 15 5l14 8-12 8zM3 18l14 8 12-8M3 22l14 8 12-8M9 9l15 8M16 5l-1 15"/></svg></span><span><strong>Lotes Comerciais Areão</strong><small>Canelinha, Santa Catarina</small></span></a><nav aria-label="Navegação principal"><a href="#explorar">Mapa</a><a href="#inventario">Lotes</a><a class="nav-product" href="#para-imobiliarias">Para imobiliárias</a><a class="head-map" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Localização ↗</a></nav></div></header>
 <main>
-<section class="hero" id="inicio" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Areão · Canelinha, SC</p><h1 id="title">Lotes Comerciais <i>Areão</i></h1><p>Terrenos com escritura pública individual e acesso pavimentado, a aproximadamente 2 minutos da SC-410.</p><div class="hero-actions"><a class="link primary" href="#explorar">Explorar maquete 3D <span aria-hidden="true">↓</span></a><a class="secondary" href="#inventario">Ver tabela de lotes</a></div><div class="terms"><small>Condição de pagamento</small><strong>30% de entrada</strong><small>Saldo em até 24 parcelas</small></div></div><figure class="hero-photo"><img src="aerea.webp" alt="Foto aérea dos dez lotes comerciais demarcados no bairro Areão" width="1600" height="899" fetchpriority="low"><figcaption>Vista aérea <span>AREÃO / SC</span></figcaption></figure></section>
+<section class="hero" id="inicio" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Areão · Canelinha, SC</p><h1 id="title">Lotes Comerciais <i>Areão</i></h1><p>Terrenos com escritura pública individual e acesso pavimentado, a aproximadamente 2 minutos da SC-410.</p><div class="hero-actions"><a class="link primary" href="#explorar">Explorar maquete 3D <span aria-hidden="true">↓</span></a><a class="secondary" href="#inventario">Ver tabela de lotes</a></div><div class="terms"><small>Condição de pagamento</small><strong>30% de entrada</strong><small>Saldo em até 24 parcelas</small></div></div><figure class="hero-photo"><img src="aerea.webp" alt="Foto aérea dos dez lotes comerciais demarcados no bairro Areão" width="1600" height="899" fetchpriority="low"><figcaption><span>Vista aérea do empreendimento</span><span class="figure-count" id="hero-count">8 lotes disponíveis</span></figcaption></figure></section>
 <section class="explore" id="explorar" aria-labelledby="map-title"><div class="section-head"><div><p class="eyebrow">01 / Implantação</p><h2 id="map-title">Encontre seu lote</h2></div><p>Gire a maquete ou consulte a foto aérea e a planta.</p></div>
 <div class="layout">
 <div class="mapbox">
@@ -78,17 +105,37 @@ nav{display:flex;gap:.3rem}nav a,.secondary{color:var(--ink);min-height:44px;dis
 <div class="mobile-selection"><div id="mobile-lot" aria-live="polite"></div><button id="open-detail" type="button">Ver ficha</button></div>
 <div class="mapfoot"><div class="legend"><span><i class="swatch"></i>Disponível</span><span><i class="swatch sold"></i>Vendido</span></div><span>Limites ilustrativos · toque em um lote</span></div>
 </div>
-<aside class="detail" id="detail" tabindex="-1" aria-label="Ficha do lote"><div class="detail-label">Ficha do lote</div><div id="data" aria-live="polite"></div><a class="link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Abrir localização no Maps</a></aside>
+<aside class="detail" id="detail" tabindex="-1" aria-label="Ficha do lote"><div class="detail-label">Ficha do lote</div><div id="data" aria-live="polite"></div><div class="detail-actions"><button class="link" id="copy-lot" type="button">Copiar link do lote</button><a class="map-link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Abrir localização no Maps ↗</a></div><p id="share-feedback" class="share-feedback" role="status" hidden></p><div class="share-fallback" id="share-fallback" hidden><label for="share-url">Link deste lote</label><input id="share-url" type="url" readonly></div></aside>
 </div></section>
 <section class="inventory" id="inventario" aria-labelledby="inventory"><div class="inventory-head"><div><p class="eyebrow">02 / Disponibilidade</p><h2 id="inventory">Compare os lotes</h2><p class="inventory-count" id="count">8 disponíveis · 2 vendidos</p></div><div class="filters" aria-label="Disponibilidade"><button data-filter="all" aria-pressed="true">Todos</button><button data-filter="open" aria-pressed="false">Disponíveis</button><button data-filter="sold" aria-pressed="false">Vendidos</button></div></div><div class="cards" id="cards"></div></section>
-<section class="location" aria-labelledby="location-title"><div><p class="eyebrow">03 / Acesso</p><h2 id="location-title">Localização</h2><p>Bairro Areão · Canelinha, SC</p></div><a class="link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a></section></main><footer><strong>Lotes Comerciais Areão</strong><p>Maquete e limites ilustrativos. Consulte a documentação antes de comprar. Valores e disponibilidade conforme a tabela fornecida.</p></footer>
+<section class="location" aria-labelledby="location-title"><div><p class="eyebrow">03 / Acesso</p><h2 id="location-title">Localização</h2><p>Bairro Areão · Canelinha, SC</p></div><a class="link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a></section>
+<section class="sales" id="para-imobiliarias" aria-labelledby="sales-title">
+ <div class="sales-intro"><p class="eyebrow">Para imobiliárias e loteadoras</p><h2 id="sales-title">Do mapa ao atendimento.</h2><p>Em vez de mandar a planta, a tabela e a localização em mensagens separadas, mostre tudo em um único link.</p><a class="link primary" id="example-lot" href="?lote=02#explorar">Experimentar com o lote 02 <span aria-hidden="true">↗</span></a></div>
+ <ol class="sales-steps"><li><span>01</span><div><h3>Apresente o empreendimento</h3><p>Quem recebe o link pode girar a maquete, abrir a foto aérea ou conferir a planta pelo celular.</p></div></li>
+ <li><span>02</span><div><h3>Mostre as opções disponíveis</h3><p>O comprador vê o status de cada lote no mapa e consulta o preço e a metragem na ficha.</p></div></li>
+ <li><span>03</span><div><h3>Envie o lote certo</h3><p>Copie o link da ficha e cole no WhatsApp. A pessoa já abre o mapa com aquele lote selecionado.</p></div></li></ol>
+ <p class="demo-note">O Areão é a demonstração. A versão contratada pode usar a marca da sua empresa e receber integração com a sua planilha comercial.</p>
+</section></main><footer><strong>Lotes Comerciais Areão</strong><p>Maquete e limites ilustrativos. Consulte a documentação antes de comprar. Valores e disponibilidade conforme a tabela fornecida.</p></footer>
 <script src="lotes.js"></script><script>
 const $=x=>document.querySelector(x), ns='http://www.w3.org/2000/svg', money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}), metric=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-let selected=1, filter='all';
+let selected=1, filter='all', shareRequest=0;
+const canonical=new URL(document.querySelector('link[rel=canonical]').href);
+function lotUrl(id){
+ const url=new URL(canonical);url.searchParams.set('lote',id);url.hash='explorar';return url.href;
+}
+function initialLot(){
+ const v=new URL(location.href).searchParams.get('lote');
+ return /^\d{1,2}$/.test(v||'')?LOTS.find(l=>l.n===Number(v))?.n||1:1;
+}
+function resetShare(){
+ shareRequest++;
+ $('#share-feedback').hidden=true;
+ $('#share-fallback').hidden=true;
+}
 function area(x){return metric.format(x)+' m²'}
 function toggle(el,b){el.setAttribute('aria-pressed',String(b))}
 function select(n,go=false){
- selected=n; const l=LOTS[n-1];
+ resetShare(); selected=n; const l=LOTS[n-1];
  $('#mobile-lot').innerHTML='<strong>Lote '+l.id+' · '+(l.price?'Disponível':'Vendido')+'</strong><span>'+area(l.area)+(l.price?' · '+money.format(l.price):'')+'</span>';
  $('#data').innerHTML='<p class="eyebrow">'+(l.price?'Disponível':'Vendido')+'</p><h2>Lote '+l.id+'</h2><dl><div><dt>Área</dt><dd>'+area(l.area)+'</dd></div>'+(l.price?'<div><dt>Valor</dt><dd>'+money.format(l.price)+'</dd></div>':'')+'</dl><p>'+(l.price?'30% de entrada e saldo em até 24 parcelas.':'Este lote não está disponível para venda.')+'</p>';
  document.querySelectorAll('[data-lot]').forEach(b=>{const on=Number(b.dataset.lot)===n;toggle(b,on);b.classList.toggle('active',on)});
@@ -105,7 +152,24 @@ $('#three').onclick=()=>view('three');$('#aerial').onclick=()=>view('aerial');$(
 const zoom=(isWide)=>{$('#map').setAttribute('viewBox',isWide?'0 0 1600 899':'0 277 1600 480');toggle($('#wide'),isWide);toggle($('#fit'),!isWide)};
 $('#fit').onclick=()=>zoom(false);$('#wide').onclick=()=>zoom(true);
 $('#open-detail').onclick=()=>select(selected,true);
-render();select(1);
+$('#hero-count').textContent=LOTS.filter(l=>l.price).length+' lotes disponíveis';
+$('#copy-lot').onclick=async()=>{
+ const request=++shareRequest, url=lotUrl(LOTS[selected-1].id), feedback=$('#share-feedback');
+ $('#share-fallback').hidden=true;
+ try{
+  await navigator.clipboard.writeText(url);
+  if(request!==shareRequest)return;
+  feedback.textContent='Link copiado. Ele abre no lote '+LOTS[selected-1].id+'.';
+  feedback.hidden=false;
+ }catch{
+  if(request!==shareRequest)return;
+  feedback.textContent='Selecione e copie o endereço abaixo.';
+  feedback.hidden=false;
+  $('#share-fallback').hidden=false;
+  const input=$('#share-url');input.value=url;input.focus();input.select();
+ }
+};
+render();select(initialLot());
 </script>
 <script src="maquete.js?v=areao-3"></script>
 </body></html>
