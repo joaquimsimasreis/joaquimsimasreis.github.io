@@ -6,17 +6,17 @@
 :root{color-scheme:dark;color:#f7f3e8;background:#13221a;font:16px/1.5 system-ui,sans-serif;--muted:#bfcbbf;--accent:#dcf0aa;--line:#405245}
 *{box-sizing:border-box}body{margin:0}main{width:min(92%,920px);margin:2.4rem auto}header{border-bottom:1px solid var(--line);padding-bottom:1.05rem;margin-bottom:1.25rem}
 a{color:var(--accent);text-underline-offset:.22em}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}h1{font:normal clamp(2.3rem,8vw,4rem)/1 Georgia,serif;margin:.45rem 0 .7rem}.eyebrow{letter-spacing:.11em;font-size:.76rem;color:var(--accent);text-transform:uppercase}
-p{margin:.4rem 0;color:var(--muted)}.tools{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.tools a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .75rem;border-radius:.4rem;border:1px solid var(--line)}.tools a:first-child{color:#142016;background:var(--accent);font-weight:700;text-decoration:none}
+p{margin:.4rem 0;color:var(--muted)}.tools{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.tools a,.tools button{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .75rem;border-radius:.4rem;border:1px solid var(--line)} .tools button{background:transparent;color:var(--accent);font:inherit;cursor:pointer}.tools button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.tools button:disabled{opacity:.6;cursor:wait}.tools a:first-child{color:#142016;background:var(--accent);font-weight:700;text-decoration:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.65rem 0 1rem;font-size:.95rem}caption{text-align:left;color:var(--muted);padding:.4rem 0}th{text-align:left;background:#293d2f}th,td{padding:.61rem .55rem;border-bottom:1px solid var(--line)}td:nth-child(2),td:nth-child(3){white-space:nowrap}td:first-child a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}tr:nth-child(even){background:#1a2b21}.status{font-size:.83rem;color:var(--accent)}.sold{color:#ffb8ad}.note{font-size:.82rem}#sync{min-height:1.5rem}
-@media(max-width:520px){main{margin:1.15rem auto;width:95%}table{font-size:.74rem}th,td{padding:.4rem .27rem}.status{font-size:.72rem}.tools{gap:.45rem}.tools a{font-size:.82rem}}
+@media(max-width:520px){main{margin:1.15rem auto;width:95%}table{font-size:.74rem}th,td{padding:.4rem .27rem}.status{font-size:.72rem}.tools{gap:.45rem}.tools a,.tools button{font-size:.82rem}}
 </style></head><body><main>
 <header><p class="eyebrow">Lotes Comerciais Areão · Canelinha, SC</p><h1>Disponibilidade dos lotes</h1><p>Planilha de consulta vinculada ao mapa interativo.</p>
-<div class="tools"><a href="./#explorar">Abrir a maquete 3D</a><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSYjtG0fct37Y-ijzz3ksvkXIkcg3cGJrjX8tMlYRpjM0kgCNSlO424QI_M6woVcBCXXVA9ieu4XsLk/pub?gid=582918030&amp;single=true&amp;output=csv">Baixar planilha (CSV)</a></div>
+<div class="tools"><a href="./#explorar">Abrir a maquete 3D</a><button type="button" id="download-excel">Baixar para Excel (.xlsx)</button></div><p id="download-note" class="note" role="status"></p>
 </header>
 <p id="sync" role="status">Carregando disponibilidade…</p>
 <table><caption>Valores em reais e áreas em metros quadrados.</caption><thead><tr><th scope="col">Lote</th><th scope="col">Área (m²)</th><th scope="col">Valor</th><th scope="col">Status</th></tr></thead><tbody id="sheet-rows"></tbody></table>
 <p class="note">Condição informada: 30% de entrada e saldo em até 24 parcelas. Consulte a documentação e confirme os valores antes da compra.</p>
-<noscript><p>Ative o JavaScript para ver os dados nesta página ou use o botão para baixar a planilha.</p></noscript>
+<noscript><p>Ative o JavaScript para consultar ou baixar a planilha.</p></noscript>
 </main><script src="planilha.js?v=google-1"></script><script>
 const area=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 let pending=false;
@@ -31,4 +31,54 @@ async function refresh(){
  finally{pending=false}
 }
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
+
+// Export only the validated public rows as a native Excel workbook.
+function excelFile(rows){
+ const enc=new TextEncoder(), parts=[], directory=[];
+ const xml=(tag,value)=>'<'+tag+'>'+value+'</'+tag+'>';
+ const header='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const pr='http://schemas.openxmlformats.org/package/2006/relationships';
+ const dr='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const cell=(col,i,v)=>v==null?'':typeof v==='number'
+  ? '<c r="'+col+i+'">'+xml('v',v)+'</c>'
+  : '<c r="'+col+i+'" t="inlineStr">'+xml('is',xml('t',esc(v)))+'</c>';
+ const data=[['Lote','Metragem (m²)','Valor (R$)','Status'],...rows.map(r=>[r.id,r.area,r.price,r.status])];
+ const rowXml=data.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>cell('ABCD'[j],i+1,v)).join('')+'</row>').join('');
+ const files={
+  '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+  '_rels/.rels':'<Relationships xmlns="'+pr+'"><Relationship Id="rId1" Type="'+dr+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+dr+'"><sheets><sheet name="Lotes" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pr+'"><Relationship Id="rId1" Type="'+dr+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+  'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="10" customWidth="1"/><col min="2" max="4" width="21" customWidth="1"/></cols><sheetData>'+rowXml+'</sheetData><autoFilter ref="A1:D'+data.length+'"/></worksheet>'
+ };
+ // ZIP entries use the "store" method: this export is small and needs no external libraries.
+ const block=(bytes,values)=>{const b=new Uint8Array(bytes),v=new DataView(b.buffer);for(const [i,n,size] of values)size===4?v.setUint32(i,n,true):v.setUint16(i,n,true);return b};
+ const crc=bytes=>{let c=0xffffffff;for(const x of bytes){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0};
+ let offset=0,dirSize=0;
+ for(const [path,body] of Object.entries(files)){
+  const name=enc.encode(path),payload=enc.encode(header+body),sum=crc(payload),size=payload.length;
+  const local=block(30,[[0,0x04034b50,4],[4,20],[12,33],[14,sum,4],[18,size,4],[22,size,4],[26,name.length]]);
+  const central=block(46,[[0,0x02014b50,4],[4,20],[6,20],[14,33],[16,sum,4],[20,size,4],[24,size,4],[28,name.length],[42,offset,4]]);
+  parts.push(local,name,payload);directory.push(central,name);offset+=local.length+name.length+size;dirSize+=central.length+name.length;
+ }
+ const count=directory.length/2;
+ const end=block(22,[[0,0x06054b50,4],[8,count],[10,count],[12,dirSize,4],[16,offset,4]]);
+ return [...parts,...directory,end];
+}
+document.querySelector('#download-excel').addEventListener('click',async event=>{
+ const button=event.currentTarget, note=document.querySelector('#download-note');
+ button.disabled=true; note.textContent='Preparando o arquivo…';
+ try{
+  const data=await AreaoPlanilha.read();
+  const blob=new Blob(excelFile(data),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob), link=document.createElement('a');
+  link.href=url; link.download='Lotes-Comerciais-Areao.xlsx';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  note.textContent=AreaoPlanilha.source==='google'?'':'Download feito com a última tabela disponível.';
+ }catch{note.textContent='Não foi possível baixar. Tente novamente.'}
+ finally{button.disabled=false}
+});
+
 </script></body></html>
