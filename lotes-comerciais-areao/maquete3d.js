@@ -146,7 +146,7 @@ function vai(para,dur=750){
 function focar(n,extra){const o=lotes[n-1];vai({x:X(o.c[0]),z:Z(o.c[1]),y:0,dist:compact.matches?900:620,pitch:.72,...extra},1100)}
 function gira(v){if(spin===v)return;spin=v;document.dispatchEvent(new CustomEvent('maquete-giro',{detail:v}));pede()}
 function avisa(n,e){document.dispatchEvent(new CustomEvent('lote-hover',{detail:{n,x:e?.clientX||0,y:e?.clientY||0}}))}
-function escolhe(n){parar();ultimoSel=n;select(n);focar(n);avisa(0)}
+function escolhe(n){if(window.loteFora?.(n))return;parar();ultimoSel=n;select(n);focar(n);avisa(0)}
 
 /* barra de ferramentas */
 const barra=document.createElement('div');barra.className='tools3d';
@@ -277,7 +277,8 @@ const ray=new THREE.Raycaster(),ponto=new THREE.Vector2(),toques=new Map();let a
 function hit(e){
  const r=canvas.getBoundingClientRect();ponto.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
  posiciona();scene.updateMatrixWorld();ray.setFromCamera(ponto,camera);
- return ray.intersectObjects(lotes.map(o=>o.topo))[0]?.object.userData.n||0;
+ const n=ray.intersectObjects(lotes.map(o=>o.topo))[0]?.object.userData.n||0;
+ return n&&!window.loteFora?.(n)?n:0;
 }
 function mover(dx,dy){
  const k=cam.dist*.69/h,c=Math.cos(cam.yaw),s=Math.sin(cam.yaw);

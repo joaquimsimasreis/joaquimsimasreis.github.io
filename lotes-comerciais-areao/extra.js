@@ -82,7 +82,7 @@ document.querySelector('.detail-actions').prepend(zap);
 const passos=document.createElement('div');passos.className='step';
 passos.innerHTML='<button type="button" data-p="-1">‹ Lote anterior</button><button type="button" data-p="1">Próximo lote ›</button>';
 document.querySelector('#data').before(passos);
-passos.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)select((selected-1+Number(b.dataset.p)+LOTS.length)%LOTS.length+1)});
+passos.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const passo=Number(b.dataset.p);for(let i=1;i<LOTS.length;i++){const n=(selected-1+passo*i+LOTS.length)%LOTS.length+1;if(!window.loteFora?.(n)){select(n);break}}});
 function completa(){
  const l=LOTS[selected-1],dados=document.querySelector('#data');
  if(l.price){
