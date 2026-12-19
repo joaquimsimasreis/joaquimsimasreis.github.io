@@ -1,0 +1,30 @@
+/* maquete 3D */
+#scene3d{--ceu:#a9c9dd}
+.stage3d{position:relative;overflow:hidden;background:linear-gradient(var(--ceu),#dfe8df 70%,#8fa58c)}
+#scene3d #terrain{height:clamp(420px,46vw,640px);outline-offset:-3px}
+.rots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rot3d{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:0;border:2px solid #fff;border-radius:9px;background:#173b2aee;color:#fff;padding:.18rem .45rem;min-height:0;line-height:1.15;cursor:pointer;box-shadow:0 4px 12px #0006}
+.rot3d[hidden]{display:none}
+.rot3d b{font-size:.84rem}.rot3d span{font-size:.64rem;font-weight:700;white-space:nowrap;opacity:.92}
+.rot3d.sold{background:#7b3024ee}.rot3d.on{background:#ffd978;color:#16281f;border-color:#16281f;z-index:2}
+.rot3d.off{opacity:.3}.rot3d.mini span{display:none}
+.tour-cap{position:absolute;left:50%;bottom:.8rem;transform:translateX(-50%);display:grid;justify-items:center;background:#0d241ce8;color:#fff;border-radius:14px;padding:.6rem 1.2rem;font-size:.85rem;white-space:nowrap;pointer-events:none;box-shadow:0 10px 30px #0007}
+.tour-cap[hidden]{display:none}.tour-cap b{font-family:var(--serif,serif);font-size:1.3rem;color:#e3bd7c}.tour-cap small{color:#a9bdb1}
+.tools3d{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.6rem .7rem 0;background:#fff}
+.tools3d button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:.35rem .85rem;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.tools3d button[aria-pressed=true]{background:var(--accent,#1d5c42);border-color:var(--accent,#1d5c42);color:#fff}
+.tools3d label{display:flex;align-items:center;gap:.5rem;margin-left:auto;font-size:.8rem;color:var(--muted)}
+.tools3d input,.sim3d input{accent-color:var(--accent,#1d5c42)}
+.sim3d{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.4rem;margin:.6rem .7rem 0;padding:.8rem 1rem;border-radius:12px;background:#eef5ec;font-size:.82rem}
+.sim3d[hidden]{display:none}.sim3d label{display:grid;gap:.2rem}.sim3d output{font-weight:800}.sim3d input{width:100%;min-height:28px;margin:0}
+.sim3d p,.sim3d small{grid-column:1/-1;margin:0}.sim3d small{color:var(--muted)}
+#scene3d:fullscreen .stage3d{flex:1;min-height:0;display:flex}
+#scene3d:fullscreen .stage3d #terrain{flex:1;height:100%}
+@media(max-width:760px),(max-width:950px) and (pointer:coarse){
+ #scene3d #terrain{height:clamp(340px,112vw,520px);touch-action:pan-y}
+ .rot3d{padding:.1rem .3rem;border-width:1.5px}.rot3d b{font-size:.72rem}.rot3d span{font-size:.56rem}
+ .tools3d{padding:.45rem .4rem 0}.tools3d button{font-size:.74rem;padding:.3rem .6rem}.tools3d label{margin-left:0;flex:1 1 100%}.tools3d label input{flex:1}
+ .sim3d{grid-template-columns:1fr;margin-inline:.4rem}
+}
+@media(max-width:950px) and (pointer:coarse) and (orientation:landscape){#scene3d #terrain{height:clamp(240px,70svh,380px)}}
+html,body{overflow-x:clip}

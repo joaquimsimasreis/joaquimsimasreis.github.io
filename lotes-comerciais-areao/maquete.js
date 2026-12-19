@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+if(window.Maquete)return; /* a maquete 3D (maquete3d.js) já assumiu o canvas */
 const canvas=document.querySelector('#terrain'), controls=document.querySelector('#orbit'), host=document.querySelector('#scene3d');
 const ctx=canvas.getContext('2d');
 if(!ctx){document.querySelector('#aerial').click();document.querySelector('#three').disabled=true;return}

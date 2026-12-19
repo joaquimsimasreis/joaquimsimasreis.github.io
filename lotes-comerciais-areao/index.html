@@ -29,7 +29,7 @@ main,header>div,footer{width:calc(100% - 28px)}header>div{min-height:58px;gap:.4
 @media(max-width:360px){nav a[href="#inventario"]{display:none}}
 @media(max-width:950px) and (pointer:coarse) and (orientation:landscape){#terrain{height:clamp(215px,65svh,350px)}}
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:arrive .42s ease-out both}.link,.card{transition:background-color .18s ease,filter .18s ease}@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
-</style><link rel="stylesheet" href="extra.css?v=2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="pro.css?v=2"></head><body>
+</style><link rel="stylesheet" href="extra.css?v=2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="pro.css?v=2"><link rel="stylesheet" href="maquete3d.css?v=1"></head><body>
 <a class="skip" href="#explorar">Pular para o mapa</a>
 <header><div><a class="identity" href="#inicio" aria-label="Areão, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 15 5l14 8-12 8zM3 18l14 8 12-8M3 22l14 8 12-8M9 9l15 8M16 5l-1 15"/></svg></span><span><strong>Lotes Comerciais Areão</strong><small>Canelinha, Santa Catarina</small></span></a><nav aria-label="Navegação principal"><a href="#explorar">Mapa</a><a href="#inventario">Lotes</a><a class="nav-product" href="#para-imobiliarias">Para empresas</a><a class="head-map" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Localização <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 12 4M5 4h7v7"/></svg></a></nav></div></header>
 <main>
@@ -167,5 +167,5 @@ async function refreshInventory(){
 refreshInventory();setInterval(refreshInventory,60000);
 document.addEventListener('visibilitychange',refreshInventory);
 </script>
-<script src="maquete.js?v=pro-1"></script><script src="extra.js?v=2"></script>
+<script src="vendor/three-r128.min.js"></script><script src="maquete3d.js?v=1"></script><script src="maquete.js?v=pro-2"></script><script src="extra.js?v=2"></script>
 </body></html>
