@@ -133,7 +133,8 @@ function hit(e){
  const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  let closest=0,dist=Infinity;
  for(const l of labels){const d=Math.hypot(l.x-x,l.y-y);if(d<dist&&d<(compact.matches?Math.max(l.r,17):l.r)){dist=d;closest=l.id}}
- return closest||targets.find(q=>inside(x,y,q.pts))?.id||0;
+ const n=closest||targets.find(q=>inside(x,y,q.pts))?.id||0;
+ return n&&!window.loteFora?.(n)?n:0;
 }
 function two(){const p=[...touches.values()];return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;gira(false);tween=null;avisa(0);canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY});gesture=gesture||touches.size>1;canvas.classList.add('drag')});
