@@ -27,7 +27,7 @@ const camera=new THREE.PerspectiveCamera(38,2,5,12000);
 /* luz */
 const amb=new THREE.HemisphereLight(0xffffff,0x5d6b55,.72);scene.add(amb);
 const sun=new THREE.DirectionalLight(0xfff2dc,.5);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;
+const fino=matchMedia('(pointer:coarse)').matches?1024:2048;sun.shadow.mapSize.set(fino,fino);sun.shadow.bias=-.0006;
 Object.assign(sun.shadow.camera,{left:-950,right:950,top:650,bottom:-650,near:100,far:3200});
 sun.shadow.camera.updateProjectionMatrix();scene.add(sun);
 let hora=11;
@@ -146,11 +146,11 @@ function vai(para,dur=750){
 function focar(n,extra){const o=lotes[n-1];vai({x:X(o.c[0]),z:Z(o.c[1]),y:0,dist:compact.matches?900:620,pitch:.72,...extra},1100)}
 function gira(v){if(spin===v)return;spin=v;document.dispatchEvent(new CustomEvent('maquete-giro',{detail:v}));pede()}
 function avisa(n,e){document.dispatchEvent(new CustomEvent('lote-hover',{detail:{n,x:e?.clientX||0,y:e?.clientY||0}}))}
-function escolhe(n){parar();select(n);focar(n);avisa(0)}
+function escolhe(n){parar();ultimoSel=n;select(n);focar(n);avisa(0)}
 
 /* barra de ferramentas */
 const barra=document.createElement('div');barra.className='tools3d';
-barra.innerHTML='<button type="button" data-t="tour" aria-pressed="false">▶ Voo guiado</button><button type="button" data-t="chao" aria-pressed="false">Ver do chão</button><button type="button" data-t="sim" aria-pressed="false">Simular galpão</button><button type="button" data-t="nomes" aria-pressed="true">Valores</button><button type="button" data-t="entorno" aria-pressed="true">Entorno 3D</button><label>Sol <input type="range" min="6.6" max="17.4" step="0.2" value="11" aria-label="Posição do sol"><output>11h</output></label>';
+barra.innerHTML='<button type="button" data-t="tour" aria-pressed="false">▶ Voo guiado</button><button type="button" data-t="chao" aria-pressed="false">Ver do chão</button><button type="button" data-t="sim" aria-pressed="false">Simular galpão</button><button type="button" data-t="nomes" aria-pressed="true">Valores</button><button type="button" data-t="entorno" aria-pressed="true">Entorno 3D</button><label>Iluminação (ilustrativa) <input type="range" min="6.6" max="17.4" step="0.2" value="11" aria-label="Iluminação ilustrativa"></label>';
 palco.after(barra);
 const painel=document.createElement('div');painel.className='sim3d';painel.hidden=true;
 painel.innerHTML='<label>Ocupação do lote <output></output><input type="range" min="15" max="70" step="5" value="45"></label><label>Altura <output></output><input type="range" min="4" max="12" step="1" value="8"></label><p aria-live="polite"></p><small>Simulação ilustrativa de volume. Não considera recuos nem as regras de construção do município.</small>';
@@ -179,6 +179,7 @@ function simular(){
  muro.castShadow=teto.castShadow=true;galpao.add(muro,teto,arestas);o.g.add(galpao);
 }
 const ativo=()=>Number(document.querySelector('.lot.active')?.dataset.lot)||1;
+let ultimoSel=ativo();
 function parar(){if(!tour)return;clearTimeout(tour.t);tour=null;legenda.hidden=true;bt('tour').setAttribute('aria-pressed','false');bt('tour').textContent='▶ Voo guiado';gira(false)}
 function voar(){
  parar();gira(false);bt('chao').setAttribute('aria-pressed','false');if(matas[0])matas[0].visible=true;
@@ -188,7 +189,7 @@ function voar(){
  const passo_=()=>{
   if(!tour)return;
   if(i>=fila.length){parar();vai(casa(),1400);return}
-  const o=fila[i++];select(o.l.n);focar(o.l.n,{yaw:-.9+i*.45,pitch:i%2?.55:.8});
+  const o=fila[i++];ultimoSel=o.l.n;select(o.l.n);focar(o.l.n,{yaw:-.9+i*.45,pitch:i%2?.55:.8});
   legenda.hidden=false;legenda.innerHTML='<b>Lote '+o.l.id+'</b>'+m2(o.l.area)+' · '+brl(o.l.price)+'<small>'+i+' de '+fila.length+' disponíveis</small>';
   tour.t=setTimeout(passo_,3400);
  };
@@ -207,7 +208,7 @@ barra.addEventListener('click',e=>{
  if(t==='entorno')entorno.visible=on;
  redraw();
 });
-barra.querySelector('input').addEventListener('input',e=>{hora=+e.target.value;barra.querySelector('output').textContent=Math.floor(hora)+'h'+(hora%1?String(Math.round(hora%1*60)).padStart(2,'0'):'');luz();pede()});
+barra.querySelector('input').addEventListener('input',e=>{hora=+e.target.value;luz();pede()});
 [ocup,alt].forEach(i=>i.addEventListener('input',redraw));
 
 /* desenho sob demanda */
@@ -249,9 +250,13 @@ function quadro(agora){
   v.set(X(o.c[0]),o.y+(o.l.n===8?46:14),Z(o.c[1])).project(camera);
   const x=(v.x+1)/2*w,y=(1-v.y)/2*h,fora=v.z>1||x<0||x>w||y<0||y>h;
   /* evita rótulos empilhados: o que bater em outro mostra só o número */
-  const curto=usados.some(([a,b])=>Math.abs(a-x)<(nomes?66:30)&&Math.abs(b-y)<(nomes?34:24));
-  if(!curto)usados.push([x,y]);
-  o.rot.classList.toggle('mini',curto);o.rot.hidden=fora;o.rot.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+  const bate=(lw,lh)=>usados.some(u=>Math.abs(u.x-x)<(u.w+lw)/2&&Math.abs(u.y-y)<(u.h+lh)/2);
+  /* no celular só o lote escolhido leva o valor; os outros mostram o número */
+  const esc=o.l.n===ativo(),pe=compact.matches;
+  const curto=!esc&&(pe||bate(nomes?66:30,nomes?34:24)),some=curto&&bate(pe?17:30,pe?15:24);
+  const lw=curto||!nomes?(pe?22:30):(pe?54:66),lh=curto||!nomes?(pe?19:24):(pe?30:34);
+  if(!fora&&!some)usados.push({x,y,w:lw,h:lh});
+  o.rot.classList.toggle('mini',curto);o.rot.hidden=fora||some;o.rot.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
  });
  if(mexe)pede();else antes=0;
 }
@@ -325,7 +330,8 @@ canvas.setAttribute('aria-label','Maquete 3D. Arraste para girar, toque em um lo
 document.querySelector('.desktop-help').textContent='Arraste para girar, botão direito para mover, clique num lote para voar até ele. Clique na maquete para dar zoom com a roda.';
 document.querySelector('.touch-help').textContent='Deslize para os lados para girar, use dois dedos para zoom e mover, toque num lote para voar até ele.';
 document.querySelector('#three').addEventListener('click',()=>requestAnimationFrame(medir));
-new MutationObserver(pede).observe(document.querySelector('#data'),{subtree:true,childList:true});
+/* ficha trocada por fora (lista, próximo, foto do topo): a câmera acompanha */
+new MutationObserver(()=>{const n=ativo();if(n!==ultimoSel&&!tour){ultimoSel=n;gira(false);mexeu=true;focar(n)}pede()}).observe(document.querySelector('#data'),{subtree:true,childList:true});
 
 /* entrada: a câmera desce do alto quando a maquete aparece */
 if('IntersectionObserver' in window&&!calmo.matches){

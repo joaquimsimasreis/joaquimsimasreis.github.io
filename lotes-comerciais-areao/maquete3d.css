@@ -22,7 +22,7 @@
 #scene3d:fullscreen .stage3d #terrain{flex:1;height:100%}
 @media(max-width:760px),(max-width:950px) and (pointer:coarse){
  #scene3d #terrain{height:clamp(340px,112vw,520px);touch-action:pan-y}
- .rot3d{padding:.1rem .3rem;border-width:1.5px}.rot3d b{font-size:.72rem}.rot3d span{font-size:.56rem}
+ .rot3d{padding:0 .22rem;border-width:1.5px;border-radius:6px}.rot3d b{font-size:.72rem}.rot3d span{font-size:.56rem}
  .tools3d{padding:.45rem .4rem 0}.tools3d button{font-size:.74rem;padding:.3rem .6rem}.tools3d label{margin-left:0;flex:1 1 100%}.tools3d label input{flex:1}
  .sim3d{grid-template-columns:1fr;margin-inline:.4rem}
 }
