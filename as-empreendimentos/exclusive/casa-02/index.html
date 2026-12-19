@@ -2812,9 +2812,10 @@ const LUZ=(()=>{const C='ex02',mob=matchMedia('(max-width:820px)').matches||(nav
     ' float ambienteInterno = smoothstep( 0.035, 0.13, max( lpc.r, max( lpc.g, lpc.b ) ) );',
     ' float reforcoDia = '+(peDireitoAlto?'0.070':'0.042 * ambienteInterno')+';',
     ' dia += vec3( reforcoDia ) * ( 1.0 - smoothstep( 0.03, 0.30, max( dia.r, max( dia.g, dia.b ) ) ) );',
-    ' dia = mix( dia * 2.3 + vec3( 0.11 ), dia, luzAcesa );',
+    ' float interno = '+(peDireitoAlto?'1.0':'ambienteInterno')+';',
+    ' dia = mix( mix( dia, dia * 2.3 + vec3( 0.11 ), interno ), dia, luzAcesa );',
     ' vec3 lmt = dia +'
-    ].join('\n')).replace('mix( vec3( 0.31 ), lmt, lmw )','mix( vec3( mix( 0.31, 0.31, luzAcesa ) ), lmt, lmw )');
+    ].join('\n')).replace('mix( vec3( 0.31 ), lmt, lmw )','mix( vec3( 0.31 ), lmt * mix( 1.0, 0.68, luzAcesa * interno ), lmw )');
     sh.uniforms.lmTint=TINT;sh.uniforms.lampMap=LAMP;sh.uniforms.luzAcesa=ACESA;sh.fragmentShader='uniform vec3 lmTint;\nuniform sampler2D lampMap;\nuniform float luzAcesa;\n'+sh.fragmentShader.replace('#include <lights_fragment_begin>',b).replace('#include <lights_fragment_maps>',f);};
   m.customProgramCacheKey=()=>peDireitoAlto?'luz3-sala':'luz3';return m;};
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
