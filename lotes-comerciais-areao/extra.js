@@ -46,20 +46,35 @@ const ordem=document.createElement('label');ordem.className='sort';
 ordem.innerHTML='Ordenar <select><option value="n">por número</option><option value="preco">menor valor</option><option value="area">maior área</option></select>';
 document.querySelector('.inventory-head').append(ordem);
 const escolha=ordem.querySelector('select');
-const cabe=l=>filter==='all'||(filter==='open'?!!l.price:!l.price);
+const fa=document.querySelector('#f-area'),fp=document.querySelector('#f-preco');
+function limites(){
+ const ar=LOTS.map(l=>l.area),pr=LOTS.filter(l=>l.price).map(l=>l.price);
+ const ajusta=(el,min,max,passo,fim)=>{const solto=!el.dataset.usado;el.min=min;el.max=max;el.step=passo;if(solto)el.value=fim==='max'?max:min};
+ ajusta(fa,Math.floor(Math.min(...ar)/100)*100,Math.floor(Math.max(...ar)/100)*100,100,'min');
+ if(pr.length)ajusta(fp,Math.floor(Math.min(...pr)/1e4)*1e4,Math.ceil(Math.max(...pr)/1e4)*1e4,1e4,'max');
+ document.querySelector('#o-area').textContent=Number(fa.value).toLocaleString('pt-BR')+' m²';
+ document.querySelector('#o-preco').textContent=brl(Number(fp.value)).replace(',00','');
+}
+const cabe=l=>(filter==='all'||(filter==='open'?!!l.price:!l.price))&&l.area>=Number(fa.value)&&(!fp.dataset.usado||!!l.price&&l.price<=Number(fp.value));
+window.loteFora=n=>!cabe(LOTS[n-1]);
+[fa,fp].forEach(el=>el.addEventListener('input',()=>{el.dataset.usado=1;render()}));
+document.querySelector('#f-limpa').addEventListener('click',()=>{delete fa.dataset.usado;delete fp.dataset.usado;document.querySelector('[data-filter=all]').click()});
 function arruma(){
- window.loteFiltro=filter;
  const cards=document.querySelector('#cards'),v=escolha.value;
  [...cards.children].sort((a,b)=>{const x=LOTS[a.dataset.lot-1],y=LOTS[b.dataset.lot-1];
   if(v==='preco')return (x.price||Infinity)-(y.price||Infinity)||x.n-y.n;
   if(v==='area')return y.area-x.area||x.n-y.n;
-  return x.n-y.n}).forEach(c=>cards.append(c));
+  return x.n-y.n}).forEach(c=>{c.hidden=!cabe(LOTS[c.dataset.lot-1]);cards.append(c)});
+ const n=[...cards.querySelectorAll('.card')].filter(c=>!c.hidden).length;
+ cards.querySelector('.empty')?.remove();
+ if(!n){const p=document.createElement('p');p.className='empty';p.textContent='Nenhum lote com esses filtros.';cards.append(p)}
+ if(fa.dataset.usado||fp.dataset.usado)document.querySelector('#count').textContent=n+(n===1?' lote encontrado':' lotes encontrados');
  document.querySelectorAll('#polygons polygon').forEach(p=>p.classList.toggle('off',!cabe(LOTS[p.dataset.lot-1])));
  svg.querySelectorAll('polygon').forEach(p=>p.classList.toggle('off',!cabe(LOTS[p.dataset.n-1])));
  window.Maquete?.redraw();
 }
 escolha.addEventListener('change',arruma);
-const renderBase=render;render=function(){renderBase();arruma();destaques()};
+const renderBase=render;render=function(){limites();renderBase();arruma();destaques()};
 
 /* ficha: anterior/próximo, entrada e saldo, compartilhar */
 const zap=document.createElement('a');zap.className='link wa';zap.target='_blank';zap.rel='noopener noreferrer';zap.textContent='Compartilhar no WhatsApp';

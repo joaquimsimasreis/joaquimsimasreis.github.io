@@ -62,7 +62,7 @@ function draw(){
   const pts=P(l.poly), cx=l.poly.reduce((s,o)=>s+o[0],0)/4, cz=l.poly.reduce((s,o)=>s+o[2],0)/4;
   const sel=l.n===active, hi=l.n===hover, available=!!LOTS[l.n-1].price;
   const topY=lift[l.n-1];
-  const filtro=window.loteFiltro||'all',fora=filtro!=='all'&&(filtro==='open')!==available;
+  const fora=window.loteFora?window.loteFora(l.n):false;
   ctx.globalAlpha=fora?.22:1;
   const raised=l.poly.map(o=>[o[0],topY,o[2]]);
   const shape=P(raised), shade=available?'#3b5934':'#633d38';
