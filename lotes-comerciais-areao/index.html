@@ -91,16 +91,58 @@ body .site-map-first .section-head{margin-bottom:clamp(.75rem,1.8vw,1.3rem)}
  .site-map-first .section-head{gap:.3rem}
  .site-map-first .section-head .eyebrow{letter-spacing:.11em}
 }
+
+/* Central de consulta do Areão. A maquete continua sendo a primeira tela. */
+.map-consult{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.3rem .65rem;padding:.35rem .65rem;border-bottom:1px solid var(--line);background:#f1f5ef}
+.map-consult .quick-lot-filter{border:0;background:none;padding:0;gap:.15rem}
+.map-consult .quick-label{display:none}
+.map-consult .quick-lot-filter button{display:inline-flex;align-items:center;gap:.25rem;padding-inline:.55rem}
+.map-consult [data-count]{display:inline-grid;place-items:center;min-width:1.15rem;padding:0 .16rem;border-radius:999px;background:#dce7dc;color:#254c38;font-size:.68rem;font-variant-numeric:tabular-nums}
+.map-search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;white-space:nowrap;min-height:44px;padding:0 .65rem;border:1px solid #aec1b1;border-radius:8px;background:#fff;color:#164330;font-weight:800;font-size:.78rem}
+.map-search-toggle[aria-expanded=true]{background:#183c2d;color:#fff}
+.map-search-panel{grid-column:1/-1;padding:.45rem .1rem .62rem}
+.lot-search-form{display:flex;align-items:center;gap:.4rem}
+.lot-search-form input{min-width:0;flex:1;max-width:24rem;min-height:44px;padding:0 .65rem;border:1px solid #aec1b1;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.lot-search-form button,.visit-action{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.4rem .78rem;border:1px solid #315741;border-radius:8px;background:#1a4c37;color:#fff;font-weight:800;font-size:.8rem;text-decoration:none}
+.lot-search-feedback{margin:.3rem 0 0;color:#734037;font-size:.76rem;min-height:0}
+.lot-search-feedback:empty{display:none}
+.compare-share{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.4rem .55rem}
+.compare-share a,.compare-share button{min-height:44px;padding:.36rem .7rem;display:inline-flex;align-items:center;justify-content:center;border:1px solid #aac5b2;border-radius:8px;background:#edf5ed;color:#1a4c37;font-size:.75rem;font-weight:800;text-decoration:none}
+.compare-share [hidden],.map-search-panel[hidden]{display:none!important}
+.compare-share-status{font-size:.73rem;color:var(--muted);flex-basis:100%;margin:0}
+.compare-share-status:empty{display:none}
+.site-map-first .access-block{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;border:0;border-radius:14px;background:#103227;color:#fff;padding:clamp(1.2rem,4vw,2.6rem);box-shadow:inset 0 0 0 1px #315744}
+.access-block .eyebrow{color:#ebc98f}
+.access-block h2{color:#fff}
+.access-block p:not(.eyebrow){color:#d0e1d6}
+.access-buttons{display:grid;gap:.45rem}
+.access-buttons .visit-action.primary{background:#ebc98f;color:#183c2d;border-color:#ebc98f}
+.access-buttons .visit-action{background:#184333;border-color:#567261}
+@media(max-width:760px),(max-width:950px) and (pointer:coarse){
+ .map-consult{padding:.28rem .4rem;gap:.2rem}
+ .map-consult .quick-lot-filter{gap:.05rem}
+ .map-consult .quick-lot-filter button{font-size:.68rem;gap:.18rem;padding:0 .3rem}
+ .map-search-toggle{padding:0 .48rem;font-size:.7rem}
+ .site-map-first .access-block{grid-template-columns:minmax(0,1fr)}
+ .access-buttons{display:flex;flex-wrap:wrap}
+ .access-buttons>*{flex:1 1 135px}
+}
+@media(max-width:350px){.map-consult .quick-lot-filter button{padding:0 .24rem}.map-consult [data-count]{font-size:.63rem;min-width:.9rem}.map-search-toggle{gap:0;padding:0;width:44px}.map-search-toggle .find-label{display:none}.map-search-toggle svg{width:16px}}
 </style></head><body>
 <a class="skip" href="#explorar">Pular para o mapa</a>
-<header><div><a class="identity" href="#inicio" aria-label="Areão, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 15 5l14 8-12 8zM3 18l14 8 12-8M3 22l14 8 12-8M9 9l15 8M16 5l-1 15"/></svg></span><span><strong>Lotes Comerciais Areão</strong><small>Canelinha, Santa Catarina</small></span></a><nav aria-label="Navegação principal"><a href="#explorar">Mapa</a><a href="#inventario">Lotes</a><a class="nav-product" href="#para-imobiliarias">Para empresas</a><a class="head-map" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Localização <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 12 4M5 4h7v7"/></svg></a></nav></div></header>
+<header><div><a class="identity" href="#inicio" aria-label="Areão, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 15 5l14 8-12 8zM3 18l14 8 12-8M3 22l14 8 12-8M9 9l15 8M16 5l-1 15"/></svg></span><span><strong>Lotes Comerciais Areão</strong><small>Canelinha, Santa Catarina</small></span></a><nav aria-label="Navegação principal"><a href="#explorar">Mapa</a><a href="#inventario">Lotes</a><a class="nav-product" href="#para-imobiliarias">Para empresas</a><a class="head-map" href="#localizacao">Localização <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 12 4M5 4h7v7"/></svg></a></nav></div></header>
 <main id="inicio" class="site-map-first">
 <section class="explore" id="explorar" aria-labelledby="map-title"><div class="section-head"><div><p class="eyebrow">Terrenos comerciais · Canelinha, SC</p><h1 class="map-title" id="map-title" tabindex="-1">Lotes Comerciais Areão</h1></div><div class="bench-map-intro"><span class="bench-access">A aproximadamente 2 min da SC-410</span><a href="#inventario">Ver preços e comparar lotes ↓</a></div></div>
 <div class="layout">
 <noscript><style>.layout>.mapbox,.layout>.detail{display:none}</style><div class="noscript-map"><p>Ative o JavaScript para girar a maquete e abrir as fichas. Você ainda pode consultar a planta e a localização.</p><a href="planta.webp">Abrir a planta</a> · <a href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic">Ver localização</a></div></noscript>
 <div class="mapbox">
 <div class="toolbar"><strong>Escolha a vista</strong><div><button id="three" aria-pressed="true">Maquete 3D</button><button id="aerial" aria-pressed="false">Vista aérea</button><button id="blueprint" aria-pressed="false">Planta</button></div><div id="zoom" hidden><button id="fit" aria-pressed="true">Lotes</button><button id="wide" aria-pressed="false">Entorno</button></div></div>
-<div class="quick-lot-filter filters" aria-label="Filtrar lotes no mapa"><span class="quick-label" aria-hidden="true">Mostrar</span><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="open" aria-pressed="false">Disponíveis</button><button type="button" data-filter="sold" aria-pressed="false">Vendidos</button></div>
+<div class="map-consult"><div class="quick-lot-filter filters" aria-label="Filtrar lotes no mapa"><span class="quick-label" aria-hidden="true">Mostrar</span><button type="button" data-filter="all" aria-pressed="true">Todos <span data-count="all" aria-hidden="true"></span></button><button type="button" data-filter="open" aria-pressed="false">Disponíveis <span data-count="open" aria-hidden="true"></span></button><button type="button" data-filter="sold" aria-pressed="false">Vendidos <span data-count="sold" aria-hidden="true"></span></button></div>
+<button type="button" class="map-search-toggle" id="lot-search-toggle" aria-label="Buscar lote" aria-expanded="false" aria-controls="lot-search-panel"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5"/><path d="m11 11 4 4"/></svg><span class="find-label">Buscar lote</span></button>
+<div class="map-search-panel" id="lot-search-panel" hidden>
+ <form class="lot-search-form" id="lot-search-form" role="search" aria-label="Buscar lote por número"><input id="lot-search" type="text" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Número do lote" placeholder="Nº do lote, ex.: 02" aria-describedby="lot-search-feedback"><button type="submit">Localizar</button></form>
+ <p class="lot-search-feedback" id="lot-search-feedback" aria-live="polite"></p>
+</div></div>
 <div class="mobile-selection"><div id="mobile-lot" aria-live="polite"></div><button id="open-detail" type="button">Ver ficha</button></div>
 <div id="scene3d"><canvas id="terrain" tabindex="0" aria-label="Maquete 3D. Arraste para girar, toque em um lote para abrir a ficha ou use a lista abaixo."></canvas><p class="help3d"><span class="desktop-help">Arraste para girar. Use o zoom ou faça pinça no celular. Toque num lote para abrir a ficha.</span><span class="touch-help">Deslize para os lados para girar. Faça pinça para dar zoom ou toque em um lote.</span></p><div id="orbit" class="orbit" aria-label="Controles da câmera"><button data-action="left" aria-label="Girar à esquerda"><span class="camera-word">Girar E</span><span class="camera-icon" aria-hidden="true">↶</span></button><button data-action="right" aria-label="Girar à direita"><span class="camera-word">Girar D</span><span class="camera-icon" aria-hidden="true">↷</span></button><button data-action="out" aria-label="Afastar"><span class="zoom-icon">−</span></button><button data-action="in" aria-label="Aproximar"><span class="zoom-icon">+</span></button><button data-action="top">Vista de cima</button><button data-action="reset">Recentrar</button></div></div>
 <svg id="map" class="photo" style="display:none" viewBox="0 277 1600 480" aria-label="Foto aérea com os dez lotes clicáveis"><image href="aerea.webp" width="1600" height="899"/><g id="polygons"></g></svg>
@@ -124,7 +166,8 @@ body .site-map-first .section-head{margin-bottom:clamp(.75rem,1.8vw,1.3rem)}
    <div class="bench-plot"><label for="bench-lot-a">Primeiro lote</label><select id="bench-lot-a"></select><div id="bench-values-a" aria-live="polite"></div><button class="bench-goto" data-bench-goto="a" type="button">Ver no mapa</button></div>
    <div class="bench-plot"><label for="bench-lot-b">Segundo lote</label><select id="bench-lot-b"></select><div id="bench-values-b" aria-live="polite"></div><button class="bench-goto" data-bench-goto="b" type="button">Ver no mapa</button></div>
   </div>
-  <p class="bench-cmp-hint">Os valores seguem a planilha do Areão. Confirme as condições antes de negociar.</p>
+  
+  <div class="compare-share"><a id="compare-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Enviar comparação no WhatsApp</a><button id="compare-copy" type="button" hidden>Copiar link</button><p id="compare-share-status" class="compare-share-status" role="status"></p><input id="compare-share-fallback" type="url" readonly hidden aria-label="Link desta comparação"></div><p class="bench-cmp-hint">Os valores seguem a planilha do Areão. Confirme as condições antes de negociar.</p>
  </div>
 </details><div class="seek" id="seek">
 <label>Área a partir de <output id="o-area"></output><input type="range" id="f-area" aria-label="Área mínima"></label>
@@ -141,7 +184,7 @@ body .site-map-first .section-head{margin-bottom:clamp(.75rem,1.8vw,1.3rem)}
 <li><h3>Consulte a documentação</h3>Cada lote tem escritura pública individual. Confira os documentos antes de comprar.</li>
 </ol>
 </section>
-<section class="location" aria-labelledby="location-title"><div><p class="eyebrow">Acesso ao empreendimento</p><h2 id="location-title">Localização</h2><p>Bairro Areão · Canelinha, SC</p><p>Acesso pavimentado, a aproximadamente 2 minutos da SC-410.</p></div><a class="link" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12 12 4M5 4h7v7"/></svg></a></section>
+<section class="location access-block" id="localizacao" aria-labelledby="location-title"><div><p class="eyebrow">Areão · Canelinha, SC</p><h2 id="location-title">Conheça o acesso</h2><p>Veja a Rua Manoel da Bela Cruz na planta. O acesso é pavimentado, a aproximadamente 2 minutos da SC-410.</p></div><div class="access-buttons"><a class="visit-action primary" href="https://maps.app.goo.gl/doQnfPG1YeDLhP6s8?g_st=ic" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a><button type="button" class="visit-action" id="view-area">Ver entorno na foto aérea</button></div></section>
 <section class="faq" aria-labelledby="faq-title">
 <div><p class="eyebrow">Dúvidas frequentes</p><h2 id="faq-title">Antes de decidir</h2></div>
 <div>
@@ -332,5 +375,76 @@ document.addEventListener('visibilitychange',refreshInventory);
  }
  const existingSelect=select;select=function(n,go){existingSelect(n,go);polish()};
  polish();
+})();
+</script>
+<script>
+/* areao-consulta-premium-2 */
+(()=>{
+ const searchToggle=$('#lot-search-toggle'), panel=$('#lot-search-panel'), searchBox=$('#lot-search'), msg=$('#lot-search-feedback');
+ const focusMap=()=>{$('#map-title').focus({preventScroll:true});$('#explorar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ function searchOpen(open,returnFocus=false){
+  panel.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));msg.textContent='';
+  if(open)searchBox.focus();else if(returnFocus)searchToggle.focus();
+ }
+ searchToggle.onclick=()=>searchOpen(panel.hidden);
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();searchOpen(false,true)}});
+ searchBox.addEventListener('input',()=>{msg.textContent='';searchBox.removeAttribute('aria-invalid')});
+ $('#lot-search-form').onsubmit=e=>{
+  e.preventDefault();
+  const m=searchBox.value.trim().match(/^(?:lote\s*)?(\d{1,2})$/i);
+  const l=m&&LOTS.find(x=>x.n===Number(m[1]));
+  if(!l){searchBox.setAttribute('aria-invalid','true');msg.textContent='Digite um lote de 01 a '+String(LOTS.length).padStart(2,'0')+'.';searchBox.focus();return}
+  searchBox.removeAttribute('aria-invalid');
+  if(window.loteFora?.(l.n))$('#f-limpa').click();
+  if($('#blueprint').getAttribute('aria-pressed')==='true')$('#three').click();
+  select(l.n);
+  searchOpen(false);
+  if(matchMedia('(max-width:760px), (max-width:950px) and (pointer:coarse)').matches)$('#open-detail').focus({preventScroll:true});
+  else $('#detail').focus({preventScroll:true});
+ };
+ $('#view-area').onclick=()=>{$('#aerial').click();$('#wide').click();focusMap()};
+ function counts(){
+  const open=LOTS.filter(l=>!!l.price).length,n={all:LOTS.length,open,sold:LOTS.length-open};
+  const names={all:'Todos',open:'Disponíveis',sold:'Vendidos'};
+  document.querySelectorAll('[data-count]').forEach(b=>{const k=b.dataset.count;b.textContent=n[k];b.parentElement.setAttribute('aria-label',names[k]+', '+n[k]+' lotes')});
+ }
+ const beforeRender=render;render=function(){beforeRender();counts()};counts();
+
+ const cmp=$('#comparador-lotes'), a=$('#bench-lot-a'),b=$('#bench-lot-b'),wa=$('#compare-whatsapp'),copy=$('#compare-copy'),status=$('#compare-share-status'),field=$('#compare-share-fallback');
+ let pair=null, stamp=0;
+ function shared(){
+  stamp++;status.textContent='';field.hidden=true;
+  const x=LOTS.find(l=>String(l.n)===a.value),y=LOTS.find(l=>String(l.n)===b.value);
+  pair=null;wa.hidden=copy.hidden=true;
+  if(!x||!y||x===y||!cmp.open)return;
+  pair=new URL(canonical);
+  pair.searchParams.set('comparar',x.id+','+y.id);
+  pair.hash='comparador-lotes';
+  wa.href='https://wa.me/?text='+encodeURIComponent('Compare os lotes '+x.id+' e '+y.id+' no Areão, em Canelinha/SC:\n'+pair.href);
+  wa.hidden=copy.hidden=false;
+ }
+ const pc=new MutationObserver(shared);
+ pc.observe(a,{childList:true});pc.observe(b,{childList:true});
+ cmp.addEventListener('toggle',shared);
+ a.addEventListener('change',shared);b.addEventListener('change',shared);
+ copy.onclick=async()=>{
+  if(!pair)return;const url=pair.href,k=++stamp;
+  try{await navigator.clipboard.writeText(url);if(k===stamp)status.textContent='Link da comparação copiado.'}
+  catch{if(k!==stamp)return;field.hidden=false;field.value=url;field.focus();field.select();status.textContent='Copie o endereço acima.'}
+ };
+ const from=new URL(location.href).searchParams.get('comparar');
+ const ids=from?.match(/^(\d{1,2}),(\d{1,2})$/);
+ if(ids){
+  const [i,j]=ids.slice(1).map(Number);
+  if(i!==j&&LOTS.some(l=>l.n===i)&&LOTS.some(l=>l.n===j)){
+   for(const [pick,n] of [[a,i],[b,j]]){
+    pick.replaceChildren(...LOTS.map(l=>new Option('Lote '+l.id,String(l.n),false,l.n===n)));
+    pick.value=String(n);
+   }
+   cmp.open=true;
+   render();
+   if(location.hash==='#comparador-lotes')requestAnimationFrame(()=>cmp.scrollIntoView({block:'start'}));
+  }
+ }
 })();
 </script></body></html>
