@@ -2294,8 +2294,8 @@ vec2 luzDoInterior(vec3 p,vec3 normalVista,vec3 normalFace){
   // Corredor
   w=pesoDoAmbiente(lado,vec4(0.05,6.97,1.1,12.67),2.9);
   if(w>0.){dia+=w*(0.39+luzDaAbertura(p,n,vec4(0.55,1.25,12.67,0.28)));soma+=w;}
-  // Corredor dos quartos
-  w=pesoDoAmbiente(lado,vec4(1.1,6.97,1.425,8.12),2.9);
+  // Corredor dos quartos e acesso interno à suíte, até a parede de x=2,92 m.
+  w=pesoDoAmbiente(lado,vec4(1.1,6.97,2.92,8.12),2.9);
   if(w>0.){dia+=w*(0.39+luzDaAbertura(p,n,vec4(0.75,1.15,8.1,0.08)));soma+=w;}
   // Banheiro social
   w=pesoDoAmbiente(lado,vec4(1.1,10.99,3.85,12.67),2.9);

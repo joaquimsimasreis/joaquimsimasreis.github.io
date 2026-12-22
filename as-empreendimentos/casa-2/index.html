@@ -2293,8 +2293,8 @@ vec2 luzDoInterior(vec3 p,vec3 normalVista,vec3 normalFace){
   // Suíte 2
   w=pesoDoAmbiente(lado,vec4(2.9,11.99,5.71,15.1),2.9);
   if(w>0.){dia+=w*(0.44+luzDaAbertura(p,n,vec4(4.34,1.4,15.1,0.65)));soma+=w;}
-  // Acesso à suíte 2
-  w=pesoDoAmbiente(lado,vec4(2.43,10.95,3.58,11.99),2.9);
+  // Acesso à suíte 2, incluindo o recuo até a parede da sala.
+  w=pesoDoAmbiente(lado,vec4(2.43,10.95,3.58,13.0),2.9);
   if(w>0.){dia+=w*(0.39+luzDaAbertura(p,n,vec4(3.2,1.4,12.3,0.27)));soma+=w;}
   // Banheiro da suíte 2
   w=pesoDoAmbiente(lado,vec4(3.58,10.38,6.34,11.99),2.9);
@@ -2308,8 +2308,8 @@ vec2 luzDoInterior(vec3 p,vec3 normalVista,vec3 normalFace){
   // Banheiro da suíte 1
   w=pesoDoAmbiente(lado,vec4(3.58,8.77,6.34,10.38),2.9);
   if(w>0.){dia+=w*(0.4+luzDaAbertura(p,n,vec4(6.34,1.9,9.67,0.37)));soma+=w;}
-  // Lavabo
-  w=pesoDoAmbiente(lado,vec4(-0.07,5.41,1.3,7.07),2.9);
+   // Lavabo e passagem coberta entre o gourmet e a cozinha.
+   w=pesoDoAmbiente(lado,vec4(-0.07,5.41,2.43,7.07),2.9);
   if(w>0.){dia+=w*(0.41+luzDaAbertura(p,n,vec4(0.75,1.8,5.41,0.43)));soma+=w;}
   // Gourmet coberto
   w=pesoDoAmbiente(lado,vec4(-0.07,-0.07,2.43,5.41),2.9);
