@@ -1445,7 +1445,7 @@ function emissorDaCasa(material,intensidade=material.emissiveIntensity){
 }
 const ledM=M('#392719',{emissive:'#ffac4a',emissiveIntensity:2.65,roughness:.6,envMapIntensity:.12});
 ledM.emissive.set('#ffbd65').convertSRGBToLinear();
-ledM.color.convertSRGBToLinear();emissorDaCasa(ledM);
+ledM.color.convertSRGBToLinear();emissorDaCasa(ledM);const fitaAcesa=ledM.color.clone();
 // A fita tem a largura da frente. A face lateral de 20/40 cm recebe só o reflexo.
 const retornoFita=M('#cdc8c0',{roughness:.84,envMapIntensity:.3});
 retornoFita.onBeforeCompile=s=>{
@@ -2614,6 +2614,7 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
   if(!luzes)PANO.use3D();
   for(const [m,intensidade] of emissoresDaCasa)m.emissiveIntensity=intensidade*ACESA.value;
   spotFora.color.copy(luzes?lenteAcesa:spotM.color); // apagada, a lente fica clara como as de dentro
+  ledM.color.copy(luzes?fitaAcesa:retornoFita.color); // e a fita fica no tom claro do perfil
  };
  const patch=m=>{m.onBeforeCompile=sh=>{let b=inicioLuzDaCena;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
    if(i>0&&j>i)b=b.slice(0,i)+'IncidentLight directLight;\n'+b.slice(j);b=b.replace(/vec3 irradiance = getAmbientLightIrradiance\( ambientLightColor \);[\s\S]*?#endif\s*#endif/,'vec3 irradiance = vec3( 0.0 );\n#endif');
