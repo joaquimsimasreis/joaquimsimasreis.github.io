@@ -1484,7 +1484,7 @@ const rM=M('#ebe8e3',{roughness:.95});rf(-15,-15,250,1300,H,H+40,rM);rf(236,534,
 box(380,600,600,850,H+40,500,graphM,roof);box(-7,1300,290,1797,HS-1,HS,slabM,roof,false);envizForro(-7,1300,290,1797);box(290,1517,690,1990,H-1,H,slabM,roof,false);
 const spotM=M('#fff6e3',{emissive:'#fff1d6',emissiveIntensity:1.2,roughness:.3});
 const spotFora=M('#433020',{emissive:'#ffce8a',emissiveIntensity:3.4,roughness:.48});
-spotFora.emissive.convertSRGBToLinear();spotFora.color.convertSRGBToLinear();emissorDaCasa(spotFora);
+spotFora.emissive.convertSRGBToLinear();spotFora.color.convertSRGBToLinear();emissorDaCasa(spotFora);const lenteAcesa=spotFora.color.clone();
 [[90,1400],[190,1400],[90,1600],[190,1600],[120,820],[120,1100],[340,640],[470,640],[400,800],[430,1260],[460,1420],[495,958],[495,1120],[62,624],[125,150],[125,400],[300,1038],[400,1650],[540,1650],[470,1880]].forEach(([x,y])=>{const z=(x<290&&y>1300&&y<1797)?HS:(y>1510&&x>290?H:H);if(y>1800||y>1517&&x>310)cyl(x,y,5,z-1.2,z-.2,spotFora,roof,20).castShadow=false;
  else cyl(x,y,5,z-1.2,z-.2,spotM,roof,20).castShadow=false;});
 
@@ -2613,6 +2613,7 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
   luzes=!luzes;ACESA.value=luzes?1:0;atualizarLuzDoDia();rotulo();
   if(!luzes)PANO.use3D();
   for(const [m,intensidade] of emissoresDaCasa)m.emissiveIntensity=intensidade*ACESA.value;
+  spotFora.color.copy(luzes?lenteAcesa:spotM.color); // apagada, a lente fica clara como as de dentro
  };
  const patch=m=>{m.onBeforeCompile=sh=>{let b=inicioLuzDaCena;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
    if(i>0&&j>i)b=b.slice(0,i)+'IncidentLight directLight;\n'+b.slice(j);b=b.replace(/vec3 irradiance = getAmbientLightIrradiance\( ambientLightColor \);[\s\S]*?#endif\s*#endif/,'vec3 irradiance = vec3( 0.0 );\n#endif');
