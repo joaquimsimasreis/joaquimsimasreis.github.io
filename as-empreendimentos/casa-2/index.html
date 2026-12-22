@@ -1129,7 +1129,7 @@ function sombraDoRodape(material){
     float ponta=min(vUv.x,1.-vUv.x)*larguraAO;
     float penumbra=mix(.024,.155,1.-vUv.y);
     float parede=max(0.,1.-vUv.y-.0545);
-    diffuseColor.a*=smoothstep(0.,penumbra,ponta)*(.09+.79/(1.+parede*parede*34.));
+    diffuseColor.a*=smoothstep(0.,penumbra,ponta)*(.09+.64/(1.+parede*parede*34.));
   `);
  };
 }
@@ -1279,12 +1279,12 @@ function wall(x1,y1,x2,y2,h,ops=[],o={}){
   else if(p.k==='slide'){const dh=p.mz||p.h,f=4;seg(p.a,e,0,1.8,sillM,t+2,false,true);seg(p.a,p.a+3,0,dh,frameM,t+2,true,true);seg(e-3,e,0,dh,frameM,t+2,true,true);seg(p.a,e,dh-3,dh,frameM,t+2,true,true);
    if(p.mz){seg(p.a,e,p.mz,top,glassM,1.5,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);}
    const W=p.w-6,dir=p.dir||-1,g=new THREE.Group(),off=(t/2+2.5)*(p.face||1),hh=dh-3;
-   const pb=(a0,a1,z0,z1,m,th)=>{const b=new THREE.Mesh(BG,m);b.scale.set((a1-a0)*S,(z1-z0)*S,th*S);b.position.set((a0+a1)/2*S,(z0+z1)/2*S,0);b.castShadow=b.receiveShadow=true;g.add(b);};
-   pb(f,W-f,f,hh-f,glassM,1.2);pb(0,W,0,f,frameM,4);pb(0,W,hh-f,hh,frameM,4);pb(0,f,0,hh,frameM,4);pb(W-f,W,0,hh,frameM,4);pb(f,W-f,hh*.62,hh*.62+3,frameM,3);
+   const pb=(a0,a1,z0,z1,m,th)=>{const b=new THREE.Mesh(BG,m);b.scale.set((a1-a0)*S,(z1-z0)*S,th*S);b.position.set((a0+a1)/2*S,(z0+z1)/2*S,0);b.castShadow=m!==glassM;b.receiveShadow=true;g.add(b);};
+   pb(f-.2,W-f+.2,f-.2,hh-f+.2,glassM,1.2);pb(0,W,0,f,frameM,4);pb(0,W,hh-f,hh,frameM,4);pb(0,f,0,hh,frameM,4);pb(W-f,W,0,hh,frameM,4);pb(f,W-f,hh*.62,hh*.62+3,frameM,3);
    g.position.set((hor?x1+p.a+3:x1+off)*S,0,(hor?y1+off:y1+p.a+3)*S);g.rotation.y=hor?0:-Math.PI/2;g.userData.door=1;world.add(g);
    const c=g.position.clone(),o=c.clone();if(hor)o.x+=dir*(W-6)*S;else o.z+=dir*(W-6)*S;
    (window.DOORS=window.DOORS||[]).push({g,slide:1,c,o,cx:(hor?x1+(p.a+e)/2:x1)*S,cz:(hor?y1:y1+(p.a+e)/2)*S,k:0,tg:0});}
-  else{const f=4;seg(p.a,e,s,top,glassM,1.5,false,true);seg(p.a,e,s,s+f,frameM,6,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);seg(p.a,p.a+f,s,top,frameM,6,false,true);seg(e-f,e,s,top,frameM,6,false,true);
+  else{const f=4;seg(p.a+f-.2,e-f+.2,s+f-.2,top-f+.2,glassM,1.5,false,true);seg(p.a,e,s,s+f,frameM,6,false,true);seg(p.a,e,top-f,top,frameM,6,false,true);seg(p.a,p.a+f,s,top,frameM,6,false,true);seg(e-f,e,s,top,frameM,6,false,true);
    if(p.w>100&&!p.nm)seg(p.a+p.w/2-2,p.a+p.w/2+2,s,top,frameM,6,false,true);if(p.mz)seg(p.a,e,p.mz-2,p.mz+2,frameM,6,false,true);if(s>0)seg(p.a-4,e+4,s-3,s,sillM,t+8,true,true);}
   cur=e;});
  seg(cur,L+t/2,0,h);}
@@ -2026,7 +2026,7 @@ function furnish(st){if(typeof cutOn!=='undefined'&&cutOn)setTimeout(()=>setCut(
  const vanX=(ax,p0,w0,d,W2)=>{const T=fxT(ax,p0,w0,d),R2=fxR(T);R2(-W2/2,0,W2/2,45,14,85,wd,1);R2(-W2/2-2,0,W2/2+2,47,85,89,stone,.8);
   const c=T(0,24,0,24);cy(c[0],c[1],17,89,101,cerM,28,19);R2(-2,0,2,7,89,116,steelM,.3);R2(-2,0,2,15,112,116,steelM,.3);
   R2(-W2/2+4,0,W2/2-4,1.7,112,194,mirrorM,1);R2(-W2/2+3,45,-W2/2+W2/2-1.5,45.8,70,74,steelM,.3);R2(W2/2-W2/2+1.5,45,W2/2-3,45.8,70,74,steelM,.3);const q=T(-W2/2,0,W2/2,47);sh(q[0],q[1],q[2],q[3]);};
- const showX=(x,ya,yb,xw,ry)=>{b(x-.75,ya,x+.75,yb,0,H-.5,glassM).castShadow=false;b(x-1.2,ya,x+1.2,yb,0,3,steelM);b(x-1.2,ya,x+1.2,yb,H-3.5,H-.5,steelM);
+ const showX=(x,ya,yb,xw,ry)=>{b(x-.75,ya+.3,x+.75,yb-.3,2.8,H-3.3,glassM).castShadow=false;b(x-1.2,ya,x+1.2,yb,0,3,steelM);b(x-1.2,ya,x+1.2,yb,H-3.5,H-.5,steelM);
   const ym=(ya+yb)/2,xc=(x+xw)/2+6;cy(xc,ym,11,206,207.5,steelM,32);b(xc,ym-1,xw,ym+1,208,210,steelM);b(xw-3,ym-4,xw-.5,ym+4,100,113,steelM);
   r(x-60,ry-22,x-10,ry+22,0,1.2,MF(st.accent),.5);};
  /* banheiro da suíte (y 884–1031, porta no alto da parede x=358): louças na parede de baixo */
@@ -2267,7 +2267,7 @@ THREE.ShaderChunk.lights_pars_begin += `
 float pesoDoAmbiente(vec3 p,vec4 limites,float teto){
  vec2 margem=min(p.xz-limites.xy,limites.zw-p.xz);
  float dist=min(min(margem.x,margem.y),min(p.y+.2,teto-p.y));
- return smoothstep(-.08,.04,dist);
+ return smoothstep(-.115,.015,dist);
 }
 float luzDaAbertura(vec3 p,vec3 n,vec4 abertura){
  vec3 delta=abertura.xyz-p;
@@ -2279,7 +2279,7 @@ vec2 luzDoInterior(vec3 p,vec3 normalVista,vec3 normalFace){
  vec3 n=vec3(dot(viewMatrix[0].xyz,normalVista),dot(viewMatrix[1].xyz,normalVista),dot(viewMatrix[2].xyz,normalVista));
  vec3 face=vec3(dot(viewMatrix[0].xyz,normalFace),dot(viewMatrix[1].xyz,normalFace),dot(viewMatrix[2].xyz,normalFace));
  // Avança na direção da face para distinguir os dois lados da alvenaria.
- vec3 lado=p+face*.16;
+ vec3 lado=p+face*.12;
  float w,dia=0.,soma=0.;
   // Sala
   w=pesoDoAmbiente(lado,vec4(-0.07,13.0,2.9,17.97),4.45);
@@ -2487,7 +2487,6 @@ function walkTick(t){const tw=tween,elapsed=Math.max(0,t-tw.lt),dt=Math.min(.06,
 let doorT=0;function doorTick(t){const D=window.DOORS;if(!D)return;const dt=Math.min(.1,doorT?(t-doorT)/1000:0);doorT=t;const f=1-Math.exp(-dt/.3),eye=pos.y<2.6;
  for(const d of D){const dist=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(eye&&dist<1.75)d.tg=1;else if(!eye||dist>2.5)d.tg=0;if(Math.abs(d.tg-d.k)<.001)continue;d.k+=(d.tg-d.k)*f;R.shadowMap.needsUpdate=true;const e=d.k*d.k*(3-2*d.k);if(d.slide)d.g.position.lerpVectors(d.c,d.o,e);else d.g.rotation.y=d.c+(d.o-d.c)*e;}}
 
-/* luz realista (lightmap do Blender) no modo pessoa — 08/12 */
 const lmBad=m=>!m||Array.isArray(m)||m.isShaderMaterial||m.isMeshBasicMaterial||!(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial)||m.transparent||m.opacity<1||m.alphaTest>0||(m.emissive&&m.emissive.getHex()&&(emissoresDaCasa.get(m)??m.emissiveIntensity)>0);
 const lmBox=new THREE.Box3();
 function lmSel(o){if(o.userData.luzDinamica||!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.isSprite||lmBad(o.material))return false;
@@ -2718,7 +2717,6 @@ function separarFaces(lista){
   }
   if(tk%20===0)paint();};})();
 window.__luz=LUZ;
-/* vista realista 360° (render do Blender) em cada parada do tour — 08/12 */
 const PANO=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);
  const dir='../img/pano/'+(mob?'m/':''),ps=new THREE.Scene(),geo=new THREE.SphereGeometry(30,96,48);geo.scale(-1,1,1);
  const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthTest:false,depthWrite:false,toneMapped:false,fog:false});

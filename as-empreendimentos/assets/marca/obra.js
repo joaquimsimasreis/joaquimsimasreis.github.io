@@ -16,8 +16,10 @@
   var zap = function (texto) { return 'https://wa.me/' + OBRA.whats + '?text=' + encodeURIComponent(texto); };
 
   /* ---------- galeria ---------- */
-  var mosaico = $('#mosaico'), atual = 1;
+  var mosaico = $('#mosaico'), atual = 1, casaDaGaleria;
   function galeria(n) {
+    if (casaDaGaleria === n) return;
+    casaDaGaleria = n;
     var c = OBRA.casas[n];
     mosaico.innerHTML = c.fotos.map(function (f, i) {
       return '<button type="button" class="foto" data-i="' + i + '" aria-label="Ampliar: ' + f[1] + ' da ' + c.nome + '">' +
@@ -53,6 +55,7 @@
     $$('[data-troca] button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.value === n)); });
     $$('.palco img').forEach(function (i) {
       var fora = +i.dataset.casa !== n;
+      if (!fora && i.dataset.src) { i.src = i.dataset.src; delete i.dataset.src; }
       i.classList.toggle('fora', fora);
       i.setAttribute('aria-hidden', String(fora));
     });

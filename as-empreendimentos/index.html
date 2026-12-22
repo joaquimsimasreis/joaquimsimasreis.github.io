@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AS Empreendimentos: casas em Canelinha, SC</title>
 <meta name="description" content="Conheça as obras da AS Empreendimentos em Canelinha, SC: fotos, tour 3D e agendamento de visita.">
+<link rel="canonical" href="https://joaquimsimasreis.github.io/as-empreendimentos/">
 <meta name="theme-color" content="#0b140f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -15,7 +16,9 @@
 <meta property="og:image" content="https://joaquimsimasreis.github.io/as-empreendimentos/casa-nobre-whatsapp-duas-fachadas.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="icon" href="img/simbolo-as.png">
+<meta property="og:image:alt" content="Fachadas das duas casas do Residencial Casa Nobre">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo-portal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,6 +31,8 @@ img{display:block;max-width:100%}
 html,body{overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.pular{position:fixed;top:8px;left:8px;z-index:11;padding:12px;background:var(--noite);color:var(--claro)}
+.pular:not(:focus){clip-path:inset(50%)}
 .w{width:min(1200px,100% - 48px);margin-inline:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--claro);line-height:1.04}
 h1{font-size:clamp(46px,7vw,104px)}
@@ -45,7 +50,7 @@ em{color:var(--verde)}
 header{position:fixed;inset:0 0 auto;z-index:10;height:var(--topo);display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.rolou{background:#0b140ff2;border-color:var(--fio)}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.marca{display:flex;align-items:center;gap:14px}
+.marca{display:flex;align-items:center;gap:14px;min-height:44px}
 .marca img{height:40px;width:auto;filter:brightness(1.35)}
 .marca b{display:block;font:600 19px/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--claro)}
 .marca small{display:block;font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--verde)}
@@ -104,7 +109,7 @@ section{padding:clamp(72px,10vw,140px) 0}
 .contato h2{margin:20px auto 18px;max-width:16ch}
 .contato p.lead{max-width:44ch;margin-inline:auto}
 .contato .acoes{justify-content:center}
-.fone{display:block;margin-top:24px;font:500 26px var(--serif);color:var(--claro)}
+.fone{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font:500 26px var(--serif);color:var(--claro)}
 footer{border-top:1px solid var(--fio);padding:40px 0 48px;font-size:13px}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 .barra{display:none}
@@ -117,7 +122,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
  .capa{min-height:0;display:block;padding-top:var(--topo)}
  .capa>img{position:static;height:auto;aspect-ratio:4/3;object-position:42% 50%}
  .capa::after{display:none}
- .capa .w{padding-top:34px}
+ .capa .w{padding-top:26px}.capa .acoes{margin-top:20px}
  .fatos{grid-template-columns:1fr 1fr;margin-top:40px}
  .fatos div{padding:18px 16px}
  .fatos div:nth-child(odd){border-left:0;padding-left:0}
@@ -131,6 +136,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
  .passos ol{grid-template-columns:1fr;margin-top:36px}
  .passos li{border-left:0;padding:24px 0;border-bottom:1px solid #12201826}
  .acoes .btn{flex:1 1 100%}
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
  .barra{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b140ff5;border-top:1px solid var(--fio)}
  .barra .btn{padding:0 8px}
@@ -149,19 +155,20 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 </style>
 </head>
 <body>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
 <header><div class="w">
- <a class="marca" href="./" aria-label="AS Empreendimentos, início"><img src="img/simbolo-as.png" alt=""><span><b>AS</b><small>Empreendimentos</small></span></a>
- <nav aria-label="Principal"><a href="#obras">Obras</a><a href="#visita">Como visitar</a><a href="#contato">Contato</a><a class="btn" data-wa href="#contato">Agendar visita</a></nav>
+ <a class="marca" href="./" aria-label="AS Empreendimentos, início"><img src="img/simbolo-portal.png" alt="AS Empreendimentos"><span aria-hidden="true"><b>AS</b><small>Empreendimentos</small></span></a>
+ <nav aria-label="Principal"><a href="#obras">Obras</a><a href="#visita">Como visitar</a><a href="#contato">Contato</a><a class="btn" data-wa href="https://wa.me/5548999674084">Agendar visita</a></nav>
 </div></header>
-<main>
+<main id="inicio" tabindex="-1">
 <div class="capa">
- <img src="img/portal-c1.jpg" alt="Imagem ilustrativa da fachada iluminada de uma casa do Residencial Casa Nobre">
+ <img src="img/portal-c1.jpg" fetchpriority="high" alt="Imagem ilustrativa da fachada iluminada de uma casa do Residencial Casa Nobre">
  <div class="w">
   <div class="texto">
    <p class="olho">Canelinha · Santa Catarina</p>
    <h1>Construindo soluções, <em>gerando valor.</em></h1>
    <p class="lead">Casas pensadas para viver bem. Conheça cada obra por dentro, no seu tempo, antes de visitar.</p>
-   <div class="acoes"><a class="btn" href="#obras">Ver as obras</a><a class="btn fio" data-wa href="#contato">Agendar visita</a></div>
+   <div class="acoes"><a class="btn" href="#obras">Ver as obras</a><a class="btn fio" data-wa href="https://wa.me/5548999674084">Agendar visita</a></div>
   </div>
   <div class="fatos">
    <div><strong>Canelinha</strong><span>Santa Catarina</span></div>
@@ -190,7 +197,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
   </div>
  </article>
  <article class="obra">
-  <a class="foto" href="exclusive.html" aria-label="Abrir o Residencial Exclusive"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Render das duas fachadas do Residencial Exclusive"></a>
+  <a class="foto" href="exclusive.html" aria-label="Abrir o Residencial Exclusive"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Fachadas ilustrativas do Residencial Exclusive"></a>
   <div class="ficha">
    <p class="olho">Centro · Canelinha, SC</p>
    <h3>Residencial<br>Exclusive</h3>
@@ -205,9 +212,9 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
  </article>
  </div>
  <div class="galeria">
-  <a href="casa-nobre.html#ambientes"><img loading="lazy" src="img/fotos/c1-sala.jpg" alt="Imagem ilustrativa da sala"><span>Sala</span></a>
-  <a href="casa-nobre.html#ambientes"><img loading="lazy" src="img/fotos/c2-cozinha.jpg" alt="Imagem ilustrativa da cozinha"><span>Cozinha</span></a>
-  <a href="casa-nobre.html#fotos"><img loading="lazy" src="img/fotos/c1-suite.jpg" alt="Imagem ilustrativa da suíte"><span>Suíte</span></a>
+  <a href="casa-nobre.html#ambientes"><img loading="lazy" decoding="async" src="img/fotos/c1-sala.jpg" srcset="img/fotos/c1-sala-s.jpg 640w, img/fotos/c1-sala.jpg 1600w" sizes="(max-width:860px) calc(100vw - 40px), 400px" alt="Imagem ilustrativa da sala"><span>Sala</span></a>
+  <a href="casa-nobre.html#ambientes"><img loading="lazy" decoding="async" src="img/fotos/c2-cozinha.jpg" srcset="img/fotos/c2-cozinha-s.jpg 640w, img/fotos/c2-cozinha.jpg 1600w" sizes="(max-width:860px) calc(100vw - 40px), 400px" alt="Imagem ilustrativa da cozinha"><span>Cozinha</span></a>
+  <a href="casa-nobre.html#fotos"><img loading="lazy" decoding="async" src="img/fotos/c1-suite.jpg" srcset="img/fotos/c1-suite-s.jpg 640w, img/fotos/c1-suite.jpg 1600w" sizes="(max-width:860px) calc(100vw - 40px), 400px" alt="Imagem ilustrativa da suíte"><span>Suíte</span></a>
  </div>
 </div></section>
 
@@ -230,14 +237,13 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 </div></section>
 </main>
 <footer><div class="w">
- <a class="marca" href="./"><img src="img/simbolo-as.png" alt=""><span><b>AS</b><small>Empreendimentos</small></span></a>
+ <a class="marca" href="./"><img src="img/simbolo-portal.png" alt="AS Empreendimentos"><span aria-hidden="true"><b>AS</b><small>Empreendimentos</small></span></a>
  <span>Canelinha, Santa Catarina · Imagens ilustrativas</span>
 </div></footer>
 <div class="barra"><a class="btn fio" href="#obras">Ver obras</a><a class="btn" data-wa href="https://wa.me/5548999674084">Agendar visita</a></div>
 <script>
-// Mensagem pronta no WhatsApp; os botões do topo e da capa passam a abrir a conversa.
-const msg={'':'Olá! Vim pelo site da AS Empreendimentos e quero agendar uma visita.',nova:'Olá! Quero saber primeiro sobre a próxima obra da AS Empreendimentos.'};
-document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/5548999674084?text='+encodeURIComponent(msg[a.dataset.wa]||msg['']));
+const msg='Olá! Vim pelo site da AS Empreendimentos e quero agendar uma visita.';
+document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/5548999674084?text='+encodeURIComponent(msg));
 const topo=document.querySelector('header'),rolar=()=>topo.classList.toggle('rolou',scrollY>30);
 addEventListener('scroll',rolar,{passive:true});rolar();
 
