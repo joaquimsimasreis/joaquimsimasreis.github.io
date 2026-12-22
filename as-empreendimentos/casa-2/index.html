@@ -849,8 +849,23 @@ async function carregarComRetomada(carregar){
   return carregar();
  }
 }
+// No celular, cada móvel vem num arquivo só, com texturas do tamanho da tela.
+// Se o pacote falhar, o original continua valendo.
+const moveisCelular=new Set(MOB&&typeof DecompressionStream==='function'?['sofa','cadeira','cortina','geladeira','potted_plant_01','potted_plant_04','ceramic_vase_02','ceramic_vase_04','modern_coffee_table_01']:[]);
+async function carregarMovel(id,original){
+ if(moveisCelular.has(id)){
+  try{
+   const resposta=await fetch('../models/celular/'+id+'.glb.pack?v=44',{priority:'low'});
+   if(resposta.ok&&resposta.body){
+    const bytes=await new Response(resposta.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    return await new Promise((ok,erro)=>new THREE.GLTFLoader().parse(bytes,'',ok,erro));
+   }
+  }catch(erro){console.debug('Pacote do celular indisponível',id,erro);}
+ }
+ return original();
+}
 function carregarModeloComRetomada(id){
- return carregarComRetomada(()=>carregarModelo(id));
+ return carregarComRetomada(()=>carregarMovel(id,()=>carregarModelo(id)));
 }
 function filtrarTexturasDoModelo(modelo){
  if(!MOB)return modelo;
@@ -1638,7 +1653,7 @@ const pastaCarros='../models/carros/compartilhados/';
 let farois;
 function carregarVeiculo(nome){
  if(!farois){
-  farois=fetch(pastaCarros+'farois.jpg').then(resposta=>{
+  farois=fetch(MOB?'../models/celular/farois.jpg?v=44':pastaCarros+'farois.jpg').then(resposta=>{
    if(!resposta.ok)throw Error('Textura dos faróis indisponível');
    return resposta.blob();
   }).then(imagem=>URL.createObjectURL(imagem));
@@ -2128,7 +2143,7 @@ const sombraAssento=blobM.clone();
 sombraAssento.opacity=.42;
 
 const ENVG={};let ENVT=0;
-function envizGLB(id,x,y,ry,z,par,fx){(ENVG[id]||(ENVG[id]=modelosProntos.then(()=>id==='cortina'||id==='cadeira'?acabamentosLiberados:null).then(()=>id==='sofa' ? carregarGlb(new THREE.GLTFLoader(),'../models/sofa/sofa.glb?v=contato2') : new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.glb?v=1')).then(filtrarTexturasDoModelo))).then(g=>{const o=new THREE.Group();o.add(g.scene.clone(true));o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
+function envizGLB(id,x,y,ry,z,par,fx){(ENVG[id]||(ENVG[id]=modelosProntos.then(()=>id==='cortina'||id==='cadeira'?acabamentosLiberados:null).then(()=>carregarMovel(id,()=>id==='sofa' ? carregarGlb(new THREE.GLTFLoader(),'../models/sofa/sofa.glb?v=contato2') : new THREE.GLTFLoader().loadAsync('../models/'+id+'/'+id+'.glb?v=1'))).then(filtrarTexturasDoModelo))).then(g=>{const o=new THREE.Group();o.add(g.scene.clone(true));o.position.set(x*S,(z||0)*S,y*S);o.rotation.y=ry||0;o.userData.real=id;
  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.material=m.material.clone();m.material.envMapIntensity=.45;fx?.(m.material,m);}});par.add(o);if(id==='cadeira')contatoDaCadeira(par,o);else if(id==='sofa')contatoDoSofa(par,o);R.shadowMap.needsUpdate=true;clearTimeout(ENVT);ENVT=setTimeout(navBuild,400);}).catch(e=>console.warn('enviz',id,e));}
 function tecidoTramado(m,cor,escala,relevo){
  m.color.set(cor);
