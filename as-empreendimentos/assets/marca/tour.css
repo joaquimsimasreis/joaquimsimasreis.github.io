@@ -92,6 +92,9 @@ body .mm button:hover,body #lz:hover{border-color:var(--champ);background:rgba(1
 body #lz{right:20px;bottom:88px}
 body.touring #lz{top:126px;right:20px;bottom:auto}
 body #lz[hidden]{display:none}
+/* textos longos ("Luz realista desligada") quebram em linhas dentro do botão */
+body #lz{white-space:normal;line-height:1.1;text-align:left}
+body #lz i{flex:none}
 body #lz i{width:8px;height:8px;background:rgba(243,238,228,.35)}
 body #lz.on i{background:var(--champ);box-shadow:0 0 0 4px rgba(200,169,116,.22)}
 

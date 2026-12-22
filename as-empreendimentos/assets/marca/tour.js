@@ -2,7 +2,9 @@
    Junta num só botão o que antes eram três controles soltos na tela do celular:
    hora do dia (posição do sol), "Luz realista" e "Ver vazia/mobiliada".
    Não troca nenhuma função do tour: o slider só repassa o valor para o controle de hora que já existe (#hr),
-   e "Luz realista" e "Ver vazia" são os mesmos botões de antes, apenas movidos para dentro do painel.
+   e "Ver vazia" é o mesmo botão de antes, apenas movido para dentro do painel.
+   "Luz realista" (#lz) fica sempre na tela, acima de "Luzes acesas": antes ia para o painel só quando
+   já existia neste momento, e mudava de lugar de uma abertura para outra.
    Se algo não existir na página, o script não faz nada e a interface continua como estava. */
 (function () {
   'use strict';
@@ -71,8 +73,7 @@
 
 
   var r = $('#ajr', pn), h = $('#ajh', pn);
-  var lz = $('#lz'), mm = $('#mm');
-  if (lz) pn.appendChild(lz);   // são os mesmos botões, só mudam de lugar
+  var mm = $('#mm');
   if (mm) pn.appendChild(mm);
 
   function fmt(v) {
