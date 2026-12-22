@@ -53,7 +53,7 @@ header .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 .marca{display:flex;align-items:center;gap:14px;min-height:44px}
 .marca img{height:40px;width:auto;filter:brightness(1.35)}
 .marca b{display:block;font:600 19px/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--claro)}
-.marca small{display:block;font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--verde)}
+.marca small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--verde)}
 header nav{display:flex;align-items:center;gap:34px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--claro)}
 header nav a:not(.btn){padding:12px 0;border-bottom:1px solid transparent}
 header nav a:not(.btn):hover{border-color:var(--verde)}
@@ -70,7 +70,7 @@ header .btn{min-height:44px;padding:0 20px}
 .fatos div{padding:24px 24px 30px;border-left:1px solid var(--fio)}
 .fatos div:first-child{border-left:0;padding-left:0}
 .fatos strong{display:block;font:500 30px/1.15 var(--serif);color:var(--claro)}
-.fatos span{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.fatos span{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 
 section{padding:clamp(72px,10vw,140px) 0}
 .cabeca{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
@@ -80,12 +80,12 @@ section{padding:clamp(72px,10vw,140px) 0}
 .foto{overflow:hidden;position:relative;min-height:420px}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
 .obra:hover .foto img{transform:scale(1.03)}
-.selo{position:absolute;left:20px;top:20px;z-index:1;padding:7px 14px;background:#0b140fd9;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde)}
+.selo{position:absolute;left:20px;top:20px;z-index:1;padding:7px 14px;background:#0b140fd9;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde)}
 .ficha{padding:clamp(28px,3.6vw,52px)}
 .ficha h3{margin:18px 0 16px}
 .ficha dl{margin-top:28px;border-top:1px solid var(--fio)}
 .ficha dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--fio)}
-.ficha dt{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ficha dt{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .ficha dd{font:500 22px/1.2 var(--serif);color:var(--claro);text-align:right}
 .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .galeria a{position:relative;overflow:hidden;aspect-ratio:4/3}
@@ -122,7 +122,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
  .capa{min-height:0;display:block;padding-top:var(--topo)}
  .capa>img{position:static;height:auto;aspect-ratio:4/3;object-position:42% 50%}
  .capa::after{display:none}
- .capa .w{padding-top:26px}.capa .acoes{margin-top:20px}
+ .capa .w{padding-top:26px}.capa .acoes{display:none}
  .fatos{grid-template-columns:1fr 1fr;margin-top:40px}
  .fatos div{padding:18px 16px}
  .fatos div:nth-child(odd){border-left:0;padding-left:0}
@@ -162,7 +162,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 </div></header>
 <main id="inicio" tabindex="-1">
 <div class="capa">
- <img src="img/portal-c1.jpg" fetchpriority="high" alt="Imagem ilustrativa da fachada iluminada de uma casa do Residencial Casa Nobre">
+ <img src="img/portal-c1.jpg" srcset="img/portal-c1-1200.jpg 1200w, img/portal-c1.jpg 1920w" sizes="100vw" width="1920" height="1320" fetchpriority="high" alt="Imagem ilustrativa da fachada iluminada de uma casa do Residencial Casa Nobre">
  <div class="w">
   <div class="texto">
    <p class="olho">Canelinha · Santa Catarina</p>
@@ -183,31 +183,31 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
  <div class="cabeca"><div><p class="olho">Nossas obras</p><h2>Escolha a casa,<br><em>entre nela.</em></h2></div><p>Fotos, medidas e passeio em 3D de cada projeto, reunidos em um só lugar.</p></div>
  <div class="obras-grid">
  <article class="obra">
-  <a class="foto" href="casa-nobre.html" aria-label="Abrir o Residencial Casa Nobre"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/portal-c2.jpg" alt="Imagem ilustrativa da fachada da Casa 2"></a>
+  <a class="foto" href="casa-nobre.html" aria-label="Abrir o Residencial Casa Nobre"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/portal-c2.jpg" srcset="img/portal-c2-1200.jpg 1200w, img/portal-c2.jpg 1920w" sizes="(max-width:860px) 92vw, 600px" width="1920" height="1320" decoding="async" alt="Imagem ilustrativa da fachada da Casa 2"></a>
   <div class="ficha">
    <p class="olho">Canelinha, SC</p>
    <h3>Residencial<br>Casa Nobre</h3>
    <p>Duas casas lado a lado, com sala de pé-direito duplo, garagem coberta e lazer nos fundos.</p>
    <dl>
-    <div><dt>Casa 1</dt><dd>2 quartos + 1 suíte · 97,50 m²</dd></div>
-    <div><dt>Casa 2</dt><dd>2 suítes · 100,70 m²</dd></div>
+    <div><dt>Casa&nbsp;1</dt><dd>2 quartos + 1 suíte<small>97,50&nbsp;m² de área privativa</small></dd></div>
+    <div><dt>Casa&nbsp;2</dt><dd>2 suítes<small>100,70&nbsp;m² de área privativa</small></dd></div>
     <div><dt>Terreno</dt><dd>185,75 m² cada</dd></div>
    </dl>
    <div class="acoes"><a class="btn" data-entrada-casa-nobre href="casa-nobre.html">Conhecer o residencial</a><a class="btn fio" href="casa-nobre.html#passeio">Abrir tour 3D</a></div>
   </div>
  </article>
  <article class="obra">
-  <a class="foto" href="exclusive.html" aria-label="Abrir o Residencial Exclusive"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Fachadas ilustrativas do Residencial Exclusive"></a>
+  <a class="foto" href="exclusive.html" aria-label="Abrir o Residencial Exclusive"><span class="selo">Tour 3D disponível</span><img loading="lazy" src="img/exclusive/fachadas-dia.jpg" srcset="img/exclusive/fachadas-dia-640.jpg 640w, img/exclusive/fachadas-dia-1200.jpg 1200w, img/exclusive/fachadas-dia.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Fachadas ilustrativas do Residencial Exclusive"></a>
   <div class="ficha">
    <p class="olho">Centro · Canelinha, SC</p>
    <h3>Residencial<br>Exclusive</h3>
-   <p>Duas casas prontas no Centro de Canelinha.</p>
+   <p>Duas casas prontas, lado a lado, com garagem coberta, churrasqueira e quintal.</p>
    <dl>
     <div><dt>Casa&nbsp;01</dt><dd>2 quartos + 1 suíte<small>97,50&nbsp;m² de área privativa</small></dd></div>
     <div><dt>Casa&nbsp;02</dt><dd>1 quarto + 1 suíte<small>82,14&nbsp;m² de área privativa</small></dd></div>
     <div><dt>Terreno</dt><dd>185,75 m² cada</dd></div>
    </dl>
-   <div class="acoes"><a class="btn" href="exclusive.html">Conhecer o residencial</a></div>
+   <div class="acoes"><a class="btn" href="exclusive.html">Conhecer o residencial</a><a class="btn fio" href="exclusive.html#passeio">Abrir tour 3D</a></div>
   </div>
  </article>
  </div>

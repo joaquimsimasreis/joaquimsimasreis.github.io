@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/marca/marca.css?v=visita-8824">
-<link rel="stylesheet" href="assets/marca/exclusive.css">
+<link rel="stylesheet" href="assets/marca/marca.css?v=letra-1222c">
+<link rel="stylesheet" href="assets/marca/exclusive.css?v=2">
 <script src="assets/marca/exclusive.js" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 </header>
 <main id="inicio" tabindex="-1">
   <section class="capa" aria-labelledby="capa-h">
-    <div class="palco"><img src="img/exclusive/fachadas-noite.jpg" width="1600" height="800" alt="Vista noturna das fachadas do Residencial Exclusive" fetchpriority="high"></div>
+    <div class="palco"><img src="img/exclusive/fachadas-noite.jpg" srcset="img/exclusive/fachadas-noite-640.jpg 640w, img/exclusive/fachadas-noite-1200.jpg 1200w, img/exclusive/fachadas-noite.jpg 1600w" sizes="100vw" width="1600" height="800" alt="Vista noturna das fachadas do Residencial Exclusive" fetchpriority="high"></div>
     <div class="veu" aria-hidden="true"></div>
     <div class="moldura" aria-hidden="true"></div>
     <div class="capa-miolo">
@@ -59,7 +59,7 @@
       <div class="cabeca"><h2 id="casas-h">As <em>casas</em></h2></div>
       <div class="duas">
         <article class="casa">
-          <figure class="quadro"><img src="img/exclusive/casa-01.jpg" width="1600" height="800" alt="Imagem ilustrativa da fachada da Casa 01" loading="lazy" decoding="async"></figure>
+          <figure class="quadro"><img src="img/exclusive/casa-01.jpg" srcset="img/exclusive/casa-01-640.jpg 640w, img/exclusive/casa-01-1200.jpg 1200w, img/exclusive/casa-01.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Imagem ilustrativa da fachada da Casa 01" loading="lazy" decoding="async"></figure>
           <div class="casa-corpo">
             <div class="unidade-titulo"><h3>Casa 01<span>2 quartos + 1 suíte</span></h3></div>
             <dl class="numeros"><div><dt>Área privativa</dt><dd>97,50 m²</dd></div><div><dt>Terreno</dt><dd>185,75 m²</dd></div><div><dt>Vagas</dt><dd>2</dd><small>1 coberta</small></div></dl>
@@ -67,7 +67,7 @@
           </div>
         </article>
         <article class="casa">
-          <figure class="quadro"><img src="img/exclusive/casa-02.jpg" width="1600" height="800" alt="Imagem ilustrativa da fachada da Casa 02" loading="lazy" decoding="async"></figure>
+          <figure class="quadro"><img src="img/exclusive/casa-02.jpg" srcset="img/exclusive/casa-02-640.jpg 640w, img/exclusive/casa-02-1200.jpg 1200w, img/exclusive/casa-02.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Imagem ilustrativa da fachada da Casa 02" loading="lazy" decoding="async"></figure>
           <div class="casa-corpo">
             <div class="unidade-titulo"><h3>Casa 02<span>1 quarto + 1 suíte</span></h3></div>
             <dl class="numeros"><div><dt>Área privativa</dt><dd>82,14 m²</dd></div><div><dt>Terreno</dt><dd>185,75 m²</dd></div><div><dt>Vagas</dt><dd>2</dd><small>1 coberta</small></div></dl>
@@ -82,8 +82,8 @@
     <div class="wrap">
       <div class="cabeca"><div><h2 id="passeio-h">Passeie pelas casas <em>em 3D</em></h2><p>Explore no seu ritmo ou siga o passeio guiado.</p></div></div>
       <div class="portas">
-        <a class="porta" id="casa-01" href="exclusive/casa-01/"><figure class="quadro"><img src="img/exclusive/casa-01-noite.jpg" width="1600" height="800" alt="Fachada iluminada da Casa 01" loading="lazy" decoding="async"></figure><span>Tour 3D · Casa 01<i aria-hidden="true">→</i></span></a>
-        <a class="porta" id="casa-02" href="exclusive/casa-02/"><figure class="quadro"><img src="img/exclusive/casa-02-noite.jpg" width="1600" height="800" alt="Fachada iluminada da Casa 02" loading="lazy" decoding="async"></figure><span>Tour 3D · Casa 02<i aria-hidden="true">→</i></span></a>
+        <a class="porta" id="casa-01" href="exclusive/casa-01/"><figure class="quadro"><img src="img/exclusive/casa-01-noite.jpg" srcset="img/exclusive/casa-01-noite-640.jpg 640w, img/exclusive/casa-01-noite-1200.jpg 1200w, img/exclusive/casa-01-noite.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Fachada iluminada da Casa 01" loading="lazy" decoding="async"></figure><span>Tour 3D · Casa 01<i aria-hidden="true">→</i></span></a>
+        <a class="porta" id="casa-02" href="exclusive/casa-02/"><figure class="quadro"><img src="img/exclusive/casa-02-noite.jpg" srcset="img/exclusive/casa-02-noite-640.jpg 640w, img/exclusive/casa-02-noite-1200.jpg 1200w, img/exclusive/casa-02-noite.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Fachada iluminada da Casa 02" loading="lazy" decoding="async"></figure><span>Tour 3D · Casa 02<i aria-hidden="true">→</i></span></a>
       </div>
     </div>
   </section>
@@ -93,20 +93,32 @@
       <div class="cabeca"><h2 id="fotos-h">Galeria</h2><p>Selecione uma imagem para ampliar.</p></div>
       <h3>Fachadas</h3>
       <div class="mosaico">
-        <figure><a href="img/exclusive/fachadas-dia.jpg"><img src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Fachadas vistas da rua" loading="lazy" decoding="async"></a><figcaption>Fachadas vistas da rua</figcaption></figure>
-        <figure><a href="img/exclusive/casa-01.jpg"><img src="img/exclusive/casa-01.jpg" width="1600" height="800" alt="Entrada da Casa 01" loading="lazy" decoding="async"></a><figcaption>Entrada da Casa 01</figcaption></figure>
-        <figure><a href="img/exclusive/casa-02.jpg"><img src="img/exclusive/casa-02.jpg" width="1600" height="800" alt="Entrada da Casa 02" loading="lazy" decoding="async"></a><figcaption>Entrada da Casa 02</figcaption></figure>
-        <figure><a href="img/exclusive/fachadas-noite.jpg"><img src="img/exclusive/fachadas-noite.jpg" width="1600" height="800" alt="Fachadas iluminadas" loading="lazy" decoding="async"></a><figcaption>Fachadas iluminadas</figcaption></figure>
-        <figure><a href="img/exclusive/casa-01-noite.jpg"><img src="img/exclusive/casa-01-noite.jpg" width="1600" height="800" alt="Casa 01 ao anoitecer" loading="lazy" decoding="async"></a><figcaption>Casa 01 ao anoitecer</figcaption></figure>
-        <figure><a href="img/exclusive/casa-02-noite.jpg"><img src="img/exclusive/casa-02-noite.jpg" width="1600" height="800" alt="Casa 02 ao anoitecer" loading="lazy" decoding="async"></a><figcaption>Casa 02 ao anoitecer</figcaption></figure>
+        <figure><a href="img/exclusive/fachadas-dia.jpg"><img src="img/exclusive/fachadas-dia.jpg" srcset="img/exclusive/fachadas-dia-640.jpg 640w, img/exclusive/fachadas-dia-1200.jpg 1200w, img/exclusive/fachadas-dia.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Fachadas vistas da rua" loading="lazy" decoding="async"></a><figcaption>Fachadas vistas da rua</figcaption></figure>
+        <figure><a href="img/exclusive/casa-01.jpg"><img src="img/exclusive/casa-01.jpg" srcset="img/exclusive/casa-01-640.jpg 640w, img/exclusive/casa-01-1200.jpg 1200w, img/exclusive/casa-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Entrada da Casa 01" loading="lazy" decoding="async"></a><figcaption>Entrada da Casa 01</figcaption></figure>
+        <figure><a href="img/exclusive/casa-02.jpg"><img src="img/exclusive/casa-02.jpg" srcset="img/exclusive/casa-02-640.jpg 640w, img/exclusive/casa-02-1200.jpg 1200w, img/exclusive/casa-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Entrada da Casa 02" loading="lazy" decoding="async"></a><figcaption>Entrada da Casa 02</figcaption></figure>
+        <figure><a href="img/exclusive/fachadas-noite.jpg"><img src="img/exclusive/fachadas-noite.jpg" srcset="img/exclusive/fachadas-noite-640.jpg 640w, img/exclusive/fachadas-noite-1200.jpg 1200w, img/exclusive/fachadas-noite.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Fachadas iluminadas" loading="lazy" decoding="async"></a><figcaption>Fachadas iluminadas</figcaption></figure>
+        <figure><a href="img/exclusive/casa-01-noite.jpg"><img src="img/exclusive/casa-01-noite.jpg" srcset="img/exclusive/casa-01-noite-640.jpg 640w, img/exclusive/casa-01-noite-1200.jpg 1200w, img/exclusive/casa-01-noite.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Casa 01 ao anoitecer" loading="lazy" decoding="async"></a><figcaption>Casa 01 ao anoitecer</figcaption></figure>
+        <figure><a href="img/exclusive/casa-02-noite.jpg"><img src="img/exclusive/casa-02-noite.jpg" srcset="img/exclusive/casa-02-noite-640.jpg 640w, img/exclusive/casa-02-noite-1200.jpg 1200w, img/exclusive/casa-02-noite.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="800" alt="Casa 02 ao anoitecer" loading="lazy" decoding="async"></a><figcaption>Casa 02 ao anoitecer</figcaption></figure>
       </div>
       <h3>Interiores</h3>
       <p class="legenda">Sugestão de decoração</p>
+      <h4>Casa 01</h4>
       <div class="mosaico" data-decoracao>
-        <figure><a href="img/exclusive/sala-01.jpg?v=3"><img src="img/exclusive/sala-01.jpg?v=3" width="1200" height="720" alt="Sala da Casa 01" loading="lazy" decoding="async"></a><figcaption>Sala da Casa 01</figcaption></figure>
-        <figure><a href="img/exclusive/suite-01.jpg?v=3"><img src="img/exclusive/suite-01.jpg?v=3" width="1200" height="720" alt="Suíte da Casa 01" loading="lazy" decoding="async"></a><figcaption>Suíte da Casa 01</figcaption></figure>
-        <figure><a href="img/exclusive/sala-02.jpg?v=3"><img src="img/exclusive/sala-02.jpg?v=3" width="1200" height="720" alt="Sala da Casa 02" loading="lazy" decoding="async"></a><figcaption>Sala da Casa 02</figcaption></figure>
-        <figure><a href="img/exclusive/suite-02.jpg?v=3"><img src="img/exclusive/suite-02.jpg?v=3" width="1200" height="720" alt="Suíte da Casa 02" loading="lazy" decoding="async"></a><figcaption>Suíte da Casa 02</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/sala-01.jpg"><img src="img/exclusive/interiores/sala-01.jpg" srcset="img/exclusive/interiores/sala-01-s.jpg 640w, img/exclusive/interiores/sala-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Sala de estar da Casa 01" loading="lazy" decoding="async"></a><figcaption>Sala de estar</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/cozinha-01.jpg"><img src="img/exclusive/interiores/cozinha-01.jpg" srcset="img/exclusive/interiores/cozinha-01-s.jpg 640w, img/exclusive/interiores/cozinha-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Cozinha e jantar da Casa 01" loading="lazy" decoding="async"></a><figcaption>Cozinha e jantar</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/suite-01.jpg"><img src="img/exclusive/interiores/suite-01.jpg" srcset="img/exclusive/interiores/suite-01-s.jpg 640w, img/exclusive/interiores/suite-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Suíte da Casa 01" loading="lazy" decoding="async"></a><figcaption>Suíte</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/quarto-01.jpg"><img src="img/exclusive/interiores/quarto-01.jpg" srcset="img/exclusive/interiores/quarto-01-s.jpg 640w, img/exclusive/interiores/quarto-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Quarto da Casa 01" loading="lazy" decoding="async"></a><figcaption>Quarto</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/banheiro-01.jpg"><img src="img/exclusive/interiores/banheiro-01.jpg" srcset="img/exclusive/interiores/banheiro-01-s.jpg 640w, img/exclusive/interiores/banheiro-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Banheiro da Casa 01" loading="lazy" decoding="async"></a><figcaption>Banheiro</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/servico-01.jpg"><img src="img/exclusive/interiores/servico-01.jpg" srcset="img/exclusive/interiores/servico-01-s.jpg 640w, img/exclusive/interiores/servico-01.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Área de serviço da Casa 01" loading="lazy" decoding="async"></a><figcaption>Área de serviço</figcaption></figure>
+      </div>
+      <h4>Casa 02</h4>
+      <div class="mosaico" data-decoracao>
+        <figure><a href="img/exclusive/interiores/sala-02.jpg"><img src="img/exclusive/interiores/sala-02.jpg" srcset="img/exclusive/interiores/sala-02-s.jpg 640w, img/exclusive/interiores/sala-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Sala de jantar da Casa 02" loading="lazy" decoding="async"></a><figcaption>Sala de jantar</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/cozinha-02.jpg"><img src="img/exclusive/interiores/cozinha-02.jpg" srcset="img/exclusive/interiores/cozinha-02-s.jpg 640w, img/exclusive/interiores/cozinha-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Cozinha da Casa 02" loading="lazy" decoding="async"></a><figcaption>Cozinha</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/suite-02.jpg"><img src="img/exclusive/interiores/suite-02.jpg" srcset="img/exclusive/interiores/suite-02-s.jpg 640w, img/exclusive/interiores/suite-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Suíte da Casa 02" loading="lazy" decoding="async"></a><figcaption>Suíte</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/quarto-02.jpg"><img src="img/exclusive/interiores/quarto-02.jpg" srcset="img/exclusive/interiores/quarto-02-s.jpg 640w, img/exclusive/interiores/quarto-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Quarto da Casa 02" loading="lazy" decoding="async"></a><figcaption>Quarto</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/banheiro-02.jpg"><img src="img/exclusive/interiores/banheiro-02.jpg" srcset="img/exclusive/interiores/banheiro-02-s.jpg 640w, img/exclusive/interiores/banheiro-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Banheiro da Casa 02" loading="lazy" decoding="async"></a><figcaption>Banheiro</figcaption></figure>
+        <figure><a href="img/exclusive/interiores/servico-02.jpg"><img src="img/exclusive/interiores/servico-02.jpg" srcset="img/exclusive/interiores/servico-02-s.jpg 640w, img/exclusive/interiores/servico-02.jpg 1600w" sizes="(max-width:700px) 46vw, 400px" width="1600" height="900" alt="Área de serviço da Casa 02" loading="lazy" decoding="async"></a><figcaption>Área de serviço</figcaption></figure>
       </div>
     </div>
   </section>
@@ -115,7 +127,7 @@
     <div class="wrap local">
       <div><p class="olho">Localização</p><h2 id="local-h">Rua Etelvino <em>Leal Nunes</em></h2><p>Centro, Canelinha · Santa Catarina</p>
       <a class="btn btn-fio" href="https://maps.app.goo.gl/jscYqJzXGh47TPE5A" target="_blank" rel="noopener">Como chegar ↗</a></div>
-      <figure class="quadro"><img src="img/exclusive/fachadas-dia.jpg" width="1600" height="800" alt="Fachadas do Residencial Exclusive vistas da Rua Etelvino Leal Nunes" loading="lazy" decoding="async"></figure>
+      <figure class="quadro"><img src="img/exclusive/fachadas-dia.jpg" srcset="img/exclusive/fachadas-dia-640.jpg 640w, img/exclusive/fachadas-dia-1200.jpg 1200w, img/exclusive/fachadas-dia.jpg 1600w" sizes="(max-width:860px) 92vw, 600px" width="1600" height="800" alt="Fachadas do Residencial Exclusive vistas da Rua Etelvino Leal Nunes" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
