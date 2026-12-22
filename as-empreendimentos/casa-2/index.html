@@ -2178,7 +2178,10 @@ const envizCadeira=st=>(m,malha)=>{
 };
 const envizInox=m=>{m.envMapIntensity=.40;m.metalness=Math.min(m.metalness,.45);m.roughness=Math.max(m.roughness,.52);};
 const envizCromo=m=>{m.color.set('#cfd3d8');m.metalness=1;m.roughness=.2;m.envMapIntensity=1;};
-function envizCortina(x,y,w,ry,col,par){envizGLB('cortina',x,y,ry,10,{add:o=>{o.scale.x=w*S;par.add(o);}},m=>{m.color.set(col);m.side=THREE.DoubleSide;m.roughness=1;m.metalness=0;});}
+// Sem a cortina, a sombra dela gravada na luz parecia uma mancha preta na parede.
+function cortinaProvisoria(x,y,w,ry,col,par){const g=new THREE.PlaneGeometry(w*S,2.58,Math.max(12,Math.round(w*.8)),1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)/S/5*Math.PI)*.03);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(col).multiply(new THREE.Color(.42,.36,.33)),side:THREE.DoubleSide,roughness:1,metalness:0,envMapIntensity:.45}));m.position.set(x*S,1.39,y*S);m.rotation.y=ry||0;m.castShadow=m.receiveShadow=true;m.userData.real='cortina';par.add(m);return m;}
+function envizCortina(x,y,w,ry,col,par){const provisoria=cortinaProvisoria(x,y,w,ry,col,par);envizGLB('cortina',x,y,ry,10,{add:o=>{o.scale.x=w*S;par.add(o);par.remove(provisoria);provisoria.geometry.dispose();provisoria.material.dispose();}},m=>{m.color.set(col);m.side=THREE.DoubleSide;m.roughness=1;m.metalness=0;});}
 /* ---------- enviz: decoracao ---------- */
 const ENVN=2,ENVA={};
 function envizTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());return t;}

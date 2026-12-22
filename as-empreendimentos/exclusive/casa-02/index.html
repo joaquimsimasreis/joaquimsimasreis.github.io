@@ -90,7 +90,7 @@ body.touring::after{content:"";position:fixed;inset:0;pointer-events:none;backgr
 <meta name="description" content="Tour 3D da Casa 02 do Residencial Exclusive, em Canelinha. 1 quarto e 1 suíte.">
 <meta property="og:title" content="Casa 02 · 1 quarto e 1 suíte · Residencial Exclusive">
 <meta property="og:description" content="Tour 3D: caminhe pela Casa 02 antes da visita.">
-<meta property="og:image" content="../../img/exclusive/casa-02.jpg">
+<meta property="og:image" content="https://joaquimsimasreis.github.io/as-empreendimentos/img/exclusive/casa-02.jpg">
 <style id="pro">
 :root{--gls:rgba(13,19,15,.68);--glb:rgba(255,255,255,.12);--tx:#f4f1ea;--mu:rgba(244,241,234,.64);--lime:#b5e04a;--deep:#0f2a19}
 #c{filter:saturate(1.06) contrast(1.03)}
@@ -199,8 +199,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="AS Empreendimentos">
 <meta property="og:url" content="https://joaquimsimasreis.github.io/as-empreendimentos/exclusive/casa-02/">
-<meta property="og:image:width" content="570">
-<meta property="og:image:height" content="426">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="Fachada da Casa 02 do Residencial Exclusive">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/marca/simbolo.svg?v=20261209a">
@@ -408,6 +408,7 @@ function midiaComVersao(url){
 .cabecalho-caminhada{display:none}
 body.touring .cabecalho-caminhada{display:grid;position:fixed;z-index:6;gap:4px;justify-items:start;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px))}
 body.touring .cabecalho-caminhada .home{position:static}
+@media(max-width:700px){body.touring #pv{margin-top:32px}}
 .cabecalho-caminhada .decoracao-nota{margin:0;padding:5px 7px;background:#10161dd9;color:#fff;font:500 11px/1.3 system-ui;pointer-events:none}
 </style></head>
 <body>
@@ -2546,6 +2547,11 @@ function walkTick(t){const tw=tween,elapsed=Math.max(0,t-tw.lt),dt=Math.min(.06,
  pos.x=x*S;pos.z=y*S;ajustarOlhoAoPiso(dt);look.set(pos.x+Math.cos(tw.yaw)*Math.cos(tw.pit),pos.y+Math.sin(tw.pit),pos.z+Math.sin(tw.yaw)*Math.cos(tw.pit));
  if(k>=1&&(Math.abs(angD(fy,tw.yaw))<.004&&Math.abs(fp-tw.pit)<.004||t>tw.t0+tw.ms+1200)){pos.copy(tw.p1);look.copy(tw.l1);const dn=tw.done;tween=null;dn&&dn();}}
 [1800,6000,13000].forEach(t=>setTimeout(navBuild,t));
+const portaInterna={assado:{value:0},acesa:{value:1}};
+{const mp=doorM.clone();mp.onBeforeCompile=sh=>{sh.uniforms.assado=portaInterna.assado;sh.uniforms.luzAcesa=portaInterna.acesa;
+ sh.fragmentShader='uniform float assado;\nuniform float luzAcesa;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight',' float frente = abs( dot( geometryNormal, normalize( vViewPosition ) ) );\n outgoingLight = mix( outgoingLight, diffuseColor.rgb * mix( 0.41, 1.45, luzAcesa ) * ( 0.78 + 0.22 * frente ), assado );\n gl_FragColor = vec4( outgoingLight');};
+ mp.customProgramCacheKey=()=>'porta-interna';
+ for(const d of window.DOORS||[])if(!d.slide&&!d.g.name&&d.cz/S>300&&d.cz/S<1700)d.g.traverse(o=>{if(o.isMesh&&o.material===doorM)o.material=mp;});}
 let doorT=0;function doorTick(t){const D=window.DOORS;if(!D)return;const dt=Math.min(.1,doorT?(t-doorT)/1000:0);doorT=t;const f=1-Math.exp(-dt/.3),eye=pos.y<2.6;
  for(const d of D){const dist=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(eye&&dist<1.75)d.tg=1;else if(!eye||dist>2.5)d.tg=0;if(Math.abs(d.tg-d.k)<.001)continue;d.k+=(d.tg-d.k)*f;R.shadowMap.needsUpdate=true;const e=d.k*d.k*(3-2*d.k);if(d.slide)d.g.position.lerpVectors(d.c,d.o,e);else d.g.rotation.y=d.c+(d.o-d.c)*e;}}
 
@@ -2735,13 +2741,13 @@ const LUZ=(()=>{const C='ex02',mob=matchMedia('(max-width:820px)').matches||(nav
  document.getElementById('styles').addEventListener('estilo-pronto',e=>{styleOk=e.detail===0;});
  const TINT={value:new THREE.Color(1,1,1)};window.__lmtint=TINT.value;
  // interruptor das lâmpadas: a luz do dia e a das lâmpadas são mapas separados, somados no desenho
- const LAMP={value:null},ACESA={value:1},vidros=new Map();
+ const LAMP={value:null},ACESA=portaInterna.acesa,vidros=new Map();
  const sw=document.createElement('button');sw.type='button';sw.id='lzl';sw.hidden=true;document.body.appendChild(sw);
  const rotulo=()=>{sw.classList.toggle('on',luzes);sw.setAttribute('aria-pressed',luzes);sw.innerHTML='<i></i>'+(luzes?'Luzes acesas':'Luzes apagadas');};rotulo();
  const vidro=(grupo=scene)=>{if(!luzes)grupo.traverse(o=>{for(const m of [].concat(o.material||[])){const h=m.emissive&&m.emissive.getHexString();if((['fff1d6','ffd9a0','ffac4a','ffce8a','ffdca0','fff0c8'].includes(h)||m.name==='modern_ceiling_globe')&&!vidros.has(m)){vidros.set(m,m.emissiveIntensity);m.emissiveIntensity=0;}}});
   if(luzes){for(const [m,i] of vidros)m.emissiveIntensity=i;vidros.clear();}};
  sw.onclick=()=>{luzes=!luzes;ACESA.value=luzes?1:0;if(!luzes)PANO.use3D(true);rotulo();vidro();if(luzes)spotM.emissiveIntensity=intensidadeSpot;};
- const patch=(m,perfilLuz)=>{const alto=perfilLuz===2,forro=perfilLuz===1;m.onBeforeCompile=sh=>{let b=THREE.ShaderChunk.lights_fragment_begin;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
+ const patch=(m,perfilLuz,dentro)=>{const alto=perfilLuz===2,forro=perfilLuz===1;m.onBeforeCompile=sh=>{let b=THREE.ShaderChunk.lights_fragment_begin;const i=b.indexOf('IncidentLight directLight;'),j=b.indexOf('#if defined( RE_IndirectDiffuse )');
    if(i>0&&j>i)b=b.slice(0,i)+'IncidentLight directLight;\n'+b.slice(j);b=b.replace(/vec3 irradiance = getAmbientLightIrradiance\( ambientLightColor \);[\s\S]*?#endif\s*#endif/,'vec3 irradiance = vec3( 0.0 );\n#endif');
    let f=THREE.ShaderChunk.lights_fragment_maps;const k=f.indexOf('#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )');
    f='#if defined( RE_IndirectDiffuse )\n vec3 lms = texture2D( lightMap, vUv2 ).rgb;\n vec3 lpc = texture2D( lampMap, vUv2 ).rgb;\n float lmw = smoothstep( 0.05, 0.11, max( max( lms.r, max( lms.g, lms.b ) ), max( lpc.r, max( lpc.g, lpc.b ) ) ) );\n vec3 lmv = min( pow( lms, vec3( 2.2 ) ), vec3( 0.996 ) );\n vec3 lpv = min( pow( lpc, vec3( 2.2 ) ), vec3( 0.996 ) );\n vec3 lmt = lmv / ( 1.0 - lmv ) + luzAcesa * vec3( 1.33, 1.43, 1.57 ) * lpv / ( 1.0 - lpv );\n irradiance += mix( vec3( 0.31 ), lmt, lmw ) * lightMapIntensity * PI * lmTint;\n#endif\n'+(k>=0?f.slice(k):'');
@@ -2753,9 +2759,11 @@ const LUZ=(()=>{const C='ex02',mob=matchMedia('(max-width:820px)').matches||(nav
     ' float interno = '+(alto?'1.0':'ambienteInterno')+';',
     ' dia = mix( mix( dia, dia * 2.3 + vec3( 0.11 ), interno ), dia, luzAcesa );',
     ' vec3 lmt = dia +'
-    ].join('\n')).replace('mix( vec3( 0.31 ), lmt, lmw )','mix( vec3( 0.31 ), lmt * mix( 1.0, 0.68, luzAcesa * interno ), lmw )');
+    ].join('\n')).replace('mix( vec3( 0.31 ), lmt, lmw )','mix( vec3( 0.31 ), lmt * mix( 1.0, '+(alto?'1.18':'0.68')+', luzAcesa * interno ), lmw )');
+    // Batentes atras de portas e cantos sem luz gravada nao podem zerar: ali a parede ficava preta.
+    if(dentro)f=f.replace('irradiance += mix(','vec3 luzFinal = mix(').replace('lmw ) * lightMapIntensity','lmw );\n luzFinal = pow( luzFinal * luzFinal * luzFinal + vec3( mix( 0.006, 0.040, luzAcesa ) ), vec3( 0.33333 ) );\n irradiance += luzFinal * lightMapIntensity');
     sh.uniforms.lmTint=TINT;sh.uniforms.lampMap=LAMP;sh.uniforms.luzAcesa=ACESA;sh.fragmentShader='uniform vec3 lmTint;\nuniform sampler2D lampMap;\nuniform float luzAcesa;\n'+sh.fragmentShader.replace('#include <lights_fragment_begin>',b).replace('#include <lights_fragment_maps>',f);};
-  m.customProgramCacheKey=()=>'luz3-'+perfilLuz;return m;};
+  m.customProgramCacheKey=()=>'luz3-'+perfilLuz+(dentro?'d':'');return m;};
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
   Promise.all([modelosProntos,0,Promise.allSettled(Object.values(typeof GLC==='object'?GLC:{}))]).then(()=>{
    const gl=new THREE.GLTFLoader();
@@ -2883,7 +2891,7 @@ function separarFaces(lista){
    }
    
    
-   const perfilLuz=r.userData.peDireitoAlto?2:r.userData.forroInterno?1:0;const chaveMaterial=r.material.uuid+'/'+o.userData.lmt.uuid+'/'+perfilLuz;let m=mc.get(chaveMaterial);if(!m){m=patch(r.material.clone(),perfilLuz);graduarLuz(m,r);if(r.userData.aberturaCuba)shaderAberturaCuba(m);m.aoMap=null;if(m.metalness>.4)m.metalness=r.material===steelM?.57:.3;m.envMapIntensity=(r.material.envMapIntensity||1)*(r.material===steelM?.63:.3);m.lightMap=o.userData.lmt;m.lightMapIntensity=window.__lmf||1;m.needsUpdate=true;mc.set(chaveMaterial,m);mats.push([m,r.material]);}o.material=m;if(r.material===wallM)envizUV(o,82);else if(r.material===matSocial)envizUV(o,180);else mapearInterior(o,r);
+   const perfilLuz=r.userData.peDireitoAlto?2:r.userData.forroInterno?1:0;const centroLuz=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()),dentro=centroLuz.y>-.05&&centroLuz.x>0&&centroLuz.x<6.7&&centroLuz.z>3.4&&centroLuz.z<18.5;const chaveMaterial=r.material.uuid+'/'+o.userData.lmt.uuid+'/'+perfilLuz+(dentro?'d':'');let m=mc.get(chaveMaterial);if(!m){m=patch(r.material.clone(),perfilLuz,dentro);graduarLuz(m,r);if(r.userData.aberturaCuba)shaderAberturaCuba(m);m.aoMap=null;if(m.metalness>.4)m.metalness=r.material===steelM?.57:.3;m.envMapIntensity=(r.material.envMapIntensity||1)*(r.material===steelM?.63:.3);m.lightMap=o.userData.lmt;m.lightMapIntensity=window.__lmf||1;m.needsUpdate=true;mc.set(chaveMaterial,m);mats.push([m,r.material]);}o.material=m;if(r.material===wallM)envizUV(o,82);else if(r.material===matSocial)envizUV(o,180);else mapearInterior(o,r);
     if(!o.userData.bordaDeLuz&&r.material===wallM){
      afastarBordaDaLuz(o);o.userData.bordaDeLuz=true;
     }
@@ -2903,7 +2911,7 @@ function separarFaces(lista){
    expo=R.toneMappingExposure;
    match();
   }
-  on=v;
+  on=v;portaInterna.assado.value=v?1:0;
   for(const[b,r]of pairs){r.userData.lightmapCollision=v;r.visible=!v;b.visible=v;}grp&&(grp.visible=v);if(window.__cloudM)window.__cloudM.visible=!v;if(v)sync();else R.toneMappingExposure=exposicaoEmTempoReal();paint();}
  function tick(dt){if(!st&&true&&prepararLuz&&!/noluz/.test(location.search))load();const ok=st===2&&want&&styleOk&&sunOk()&&roof.visible;set(ok);tick.baked=on;tk++;
   if(on){if(tk%10===0)sync();
