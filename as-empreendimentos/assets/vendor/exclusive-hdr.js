@@ -1,5 +1,5 @@
-async function radiance(base){
-  const response=await fetch(new URL('tex/ceu.hdr',base));
+async function radiance(base,pacote){
+  const response=await fetch(pacote||new URL('tex/ceu.hdr',base));
   if(!response.ok)throw Error('HDR '+response.status);
   const bytes=new Uint8Array(await response.arrayBuffer());
   const header=new TextDecoder().decode(bytes.subarray(0,160));
@@ -33,4 +33,4 @@ async function radiance(base){
   return texture;
 }
 
-THREE.RGBELoader=class {setDataType(){return this;}load(url,ok,_p,fail){radiance(new URL("../../",location.href)).then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;ok(t);},fail);}};
+THREE.RGBELoader=class {setDataType(){return this;}load(url,ok,_p,fail){radiance(new URL("../../",location.href),typeof url==="string"&&url.startsWith("blob:")?url:null).then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;ok(t);},fail);}};

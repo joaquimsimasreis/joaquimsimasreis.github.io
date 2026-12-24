@@ -2486,7 +2486,7 @@ const STOPS=[
  {n:'Suíte 1',a:'11,24',c:[400,700],e:[345,578],ez:160,l:[455,800],lz:60,d:'Porta (80 cm) e janela (1,65 × 1,20 m) voltada para o quintal.'},
  {n:'Banheiro da suíte 1',a:'3,84',c:[500,958],e:[372,1025],l:[627,890],lz:90,d:'Porta (70 cm) e janela (40 × 60 cm). Box de vidro.'},
  {n:'Lavabo',a:'1,80',c:[62,624],e:[110,692],l:[20,575],lz:100,d:'Porta (70 cm) e janela (60 × 60 cm).'},
- {n:'Gourmet / Serviço',a:'15,10',c:[125,300],e:[240,525],l:[30,50],lz:100,d:'Churrasqueira, pia, cooktop e tanque, aberto para o quintal.'},
+ {n:'Gourmet / Serviço',a:'15,10',c:[125,300],e:[240,485],l:[30,50],lz:100,d:'Churrasqueira, pia, cooktop e tanque, aberto para o quintal.'},
  {n:'Quintal',c:[530,295],e:[720,520],ez:165,l:[420,180],lz:40,d:'Área externa nos fundos da casa.'}
 ];
 const TOUR=STOPS.filter(s=>s.tour!==false);
@@ -2736,7 +2736,7 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
  let st=0,grp=null,pairs=[],mats=[],want=true,on=false,styleOk=true,expo=1,inK=0,tk=0,sun0=null;const ray=new THREE.Raycaster(),UP=new THREE.Vector3(0,1,0);
  const sunDir=()=>sun.position.clone().sub(sun.target.position).normalize();const sunOk=()=>!sun0||sunDir().dot(sun0)>.995;
  const ui=document.createElement('button');ui.type='button';ui.id='lz';ui.hidden=true;document.body.appendChild(ui);
- const paint=()=>{sw.hidden=mode!=='eye';ui.hidden=st<1||st===3||!styleOk||!roof.visible;if(ui.hidden)return;ui.classList.toggle('on',on);ui.classList.toggle('ld',st===1);
+ const paint=()=>{sw.hidden=mode!=='eye';ui.hidden=st<1||st===3||!styleOk||!roof.visible||cutOn;if(ui.hidden)return;ui.classList.toggle('on',on);ui.classList.toggle('ld',st===1);
   ui.innerHTML=st===1?'<i></i>Carregando luz realista':on?'<i></i>Luz realista':!sunOk()?'<i></i>Luz realista no horário padrão':'<i></i>Luz realista desligada';};
  ui.onclick=()=>{if(st===2){want=!want;paint();}};
  document.getElementById('styles').addEventListener('estilo-pronto',e=>{styleOk=e.detail===0;});
@@ -2761,8 +2761,8 @@ const LUZ=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navig
  function load(){if(st)return;st=1;paint();const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e);});
   Promise.all([leitorDeModelos,THREE.DRACOLoader?0:ld('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js')]).then(()=>{
    const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');const gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
-   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'-v3.webp?v=3',r,undefined,j));
-   const lampada=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lamp'+(mob?'-m':'')+'-v3.webp?v=3',r,undefined,j));
+   const tex=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lm'+(mob?'-m':'')+'-v3.webp?v=4',r,undefined,j));
+   const lampada=new Promise((r,j)=>new THREE.TextureLoader().load('../luz/'+C+'-lamp'+(mob?'-m':'')+'-v3.webp?v=4',r,undefined,j));
    let partes=0;const conta=p=>p.then(r=>{window.cargaCN?.etapa('luz',++partes*.3);return r;});
    return Promise.all([conta(carregarGlb(gl,'../luz/'+C+'.glb?v=mapas-compactos-1')),conta(tex),conta(lampada)]);}).then(([g,t,lp])=>{lp.flipY=false;lp.encoding=THREE.LinearEncoding;lp.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());LAMP.value=lp;t.flipY=false;t.encoding=THREE.LinearEncoding;t.generateMipmaps=true;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());
    grp=g.scene;grp.visible=false;grp.userData.luz=1;grp.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.updateMatrix();o.userData.lmt=t;}});scene.add(grp);grp.updateMatrixWorld(true);sun0=sunDir();st=2;match();paint();},e=>{st=3;console.warn('luz',e);paint();});}
@@ -2863,7 +2863,7 @@ function separarFaces(lista){
    match();
   }
   for(const[b,r]of pairs){r.userData.lightmapCollision=v;r.visible=!v;b.visible=v;}grp&&(grp.visible=v);if(window.__cloudM)window.__cloudM.visible=!v;if(v)sync();else R.toneMappingExposure=exposicaoBase=mode==='eye'?1.12:1;paint();}
- return function tick(dt){if(!st&&prepararLuz&&!/noluz/.test(location.search))load();const ok=st===2&&want&&styleOk&&sunOk()&&roof.visible;set(ok);tick.baked=on;tick.resolvida=on||st===3||(st===2&&!ok)||/noluz/.test(location.search);tk++;
+ return function tick(dt){if(!st&&prepararLuz&&!/noluz/.test(location.search))load();const ok=st===2&&want&&styleOk&&sunOk()&&roof.visible&&!cutOn;set(ok);tick.baked=on;tick.resolvida=on||st===3||(st===2&&!ok)||/noluz/.test(location.search);tk++;
   if(on){if(tk%10===0)sync();
    if(tk%6===0){ray.set(cam.position,UP);ray.far=9;const h=mode==='eye'?ray.intersectObject(grp,true):[];inK+=((h.length?1:0)-inK)*.35;}
    let f=1;if(mode==='eye'){f=exposicaoVizinha(cam.position.x/S,cam.position.z/S,window.__expr||EXPR,luzes);}
@@ -2882,7 +2882,7 @@ const PANO=(()=>{const C='c2',mob=matchMedia('(max-width:820px)').matches||(navi
  const eye=s=>new THREE.Vector3(s.e[0]*S,(s.ez||160)*S,s.e[1]*S);
  const available=new Set([3, 4, 5, 6, 7, 8, 9, 10, 11]);
  const get=i=>{if(!available.has(i)||bad.has(i))return null;if(cache.has(i))return cache.get(i);const o={t:null};cache.set(i,o);
-  tl.load(dir+C+'-'+String(i).padStart(2,'0')+'.jpg?v=fachadas-20261210',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
+  tl.load(dir+C+'-'+String(i).padStart(2,'0')+'.jpg?v=fachadas-20261210'+(i===6||i===10?'-r2':''),t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(MOB?8:16,R.capabilities.getMaxAnisotropy());o.t=t;},undefined,()=>{bad.add(i);cache.delete(i);});
   if(cache.size>4){const k=[...cache.keys()].find(k=>k!==i&&k!==cur);const v=cache.get(k);if(v&&v.t)v.t.dispose();cache.delete(k);}return o;};
  const at=()=>{let bi=-1,bd=.07;TOUR.forEach((s,i)=>{const d=eye(s).distanceTo(cam.position);if(d<bd){bd=d;bi=i;}});return bi;};
  const ui=document.createElement('div');ui.id='pv';ui.hidden=true;document.body.appendChild(ui);let uk='';
@@ -3527,7 +3527,7 @@ body:has(#lbx.on) #walk-stick{display:none}
     }
   };
   new MutationObserver(anunciar).observe(titulo,{childList:true,characterData:true,subtree:true});
-  document.addEventListener('tour-pronto', () => {
+  window.addEventListener('tour-pronto', () => {
     for (const id of ['bCut','bRoof','bNames']) {
       const botao = document.getElementById(id);
       if (!botao) continue;
